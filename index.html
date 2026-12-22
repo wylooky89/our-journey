@@ -409,12 +409,12 @@
       <h2 id="storyTitle"></h2>
       <div id="storyDate" class="date"></div>
 
-      <!-- Keepsake Framed Photo Stage -->
-      <div id="keepsakeFrame" class="keepsake-frame">
+      <!-- Keepsake Framed Photo Stage (moved inline into the active event card) -->
+      <div id="keepsakeFrame" class="keepsake-frame hidden">
         <div id="storyPhotoBox" class="keepsake-inner"></div>
       </div>
 
-      <div class="photo-caption-bar">
+      <div id="photoCaptionBar" class="photo-caption-bar hidden">
         <span id="photoCaption"></span>
         <div class="flex items-center gap-2">
           <button id="prevPhotoBtn" type="button" class="back" style="padding: 5px 12px;">&lsaquo; Photo</button>
@@ -625,7 +625,14 @@
       }
 
       async function loadMemoriesJson() {
-        const jsonUrl = new URL('memories.json', window.location.href).href + '?v=' + Date.now();
+        const baseHref = window.location.href || '';
+        if (!baseHref || baseHref.startsWith('blob:') || baseHref.startsWith('data:')) {
+          curatedData = { ...EMBEDDED_FALLBACK_2012 };
+          renderOrbs();
+          statusLine.textContent = 'Preview sandbox • using embedded 2012 fallback (memories.json loads on GitHub Pages)';
+          return;
+        }
+        const jsonUrl = new URL('memories.json', baseHref).href + '?v=' + Date.now();
         try {
           const res = await fetch(jsonUrl, { cache: 'no-store' });
           if (!res.ok) {
@@ -759,6 +766,7 @@
         events.forEach((ev, evIdx) => {
           const card = document.createElement('div');
           card.className = 'event-card';
+          card.dataset.eventIndex = String(evIdx);
 
           const h3 = document.createElement('h3');
           h3.className = 'event-title';
@@ -776,7 +784,8 @@
             activeFlatPhotos.push({
               src: ph.src,
               caption: ph.caption || `${ev.title || 'Moment'} — Photo ${phIdx + 1}`,
-              eventTitle: ev.title || `Moment ${evIdx + 1}`
+              eventTitle: ev.title || `Moment ${evIdx + 1}`,
+              eventIndex: evIdx
             });
 
             const chip = document.createElement('button');
@@ -785,25 +794,48 @@
             chip.dataset.photoIndex = String(globalIndex);
             chip.textContent = `Photo ${phIdx + 1}`;
             chip.addEventListener('click', () => {
-              selectPhoto(globalIndex);
-              document.getElementById('keepsakeFrame')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              selectPhoto(globalIndex, true);
             });
             chipsWrap.appendChild(chip);
           });
 
           card.appendChild(chipsWrap);
+
+          // Slot where the active keepsake frame & caption bar dock for this event
+          const slot = document.createElement('div');
+          slot.className = 'event-photo-slot mt-3';
+          card.appendChild(slot);
+
           container.appendChild(card);
         });
 
-        selectPhoto(0);
+        selectPhoto(0, false);
         storyModal.classList.add('open');
         storyModal.scrollTop = 0;
       }
 
-      function selectPhoto(index) {
+      function dockPhotoStageToEvent(eventIndex) {
+        const frame = document.getElementById('keepsakeFrame');
+        const bar = document.getElementById('photoCaptionBar');
+        const container = document.getElementById('eventsContainer');
+        if (!frame || !bar || !container) return;
+
+        const targetCard = container.querySelector(`.event-card[data-event-index="${eventIndex}"]`);
+        const slot = targetCard ? targetCard.querySelector('.event-photo-slot') : null;
+        if (!slot) return;
+
+        frame.classList.remove('hidden');
+        bar.classList.remove('hidden');
+        slot.appendChild(frame);
+        slot.appendChild(bar);
+      }
+
+      function selectPhoto(index, shouldScroll = false) {
         if (!activeFlatPhotos.length) return;
         activePhotoIndex = (index + activeFlatPhotos.length) % activeFlatPhotos.length;
         const current = activeFlatPhotos[activePhotoIndex];
+
+        dockPhotoStageToEvent(current.eventIndex);
 
         const box = document.getElementById('storyPhotoBox');
         box.innerHTML = '';
@@ -827,27 +859,9 @@
         document.querySelectorAll('.photo-chip').forEach((chip) => {
           chip.classList.toggle('active', Number(chip.dataset.photoIndex) === activePhotoIndex);
         });
-      }
 
-      function stepFolder(delta) {
-        if (!folders.length) return;
-        const idx = folders.findIndex(f => f.folder === activeFolderName);
-        const nextIdx = (idx + delta + folders.length) % folders.length;
-        openFolderModal(folders[nextIdx].folder);
-      }
-
-      function populateFolderSelect(selectedFolder) {
-        folderSelect.innerHTML = '';
-        folders.forEach(f => {
-          const opt = document.createElement('option');
-          opt.value = f.folder;
-          opt.textContent = `${f.label} (${f.folder})`;
-          folderSelect.appendChild(opt);
-        });
-        const target = folders.find(f => f.folder === selectedFolder) || folders[0];
-        if (target) {
-          folderSelect.value = target.folder;
-          fillEditor(target);
+        if (shouldScroll) {
+          document.getElementById('keepsakeFrame')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }
 
