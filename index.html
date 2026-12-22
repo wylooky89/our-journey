@@ -410,7 +410,7 @@
       <div id="storyDate" class="date"></div>
 
       <!-- Keepsake Framed Photo Stage -->
-      <div class="keepsake-frame">
+      <div id="keepsakeFrame" class="keepsake-frame">
         <div id="storyPhotoBox" class="keepsake-inner"></div>
       </div>
 
@@ -508,8 +508,8 @@
 
       let folders = loadFolders();
       let visited = new Set(loadVisited());
-      let curatedData = {}; // year -> { title, events: [{ id, title, description, photos: [{ src, caption }] }] }
-      let sessionPhotos = new Map(); // folderLower -> [{ name, url }]
+      let curatedData = {};
+      let sessionPhotos = new Map();
       let activeFolderName = null;
       let activeFlatPhotos = [];
       let activePhotoIndex = 0;
@@ -527,22 +527,22 @@
           "events": [
             {
               "id": "2012-ev-1",
-              "title": "Event 1: Badminton & Facebook",
+              "title": "Badminton & Facebook",
               "description": "Our journey began when we both met in Sydney after Tony invited us to play badminton. Life stayed pretty normal until we exchanged Facebook contacts—and slowly, I started noticing you more. I didn't dare make a move because my semester was ending, and starting a long-distance relationship wasn't easy. 🏸✨",
               "photos": []
             },
             {
               "id": "2012-ev-2",
-              "title": "Event 2: Graduation & First Photos",
+              "title": "Graduation & First Photos",
               "description": "I still remember trying to cheer you up over Facebook Messenger whenever you felt sad. By my graduation in 2012, I was really looking forward to seeing you again. These are our very first photos together, and I'll never forget your handcrafted Happy Graduation Scroll—it was so touching to receive. 🎓📜",
               "photos": [
-                { "src": "2012/DSC02255.jpg", "caption": "First photo together (DSC02255)" },
-                { "src": "2012/DSC02258.jpg", "caption": "Graduation keepsake (DSC02258)" }
+                { "src": "2012/DSC02255.JPG", "caption": "First photo together (DSC02255)" },
+                { "src": "2012/DSC02258.JPG", "caption": "Graduation keepsake (DSC02258)" }
               ]
             },
             {
               "id": "2012-ev-3",
-              "title": "Event 3: Dinner Gathering & Close-Up",
+              "title": "Dinner Gathering & Close-Up",
               "description": "We had a dinner gathering that day, and as Tze Hui's junior, you were invited too. I took the chance to get a proper close-up photo with you—and offered to walk you back that night, though you politely turned me down. 🍽️📸",
               "photos": [
                 { "src": "2012/meilian.jpg", "caption": "Close-up with Meilian" }
@@ -550,16 +550,16 @@
             },
             {
               "id": "2012-ev-4",
-              "title": "Event 4: Darling Harbour & Skype Days",
+              "title": "Darling Harbour & Skype Days",
               "description": "Right before flying back to Malaysia, I asked you out—better to ask than regret it. You picked a humble curry spot, then we chatted by the park near Darling Harbour. I had a strong instinct you were the one, even though you weren't ready for a long-distance relationship yet. I cried on the bus that night, until a stranger beside me said, \"Tough day, eh? If you give your very best, you'll never regret trying for what matters most.\" I texted that I'd keep trying until you said no—and on 10 June 2012 (11 June for you), you hinted we could try. JoJin told me to get a data phone for Skype instead of calling credit, so I grabbed an HTC Butterfly (Samsung was sold out, lol). 🌉💬📱",
               "photos": []
             },
             {
               "id": "2012-ev-5",
-              "title": "Event 5: Propose 2012",
+              "title": "Propose 2012",
               "description": "I planned a romantic welcome for when you landed in KL from Sydney—until you ran over so fast I couldn't flip all the cards, and you told me they were upside down. 🤦‍♂️ Gave you the Froggy gift in the car, then headed to family dinner in my loud old Proton. It didn't end smoothly since you said I didn't leave a great impression on your mum, so I promised I'd do my best to win her over. 🐸❤️",
               "photos": [
-                { "src": "2012/Propose 2012.jpg", "caption": "Propose 2012 cards collage" }
+                { "src": "2012/Propose 2012.png", "caption": "Propose 2012 cards collage" }
               ]
             }
           ]
@@ -625,15 +625,17 @@
       }
 
       async function loadMemoriesJson() {
+        const jsonUrl = new URL('memories.json', window.location.href).href + '?v=' + Date.now();
         try {
-          const res = await fetch('memories.json?v=' + Date.now(), { cache: 'no-store' });
+          const res = await fetch(jsonUrl, { cache: 'no-store' });
           if (!res.ok) {
             curatedData = { ...EMBEDDED_FALLBACK_2012 };
             renderOrbs();
-            statusLine.textContent = `Viewer mode • memories.json HTTP ${res.status} (using built-in 2012 fallback)`;
+            statusLine.textContent = `Viewer mode • memories.json HTTP ${res.status} • using 2012 fallback`;
             return;
           }
-          const json = await res.json();
+          const rawText = await res.text();
+          const json = JSON.parse(rawText);
           if (json && typeof json === 'object') {
             curatedData = json;
             renderOrbs();
@@ -642,7 +644,7 @@
         } catch (err) {
           curatedData = { ...EMBEDDED_FALLBACK_2012 };
           renderOrbs();
-          statusLine.textContent = `Viewer mode • memories.json error: ${err && err.message ? err.message : 'failed to parse'} (using built-in 2012 fallback)`;
+          statusLine.textContent = `Viewer mode • memories.json error: ${err && err.message ? err.message : 'failed to parse'} • using 2012 fallback`;
         }
       }
 
@@ -760,7 +762,7 @@
 
           const h3 = document.createElement('h3');
           h3.className = 'event-title';
-          h3.textContent = ev.title || `Event ${evIdx + 1}`;
+          h3.textContent = ev.title || `Moment ${evIdx + 1}`;
           card.appendChild(h3);
 
           const p = document.createElement('p');
@@ -773,8 +775,8 @@
             const globalIndex = activeFlatPhotos.length;
             activeFlatPhotos.push({
               src: ph.src,
-              caption: ph.caption || `${ev.title || 'Event'} — Photo ${phIdx + 1}`,
-              eventTitle: ev.title || `Event ${evIdx + 1}`
+              caption: ph.caption || `${ev.title || 'Moment'} — Photo ${phIdx + 1}`,
+              eventTitle: ev.title || `Moment ${evIdx + 1}`
             });
 
             const chip = document.createElement('button');
@@ -782,7 +784,10 @@
             chip.className = 'photo-chip';
             chip.dataset.photoIndex = String(globalIndex);
             chip.textContent = `Photo ${phIdx + 1}`;
-            chip.addEventListener('click', () => selectPhoto(globalIndex));
+            chip.addEventListener('click', () => {
+              selectPhoto(globalIndex);
+              document.getElementById('keepsakeFrame')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
             chipsWrap.appendChild(chip);
           });
 
@@ -792,6 +797,7 @@
 
         selectPhoto(0);
         storyModal.classList.add('open');
+        storyModal.scrollTop = 0;
       }
 
       function selectPhoto(index) {
@@ -882,7 +888,6 @@
       document.getElementById('prevPhotoBtn')?.addEventListener('click', () => selectPhoto(activePhotoIndex - 1));
       document.getElementById('nextPhotoBtn')?.addEventListener('click', () => selectPhoto(activePhotoIndex + 1));
 
-      // Delegated fallback inside storyModal so buttons always respond even after re-renders
       storyModal?.addEventListener('click', (e) => {
         if (e.target === storyModal) {
           closeStoryModal();
