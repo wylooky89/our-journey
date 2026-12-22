@@ -521,6 +521,51 @@
       const editorModal = document.getElementById('editorModal');
       const folderSelect = document.getElementById('folderSelect');
 
+      const EMBEDDED_FALLBACK_2012 = {
+        "2012": {
+          "title": "2012 — Where Our Journey Began",
+          "events": [
+            {
+              "id": "2012-ev-1",
+              "title": "Event 1: Badminton & Facebook",
+              "description": "Our journey began when we both met in Sydney after Tony invited us to play badminton. Life stayed pretty normal until we exchanged Facebook contacts—and slowly, I started noticing you more. I didn't dare make a move because my semester was ending, and starting a long-distance relationship wasn't easy. 🏸✨",
+              "photos": []
+            },
+            {
+              "id": "2012-ev-2",
+              "title": "Event 2: Graduation & First Photos",
+              "description": "I still remember trying to cheer you up over Facebook Messenger whenever you felt sad. By my graduation in 2012, I was really looking forward to seeing you again. These are our very first photos together, and I'll never forget your handcrafted Happy Graduation Scroll—it was so touching to receive. 🎓📜",
+              "photos": [
+                { "src": "2012/DSC02255.jpg", "caption": "First photo together (DSC02255)" },
+                { "src": "2012/DSC02258.jpg", "caption": "Graduation keepsake (DSC02258)" }
+              ]
+            },
+            {
+              "id": "2012-ev-3",
+              "title": "Event 3: Dinner Gathering & Close-Up",
+              "description": "We had a dinner gathering that day, and as Tze Hui's junior, you were invited too. I took the chance to get a proper close-up photo with you—and offered to walk you back that night, though you politely turned me down. 🍽️📸",
+              "photos": [
+                { "src": "2012/meilian.jpg", "caption": "Close-up with Meilian" }
+              ]
+            },
+            {
+              "id": "2012-ev-4",
+              "title": "Event 4: Darling Harbour & Skype Days",
+              "description": "Right before flying back to Malaysia, I asked you out—better to ask than regret it. You picked a humble curry spot, then we chatted by the park near Darling Harbour. I had a strong instinct you were the one, even though you weren't ready for a long-distance relationship yet. I cried on the bus that night, until a stranger beside me said, \"Tough day, eh? If you give your very best, you'll never regret trying for what matters most.\" I texted that I'd keep trying until you said no—and on 10 June 2012 (11 June for you), you hinted we could try. JoJin told me to get a data phone for Skype instead of calling credit, so I grabbed an HTC Butterfly (Samsung was sold out, lol). 🌉💬📱",
+              "photos": []
+            },
+            {
+              "id": "2012-ev-5",
+              "title": "Event 5: Propose 2012",
+              "description": "I planned a romantic welcome for when you landed in KL from Sydney—until you ran over so fast I couldn't flip all the cards, and you told me they were upside down. 🤦‍♂️ Gave you the Froggy gift in the car, then headed to family dinner in my loud old Proton. It didn't end smoothly since you said I didn't leave a great impression on your mum, so I promised I'd do my best to win her over. 🐸❤️",
+              "photos": [
+                { "src": "2012/Propose 2012.jpg", "caption": "Propose 2012 cards collage" }
+              ]
+            }
+          ]
+        }
+      };
+
       function loadFolders() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -581,9 +626,11 @@
 
       async function loadMemoriesJson() {
         try {
-          const res = await fetch('memories.json', { cache: 'no-store' });
+          const res = await fetch('memories.json?v=' + Date.now(), { cache: 'no-store' });
           if (!res.ok) {
-            statusLine.textContent = `Viewer mode • memories.json HTTP ${res.status} (using fallback)`;
+            curatedData = { ...EMBEDDED_FALLBACK_2012 };
+            renderOrbs();
+            statusLine.textContent = `Viewer mode • memories.json HTTP ${res.status} (using built-in 2012 fallback)`;
             return;
           }
           const json = await res.json();
@@ -593,7 +640,9 @@
             updateStatusLine();
           }
         } catch (err) {
-          statusLine.textContent = `Viewer mode • memories.json error: ${err && err.message ? err.message : 'failed to parse'} (using fallback)`;
+          curatedData = { ...EMBEDDED_FALLBACK_2012 };
+          renderOrbs();
+          statusLine.textContent = `Viewer mode • memories.json error: ${err && err.message ? err.message : 'failed to parse'} (using built-in 2012 fallback)`;
         }
       }
 
