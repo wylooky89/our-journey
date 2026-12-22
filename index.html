@@ -932,6 +932,10 @@
         const key = String(folderName || '').toLowerCase();
         const linked = sessionPhotos.get(key) || [];
         if (linked.length) return linked[0].url;
+        return `thumb/${encodeURIComponent(folderName)}.png`;
+      }
+
+      function getFallbackPhotoForFolder(folderName) {
         const yearObj = curatedData[folderName];
         if (yearObj && Array.isArray(yearObj.events)) {
           for (const ev of yearObj.events) {
@@ -940,7 +944,7 @@
             }
           }
         }
-        return `thumb/${encodeURIComponent(folderName)}.png`;
+        return '';
       }
 
       function renderOrbs() {
@@ -963,12 +967,20 @@
           const img = document.createElement('img');
           img.src = getThumbnailForFolder(item.folder);
           img.alt = item.label;
-          let triedJpg = false;
+          let fallbackStage = 0;
           img.onerror = () => {
-            if (!triedJpg && img.src.includes('thumb/')) {
-              triedJpg = true;
+            if (fallbackStage === 0) {
+              fallbackStage = 1;
               img.src = `thumb/${encodeURIComponent(item.folder)}.jpg`;
               return;
+            }
+            if (fallbackStage === 1) {
+              const firstEventPhoto = getFallbackPhotoForFolder(item.folder);
+              if (firstEventPhoto) {
+                fallbackStage = 2;
+                img.src = firstEventPhoto;
+                return;
+              }
             }
             img.remove();
           };
