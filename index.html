@@ -414,14 +414,6 @@
         <div id="storyPhotoBox" class="keepsake-inner"></div>
       </div>
 
-      <div id="photoCaptionBar" class="photo-caption-bar hidden">
-        <span id="photoCaption"></span>
-        <div class="flex items-center gap-2">
-          <button id="prevPhotoBtn" type="button" class="back" style="padding: 5px 12px;">&lsaquo; Photo</button>
-          <button id="nextPhotoBtn" type="button" class="back" style="padding: 5px 12px;">Photo &rsaquo;</button>
-        </div>
-      </div>
-
       <!-- Grouped Events / Chapters -->
       <div id="eventsContainer"></div>
     </div>
@@ -778,91 +770,51 @@
           p.textContent = ev.description || '';
           card.appendChild(p);
 
-          const chipsWrap = document.createElement('div');
-          (ev.photos || []).forEach((ph, phIdx) => {
-            const globalIndex = activeFlatPhotos.length;
-            activeFlatPhotos.push({
-              src: ph.src,
-              caption: ph.caption || `${ev.title || 'Moment'} — Photo ${phIdx + 1}`,
-              eventTitle: ev.title || `Moment ${evIdx + 1}`,
-              eventIndex: evIdx
+          const photos = Array.isArray(ev.photos) ? ev.photos : [];
+          if (photos.length) {
+            const gallery = document.createElement('div');
+            gallery.className = 'space-y-3 mt-3';
+
+            photos.forEach((ph, phIdx) => {
+              const captionText = ph.caption || `${ev.title || 'Moment'} — Photo ${phIdx + 1}`;
+              const frame = document.createElement('div');
+              frame.className = 'keepsake-frame';
+              frame.style.margin = '10px 0 6px';
+
+              const inner = document.createElement('div');
+              inner.className = 'keepsake-inner';
+
+              const img = document.createElement('img');
+              img.src = ph.src;
+              img.alt = captionText;
+              let triedJpg = false;
+              img.onerror = () => {
+                if (!triedJpg && String(ph.src || '').endsWith('.png')) {
+                  triedJpg = true;
+                  img.src = String(ph.src).replace(/\.png$/, '.jpg');
+                  return;
+                }
+                inner.innerHTML = `<div class="p-6 text-sm italic text-[#f5d58b]">Photo not found yet: ${ph.src}</div>`;
+              };
+              inner.appendChild(img);
+              frame.appendChild(inner);
+              gallery.appendChild(frame);
+
+              const cap = document.createElement('div');
+              cap.className = 'photo-caption-bar';
+              cap.style.marginBottom = '10px';
+              cap.textContent = `${ev.title || `Moment ${evIdx + 1}`} • ${captionText} (${phIdx + 1}/${photos.length})`;
+              gallery.appendChild(cap);
             });
 
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = 'photo-chip';
-            chip.dataset.photoIndex = String(globalIndex);
-            chip.textContent = `Photo ${phIdx + 1}`;
-            chip.addEventListener('click', () => {
-              selectPhoto(globalIndex, true);
-            });
-            chipsWrap.appendChild(chip);
-          });
-
-          card.appendChild(chipsWrap);
-
-          // Slot where the active keepsake frame & caption bar dock for this event
-          const slot = document.createElement('div');
-          slot.className = 'event-photo-slot mt-3';
-          card.appendChild(slot);
+            card.appendChild(gallery);
+          }
 
           container.appendChild(card);
         });
 
-        selectPhoto(0, false);
         storyModal.classList.add('open');
         storyModal.scrollTop = 0;
-      }
-
-      function dockPhotoStageToEvent(eventIndex) {
-        const frame = document.getElementById('keepsakeFrame');
-        const bar = document.getElementById('photoCaptionBar');
-        const container = document.getElementById('eventsContainer');
-        if (!frame || !bar || !container) return;
-
-        const targetCard = container.querySelector(`.event-card[data-event-index="${eventIndex}"]`);
-        const slot = targetCard ? targetCard.querySelector('.event-photo-slot') : null;
-        if (!slot) return;
-
-        frame.classList.remove('hidden');
-        bar.classList.remove('hidden');
-        slot.appendChild(frame);
-        slot.appendChild(bar);
-      }
-
-      function selectPhoto(index, shouldScroll = false) {
-        if (!activeFlatPhotos.length) return;
-        activePhotoIndex = (index + activeFlatPhotos.length) % activeFlatPhotos.length;
-        const current = activeFlatPhotos[activePhotoIndex];
-
-        dockPhotoStageToEvent(current.eventIndex);
-
-        const box = document.getElementById('storyPhotoBox');
-        box.innerHTML = '';
-        const img = document.createElement('img');
-        img.src = current.src;
-        img.alt = current.caption;
-        let triedJpg = false;
-        img.onerror = () => {
-          if (!triedJpg && current.src.endsWith('.png')) {
-            triedJpg = true;
-            img.src = current.src.replace(/\.png$/, '.jpg');
-            return;
-          }
-          box.innerHTML = `<div class="p-8 text-sm italic text-[#f5d58b]">Photo not found yet: ${current.src}</div>`;
-        };
-        box.appendChild(img);
-
-        document.getElementById('photoCaption').textContent =
-          `${current.eventTitle} • ${current.caption} (${activePhotoIndex + 1}/${activeFlatPhotos.length})`;
-
-        document.querySelectorAll('.photo-chip').forEach((chip) => {
-          chip.classList.toggle('active', Number(chip.dataset.photoIndex) === activePhotoIndex);
-        });
-
-        if (shouldScroll) {
-          document.getElementById('keepsakeFrame')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
       }
 
       function fillEditor(item) {
@@ -894,13 +846,25 @@
 
       function closeStoryModal() {
         storyModal.classList.remove('open');
+        storyModal.scrollTop = 0;
+        activeFolderName = null;
       }
 
-      document.getElementById('closeStoryBtn')?.addEventListener('click', closeStoryModal);
+      function stepFolder(delta) {
+        if (!folders.length) return;
+        const current = activeFolderName || folders[0].folder;
+        const idx = folders.findIndex(f => f.folder === current);
+        const nextIdx = (idx + delta + folders.length) % folders.length;
+        openFolderModal(folders[nextIdx].folder);
+      }
+
+      document.getElementById('closeStoryBtn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeStoryModal();
+      });
       document.getElementById('prevFolderBtn')?.addEventListener('click', () => stepFolder(-1));
       document.getElementById('nextFolderBtn')?.addEventListener('click', () => stepFolder(1));
-      document.getElementById('prevPhotoBtn')?.addEventListener('click', () => selectPhoto(activePhotoIndex - 1));
-      document.getElementById('nextPhotoBtn')?.addEventListener('click', () => selectPhoto(activePhotoIndex + 1));
 
       storyModal?.addEventListener('click', (e) => {
         if (e.target === storyModal) {
@@ -912,8 +876,11 @@
         if (btn.id === 'closeStoryBtn') closeStoryModal();
         else if (btn.id === 'prevFolderBtn') stepFolder(-1);
         else if (btn.id === 'nextFolderBtn') stepFolder(1);
-        else if (btn.id === 'prevPhotoBtn') selectPhoto(activePhotoIndex - 1);
-        else if (btn.id === 'nextPhotoBtn') selectPhoto(activePhotoIndex + 1);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!storyModal.classList.contains('open')) return;
+        if (e.key === 'Escape') closeStoryModal();
       });
 
       document.addEventListener('keydown', (e) => {
