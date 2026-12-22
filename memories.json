@@ -1,0 +1,247 @@
+{
+"2012": {
+"title": "2012 — Where Our Journey Began",
+"events": [
+{
+"id": "2012-ev-1",
+"title": "Event 1: Badminton & Facebook",
+"description": "Our journey began when we both met in Sydney after Tony invited us to play badminton. Life stayed pretty normal until we exchanged Facebook contacts—and slowly, I started noticing you more. I didn't dare make a move because my semester was ending, and starting a long-distance relationship wasn't easy. 🏸✨",
+"photos": []
+},
+{
+"id": "2012-ev-2",
+"title": "Event 2: Graduation & First Photos",
+"description": "I still remember trying to cheer you up over Facebook Messenger whenever you felt sad. By my graduation in 2012, I was really looking forward to seeing you again. These are our very first photos together, and I'll never forget your handcrafted Happy Graduation Scroll—it was so touching to receive. 🎓📜",
+"photos": [
+{ "src": "2012/DSC02255.jpg", "caption": "First photo together (DSC02255)" },
+{ "src": "2012/DSC02258.jpg", "caption": "Graduation keepsake (DSC02258)" }
+]
+},
+{
+"id": "2012-ev-3",
+"title": "Event 3: Dinner Gathering & Close-Up",
+"description": "We had a dinner gathering that day, and as Tze Hui's junior, you were invited too. I took the chance to get a proper close-up photo with you—and offered to walk you back that night, though you politely turned me down. 🍽️📸",
+"photos": [
+{ "src": "2012/meilian.jpg", "caption": "Close-up with Meilian" }
+]
+},
+{
+"id": "2012-ev-4",
+"title": "Event 4: Darling Harbour & Skype Days",
+"description": "Right before flying back to Malaysia, I asked you out—better to ask than regret it. You picked a humble curry spot, then we chatted by the park near Darling Harbour. I had a strong instinct you were the one, even though you weren't ready for a long-distance relationship yet. I cried on the bus that night, until a stranger beside me said, "Tough day, eh? If you give your very best, you'll never regret trying for what matters most." I texted that I'd keep trying until you said no—and on 10 June 2012 (11 June for you), you hinted we could try. JoJin told me to get a data phone for Skype instead of calling credit, so I grabbed an HTC Butterfly (Samsung was sold out, lol). 🌉💬📱",
+"photos": []
+},
+{
+"id": "2012-ev-5",
+"title": "Event 5: Propose 2012",
+"description": "I planned a romantic welcome for when you landed in KL from Sydney—until you ran over so fast I couldn't flip all the cards, and you told me they were upside down. 🤦‍♂️ Gave you the Froggy gift in the car, then headed to family dinner in my loud old Proton. It didn't end smoothly since you said I didn't leave a great impression on your mum, so I promised I'd do my best to win her over. 🐸❤️",
+"photos": [
+{ "src": "2012/Propose 2012.jpg", "caption": "Propose 2012 cards collage" }
+]
+}
+]
+},
+"2013": {
+"title": "2013 — Early Chapters",
+"events": [
+{
+"id": "2013-ev-1",
+"title": "Event 1: First Adventures",
+"description": "Replace these entries with your real 2013 filenames.",
+"photos": [
+{ "src": "thumb/2013.png", "caption": "2013 keepsake" }
+]
+}
+]
+},
+"2014": {
+"title": "2014 — Early Adventures",
+"events": [
+{
+"id": "2014-ev-1",
+"title": "Event 1: Mosque & City Walk",
+"description": "Three afternoon snapshots from our walk together.",
+"photos": [
+{ "src": "2014/IMAG3448.jpg", "caption": "Square view" },
+{ "src": "2014/IMAG3457.jpg", "caption": "Selfie by the dome" },
+{ "src": "2014/IMAG3481.jpg", "caption": "Heading back" }
+]
+},
+{
+"id": "2014-ev-2",
+"title": "Event 2: Music Practice",
+"description": "One candid frame from the keyboard bench.",
+"photos": [
+{ "src": "2014/IMAG3654.jpg", "caption": "Practice session" }
+]
+},
+{
+"id": "2014-ev-3",
+"title": "Event 3: Festival Parade",
+"description": "Four colorful shots from the street celebration.",
+"photos": [
+{ "src": "2014/IMAG4036.jpg", "caption": "Float arriving" },
+{ "src": "2014/IMAG4037.jpg", "caption": "Crowd & smiles" },
+{ "src": "2014/IMAG4039.jpg", "caption": "Decorated wagon" },
+{ "src": "2014/IMAG4042.jpg", "caption": "Final wave" }
+]
+}
+]
+},
+"2015": {
+"title": "2015 — Milestone Year",
+"events": [
+{
+"id": "2015-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2015 photos and notes here.",
+"photos": [
+{ "src": "thumb/2015.png", "caption": "2015 keepsake" }
+]
+}
+]
+},
+"2016": {
+"title": "2016 — Growing Closer",
+"events": [
+{
+"id": "2016-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2016 photos and notes here.",
+"photos": [
+{ "src": "thumb/2016.png", "caption": "2016 keepsake" }
+]
+}
+]
+},
+"2017": {
+"title": "2017 — Shared Routines",
+"events": [
+{
+"id": "2017-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2017 photos and notes here.",
+"photos": [
+{ "src": "thumb/2017.png", "caption": "2017 keepsake" }
+]
+}
+]
+},
+"2018": {
+"title": "2018 — In Rotation",
+"events": [
+{
+"id": "2018-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2018 photos and notes here.",
+"photos": [
+{ "src": "thumb/2018.png", "caption": "2018 keepsake" }
+]
+}
+]
+},
+"2019": {
+"title": "2019 — Trips & Laughter",
+"events": [
+{
+"id": "2019-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2019 photos and notes here.",
+"photos": [
+{ "src": "thumb/2019.png", "caption": "2019 keepsake" }
+]
+}
+]
+},
+"2020": {
+"title": "2020 — Quiet Year",
+"events": [
+{
+"id": "2020-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2020 photos and notes here.",
+"photos": [
+{ "src": "thumb/2020.png", "caption": "2020 keepsake" }
+]
+}
+]
+},
+"2021": {
+"title": "2021 — Back Into the Light",
+"events": [
+{
+"id": "2021-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2021 photos and notes here.",
+"photos": [
+{ "src": "thumb/2021.png", "caption": "2021 keepsake" }
+]
+}
+]
+},
+"2022": {
+"title": "2022 — Favorite Frames",
+"events": [
+{
+"id": "2022-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2022 photos and notes here.",
+"photos": [
+{ "src": "thumb/2022.png", "caption": "2022 keepsake" }
+]
+}
+]
+},
+"2023": {
+"title": "2023 — Stacked Ornaments",
+"events": [
+{
+"id": "2023-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2023 photos and notes here.",
+"photos": [
+{ "src": "thumb/2023.png", "caption": "2023 keepsake" }
+]
+}
+]
+},
+"2024": {
+"title": "2024 — Recent Chapters",
+"events": [
+{
+"id": "2024-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2024 photos and notes here.",
+"photos": [
+{ "src": "thumb/2024.png", "caption": "2024 keepsake" }
+]
+}
+]
+},
+"2025": {
+"title": "2025 — Fresh Traditions",
+"events": [
+{
+"id": "2025-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2025 photos and notes here.",
+"photos": [
+{ "src": "thumb/2025.png", "caption": "2025 keepsake" }
+]
+}
+]
+},
+"2026": {
+"title": "2026 — Winter Memories",
+"events": [
+{
+"id": "2026-ev-1",
+"title": "Event 1: Highlights",
+"description": "Add your grouped 2026 photos and notes here.",
+"photos": [
+{ "src": "thumb/2026.png", "caption": "2026 keepsake" }
+]
+}
+]
+}
+}

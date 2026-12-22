@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09130e" />
+  <title>Our Everlasting Story</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Base reset and atmospheric evergreen palette */
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07110c;
+      color: #fff2d5;
+      font-family: Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* Centered realistic tree timeline stage */
+    .page {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      position: relative;
+      line-height: 0;
+      box-shadow: 0 0 70px rgba(0, 0, 0, 0.65);
+      background: #09130e;
+    }
+
+    .tree-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    #orbsLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Hanging snowglobe ornaments overlaid on the realistic tree */
+    .orb {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 9.8%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 3px solid #2ea843;
+      background: radial-gradient(circle at 50% 35%, #ffffff, #e9f2ec 82%);
+      box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.72),
+        0 8px 18px rgba(0, 0, 0, 0.52),
+        0 0 18px 4px rgba(255, 223, 138, 0.28),
+        inset 0 0 14px rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      z-index: 3;
+      padding: 0;
+      overflow: visible;
+      pointer-events: auto;
+    }
+
+    /* Hanging gold string above each snowglobe */
+    .orb::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 5px);
+      transform: translateX(-50%);
+      width: 1.5px;
+      height: 28px;
+      background: linear-gradient(to bottom, rgba(255, 232, 163, 0.15), rgba(245, 213, 139, 0.92));
+      pointer-events: none;
+    }
+
+    /* Ornament cap sitting on top of the snowglobe */
+    .orb-cap {
+      position: absolute;
+      left: 50%;
+      top: -6px;
+      transform: translateX(-50%);
+      width: 28%;
+      height: 12%;
+      border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(90deg, #8b6826, #f5d58b 45%, #8b6826);
+      border: 1px solid rgba(255, 242, 200, 0.7);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .orb-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 35%, #ffffff, #e9f2ec 82%);
+    }
+
+    .orb-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    /* Glass specular highlight (kept subtle so faces stay clear) */
+    .orb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 26% 18%, rgba(255, 255, 255, 0.24), transparent 28%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.12), transparent 26%, transparent 76%, rgba(255, 255, 255, 0.08));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .orb:hover,
+    .orb:focus-visible {
+      transform: translate(-50%, -50%) scale(1.12);
+      border-color: #9ef0a8;
+      box-shadow:
+        0 0 0 3px rgba(158, 240, 168, 0.45),
+        0 10px 26px rgba(0, 0, 0, 0.65),
+        0 0 28px 8px rgba(255, 223, 138, 0.55),
+        inset 0 0 18px rgba(255, 255, 255, 0.8);
+      outline: none;
+    }
+
+    .orb.visited {
+      border-color: #d8f3dc;
+      box-shadow:
+        0 0 0 3px rgba(163, 217, 177, 0.25),
+        0 0 18px 5px rgba(245, 213, 139, 0.28),
+        inset 0 0 14px rgba(255, 255, 255, 0.45);
+    }
+
+    .orb-label {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 7px);
+      transform: translateX(-50%);
+      font: 700 clamp(9px, 1.7vw, 12px) / 1.1 Arial, sans-serif;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      color: #fff4d6;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      pointer-events: none;
+      background: rgba(9, 19, 14, 0.82);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 213, 139, 0.55);
+      z-index: 6;
+    }
+
+    /* Footer styling */
+    .footer {
+      background: linear-gradient(#09130e, #050b08);
+      text-align: center;
+      padding: 34px 18px 52px;
+      line-height: 1.6;
+      border-top: 1px solid rgba(245, 213, 139, 0.16);
+    }
+
+    .footer h2 {
+      font-size: clamp(23px, 5vw, 34px);
+      font-weight: normal;
+      font-style: italic;
+      color: #f5d58b;
+      margin: 0 0 10px;
+    }
+
+    .footer p {
+      font: 13px / 1.7 Arial, sans-serif;
+      color: #cfc6b2;
+      max-width: 540px;
+      margin: 0 auto 18px;
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 8, 0.93);
+      z-index: 40;
+      display: none;
+      overflow: auto;
+      padding: 18px;
+      line-height: 1.5;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal.open {
+      display: block;
+    }
+
+    .panel {
+      max-width: 760px;
+      margin: 4vh auto;
+      background: linear-gradient(145deg, #1b3b2b, #0c1a12);
+      border: 1px solid rgba(197, 165, 104, 0.55);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    .back {
+      background: transparent;
+      border: 1px solid #d3b878;
+      color: #f5d58b;
+      border-radius: 30px;
+      padding: 9px 15px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .back:hover,
+    .back:focus-visible {
+      background: rgba(245, 213, 139, 0.14);
+      outline: none;
+    }
+
+    .panel h2 {
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: normal;
+      font-style: italic;
+      color: #f5d58b;
+      margin: 18px 0 4px;
+    }
+
+    .date {
+      font: 11px / 1.4 Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #cbbd9c;
+      margin-bottom: 16px;
+    }
+
+    /* Keepsake / Museum mat photo frame */
+    .keepsake-frame {
+      margin: 14px 0 10px;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f7f1e3, #e7dec8);
+      border: 2px solid #c5a568;
+      box-shadow:
+        inset 0 0 0 5px #172d21,
+        inset 0 0 0 7px #d8be84,
+        0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .keepsake-inner {
+      background: #0b140f;
+      padding: 10px;
+      border: 1px solid rgba(25, 25, 25, 0.25);
+      display: grid;
+      place-items: center;
+    }
+
+    .keepsake-inner img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font: 12px / 1.4 Arial, sans-serif;
+      color: #d6cbb2;
+      margin-bottom: 16px;
+    }
+
+    /* Event / Chapter cards inside a year */
+    .event-card {
+      background: rgba(8, 18, 13, 0.72);
+      border: 1px solid rgba(215, 187, 123, 0.28);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .event-title {
+      font-size: 18px;
+      font-style: italic;
+      color: #f5d58b;
+      margin: 0 0 6px;
+    }
+
+    .event-story {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #eee4d0;
+      margin: 0 0 12px;
+    }
+
+    .photo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      margin: 0 6px 6px 0;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 213, 139, 0.55);
+      background: rgba(245, 213, 139, 0.12);
+      color: #fff2d5;
+      font: 12px / 1.2 Arial, sans-serif;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .photo-chip:hover,
+    .photo-chip.active {
+      background: rgba(245, 213, 139, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #132b1f;
+      color: #fff2d5;
+      border: 1px solid rgba(245, 213, 139, 0.55);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font: 12px / 1.2 Arial, sans-serif;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .orb { width: 11.8%; border-width: 2px; }
+      .panel { padding: 16px; }
+      .keepsake-frame { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Realistic Tree Canvas + Hanging Snowglobe Orbs -->
+    <div class="page" id="treePage">
+      <img
+        id="treeArtImg"
+        class="tree-art"
+        src="Tree.png"
+        alt="A tall, glowing Christmas tree decorated with snowglobe memory ornaments"
+      />
+      <div id="orbsLayer" aria-label="Interactive snowglobe memory orbs"></div>
+    </div>
+
+    <!-- Footer & Folder Sync Controls -->
+    <footer class="footer">
+      <h2>Our Everlasting Story</h2>
+      <p>
+        Hosted set: <code>index.html</code>, <code>memories.json</code>, <code>Tree.png</code> (or <code>Tree.jpg</code>),
+        <code>thumb/</code>, and your year folders.
+      </p>
+
+      <div id="viewerControls" class="flex flex-wrap items-center justify-center gap-3">
+        <label class="back inline-flex items-center gap-2 cursor-pointer" for="folderPicker">
+          Link Local Folders
+        </label>
+        <input id="folderPicker" type="file" webkitdirectory directory multiple class="hidden" />
+        <button id="openEditorBtn" type="button" class="back">Customize Orbs &amp; Photos</button>
+        <button id="resetBtn" type="button" class="back">Reset</button>
+      </div>
+
+      <div id="statusLine" class="mt-4 text-xs text-[#a99e87]" style="font-family: Arial, sans-serif;"></div>
+    </footer>
+  </main>
+
+  <!-- Memory Story, Events & Keepsake Gallery Modal -->
+  <div id="storyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+    <div class="panel">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button id="closeStoryBtn" type="button" class="back">&larr; Back to Tree</button>
+        <div class="flex items-center gap-2">
+          <button id="prevFolderBtn" type="button" class="back">Prev Year</button>
+          <button id="nextFolderBtn" type="button" class="back">Next Year</button>
+        </div>
+      </div>
+
+      <h2 id="storyTitle"></h2>
+      <div id="storyDate" class="date"></div>
+
+      <!-- Keepsake Framed Photo Stage -->
+      <div class="keepsake-frame">
+        <div id="storyPhotoBox" class="keepsake-inner"></div>
+      </div>
+
+      <div class="photo-caption-bar">
+        <span id="photoCaption"></span>
+        <div class="flex items-center gap-2">
+          <button id="prevPhotoBtn" type="button" class="back" style="padding: 5px 12px;">&lsaquo; Photo</button>
+          <button id="nextPhotoBtn" type="button" class="back" style="padding: 5px 12px;">Photo &rsaquo;</button>
+        </div>
+      </div>
+
+      <!-- Grouped Events / Chapters -->
+      <div id="eventsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Customization Editor Modal (hidden when LOCK_EDITOR = true) -->
+  <div id="editorModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="panel">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h2 id="editorTitle" style="margin: 0;">Customize Folder Orbs</h2>
+        <button id="closeEditorBtn" type="button" class="back">Close</button>
+      </div>
+
+      <div class="space-y-4" style="font-family: Arial, sans-serif;">
+        <div>
+          <label class="block text-xs text-[#f5d58b] mb-1" for="folderSelect">Select Folder / Year</label>
+          <select id="folderSelect" class="w-full rounded-xl border border-[#c5a568]/50 bg-[#0b1811] px-3.5 py-2.5 text-sm text-[#fff2d5]"></select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#f5d58b] mb-1" for="fieldLabel">Ornament Label</label>
+            <input id="fieldLabel" type="text" class="w-full rounded-xl border border-[#c5a568]/50 bg-[#0b1811] px-3.5 py-2 text-sm text-[#fff2d5]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#f5d58b] mb-1" for="fieldFolder">Folder Name</label>
+            <input id="fieldFolder" type="text" class="w-full rounded-xl border border-[#c5a568]/50 bg-[#0b1811] px-3.5 py-2 text-sm text-[#fff2d5]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#f5d58b] mb-1" for="fieldX">Horizontal Position (%)</label>
+            <input id="fieldX" type="number" min="5" max="95" step="0.5" class="w-full rounded-xl border border-[#c5a568]/50 bg-[#0b1811] px-3.5 py-2 text-sm text-[#fff2d5]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#f5d58b] mb-1" for="fieldY">Vertical Position (%)</label>
+            <input id="fieldY" type="number" min="5" max="95" step="0.5" class="w-full rounded-xl border border-[#c5a568]/50 bg-[#0b1811] px-3.5 py-2 text-sm text-[#fff2d5]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#f5d58b] mb-1" for="fieldStory">Fallback Story</label>
+          <textarea id="fieldStory" rows="2" class="w-full rounded-xl border border-[#c5a568]/50 bg-[#0b1811] px-3.5 py-2 text-sm text-[#fff2d5]"></textarea>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button id="saveFolderBtn" type="button" class="back" style="background: rgba(245, 213, 139, 0.2);">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'christmas_project_folders_v4';
+      const VISITED_KEY = 'christmas_project_visited_v4';
+      const TREE_SRC = 'Tree.png';
+
+      // Set to true before hosting for your wife so she can only view & browse
+      const LOCK_EDITOR = true;
+
+      const DEFAULT_FOLDERS = [
+        { folder: '2012', label: '2012', x: 50.5, y: 16.5, story: 'Where the story began.' },
+        { folder: '2013', label: '2013', x: 42.5, y: 26.5, story: 'Early chapters and first frames.' },
+        { folder: '2014', label: '2014', x: 61.5, y: 30.0, story: 'Moments that started taking shape.' },
+        { folder: '2015', label: '2015', x: 36.5, y: 36.0, story: 'A milestone year on the branches.' },
+        { folder: '2016', label: '2016', x: 53.0, y: 40.5, story: 'Growing closer through every season.' },
+        { folder: '2017', label: '2017', x: 72.5, y: 44.5, story: 'New snapshots and shared routines.' },
+        { folder: '2018', label: '2018', x: 28.0, y: 49.5, story: 'Moments that stayed in rotation.' },
+        { folder: '2019', label: '2019', x: 47.0, y: 54.5, story: 'Laughter, trips, and late nights.' },
+        { folder: '2020', label: '2020', x: 66.0, y: 59.5, story: 'Holding steady through a quiet year.' },
+        { folder: '2021', label: '2021', x: 19.5, y: 65.5, story: 'Stepping back out into the light.' },
+        { folder: '2022', label: '2022', x: 37.5, y: 71.0, story: 'Another year of favorite frames.' },
+        { folder: '2023', label: '2023', x: 77.5, y: 70.5, story: 'Stories stacked like ornaments.' },
+        { folder: '2024', label: '2024', x: 57.5, y: 77.5, story: 'Recent chapters still glowing bright.' },
+        { folder: '2025', label: '2025', x: 39.0, y: 82.0, story: 'Fresh traditions on the branches.' },
+        { folder: '2026', label: '2026', x: 78.5, y: 83.5, story: 'This year’s winter memories.' }
+      ];
+
+      let folders = loadFolders();
+      let visited = new Set(loadVisited());
+      let curatedData = {}; // year -> { title, events: [{ id, title, description, photos: [{ src, caption }] }] }
+      let sessionPhotos = new Map(); // folderLower -> [{ name, url }]
+      let activeFolderName = null;
+      let activeFlatPhotos = [];
+      let activePhotoIndex = 0;
+
+      const treeArtImg = document.getElementById('treeArtImg');
+      const orbsLayer = document.getElementById('orbsLayer');
+      const statusLine = document.getElementById('statusLine');
+      const storyModal = document.getElementById('storyModal');
+      const editorModal = document.getElementById('editorModal');
+      const folderSelect = document.getElementById('folderSelect');
+
+      function loadFolders() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return DEFAULT_FOLDERS.map(f => ({ ...f }));
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_FOLDERS.map(f => ({ ...f }));
+        } catch {
+          return DEFAULT_FOLDERS.map(f => ({ ...f }));
+        }
+      }
+
+      function saveFolders() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(folders)); } catch {}
+      }
+
+      function loadVisited() {
+        try {
+          const raw = localStorage.getItem(VISITED_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch { return []; }
+      }
+
+      function saveVisited() {
+        try { localStorage.setItem(VISITED_KEY, JSON.stringify(Array.from(visited))); } catch {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      function makeFallbackTreeDataUri() {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1120">
+          <rect width="760" height="1120" fill="#09130e"/>
+          <polygon points="380,110 150,940 610,940" fill="#173827"/>
+          <rect x="342" y="940" width="76" height="110" fill="#4a2e1b"/>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      function initTreeImage() {
+        let triedJpg = false;
+        treeArtImg.onerror = () => {
+          if (!triedJpg) {
+            triedJpg = true;
+            treeArtImg.src = 'Tree.jpg';
+            return;
+          }
+          treeArtImg.onerror = null;
+          treeArtImg.src = makeFallbackTreeDataUri();
+        };
+        treeArtImg.src = TREE_SRC;
+      }
+
+      async function loadMemoriesJson() {
+        try {
+          const res = await fetch('memories.json', { cache: 'no-store' });
+          if (!res.ok) return;
+          const json = await res.json();
+          if (json && typeof json === 'object') {
+            curatedData = json;
+            updateStatusLine();
+          }
+        } catch {
+          // Local file:// opens often block fetch; fallback still works cleanly
+        }
+      }
+
+      function getThumbnailForFolder(folderName) {
+        const key = String(folderName || '').toLowerCase();
+        const linked = sessionPhotos.get(key) || [];
+        if (linked.length) return linked[0].url;
+        const yearObj = curatedData[folderName];
+        if (yearObj && Array.isArray(yearObj.events)) {
+          for (const ev of yearObj.events) {
+            if (ev.photos && ev.photos.length && ev.photos[0].src) {
+              return ev.photos[0].src;
+            }
+          }
+        }
+        return `thumb/${encodeURIComponent(folderName)}.png`;
+      }
+
+      function renderOrbs() {
+        orbsLayer.innerHTML = '';
+        folders.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'orb' + (visited.has(item.folder) ? ' visited' : '');
+          btn.style.left = `${item.x}%`;
+          btn.style.top = `${item.y}%`;
+          btn.setAttribute('aria-label', `${item.label} snowglobe folder`);
+
+          const cap = document.createElement('span');
+          cap.className = 'orb-cap';
+          cap.setAttribute('aria-hidden', 'true');
+
+          const inner = document.createElement('div');
+          inner.className = 'orb-inner';
+
+          const img = document.createElement('img');
+          img.src = getThumbnailForFolder(item.folder);
+          img.alt = item.label;
+          let triedJpg = false;
+          img.onerror = () => {
+            if (!triedJpg && img.src.includes('thumb/')) {
+              triedJpg = true;
+              img.src = `thumb/${encodeURIComponent(item.folder)}.jpg`;
+              return;
+            }
+            img.remove();
+          };
+          inner.appendChild(img);
+
+          const label = document.createElement('span');
+          label.className = 'orb-label';
+          label.textContent = item.label;
+
+          btn.appendChild(cap);
+          btn.appendChild(inner);
+          btn.appendChild(label);
+          btn.addEventListener('click', () => openFolderModal(item.folder));
+          orbsLayer.appendChild(btn);
+        });
+        updateStatusLine();
+      }
+
+      function updateStatusLine() {
+        const curatedYears = Object.keys(curatedData).length;
+        statusLine.textContent = LOCK_EDITOR
+          ? `Viewer mode • ${folders.length} snowglobes (2012–2026)${curatedYears ? ` • ${curatedYears} curated years` : ''} • Visited ${visited.size}/${folders.length}`
+          : `Editor unlocked • ${folders.length} snowglobes • Visited ${visited.size}/${folders.length}`;
+      }
+
+      function buildEventsForYear(item) {
+        const yearObj = curatedData[item.folder];
+        if (yearObj && Array.isArray(yearObj.events) && yearObj.events.length) {
+          return yearObj.events;
+        }
+        const key = String(item.folder || '').toLowerCase();
+        const linked = sessionPhotos.get(key) || [];
+        if (linked.length) {
+          return [{
+            id: 'linked',
+            title: `${item.label} Moments`,
+            description: item.story || 'Photos linked from your local folder.',
+            photos: linked.map((p, i) => ({ src: p.url, caption: p.name || `Photo ${i + 1}` }))
+          }];
+        }
+        return [{
+          id: 'default',
+          title: `${item.label} Chapter`,
+          description: item.story || 'Add grouped events for this year in memories.json.',
+          photos: [{ src: `thumb/${encodeURIComponent(item.folder)}.png`, caption: `${item.folder} thumbnail` }]
+        }];
+      }
+
+      function openFolderModal(folderName) {
+        const idx = folders.findIndex(f => f.folder === folderName);
+        if (idx === -1) return;
+        const item = folders[idx];
+        activeFolderName = item.folder;
+
+        visited.add(item.folder);
+        saveVisited();
+        renderOrbs();
+
+        const yearObj = curatedData[item.folder];
+        document.getElementById('storyTitle').textContent = (yearObj && yearObj.title) || `${item.label} Memories`;
+        document.getElementById('storyDate').textContent = `Folder: ${item.folder}`;
+
+        const events = buildEventsForYear(item);
+        activeFlatPhotos = [];
+        const container = document.getElementById('eventsContainer');
+        container.innerHTML = '';
+
+        events.forEach((ev, evIdx) => {
+          const card = document.createElement('div');
+          card.className = 'event-card';
+
+          const h3 = document.createElement('h3');
+          h3.className = 'event-title';
+          h3.textContent = ev.title || `Event ${evIdx + 1}`;
+          card.appendChild(h3);
+
+          const p = document.createElement('p');
+          p.className = 'event-story';
+          p.textContent = ev.description || '';
+          card.appendChild(p);
+
+          const chipsWrap = document.createElement('div');
+          (ev.photos || []).forEach((ph, phIdx) => {
+            const globalIndex = activeFlatPhotos.length;
+            activeFlatPhotos.push({
+              src: ph.src,
+              caption: ph.caption || `${ev.title || 'Event'} — Photo ${phIdx + 1}`,
+              eventTitle: ev.title || `Event ${evIdx + 1}`
+            });
+
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'photo-chip';
+            chip.dataset.photoIndex = String(globalIndex);
+            chip.textContent = `Photo ${phIdx + 1}`;
+            chip.addEventListener('click', () => selectPhoto(globalIndex));
+            chipsWrap.appendChild(chip);
+          });
+
+          card.appendChild(chipsWrap);
+          container.appendChild(card);
+        });
+
+        selectPhoto(0);
+        storyModal.classList.add('open');
+      }
+
+      function selectPhoto(index) {
+        if (!activeFlatPhotos.length) return;
+        activePhotoIndex = (index + activeFlatPhotos.length) % activeFlatPhotos.length;
+        const current = activeFlatPhotos[activePhotoIndex];
+
+        const box = document.getElementById('storyPhotoBox');
+        box.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = current.src;
+        img.alt = current.caption;
+        let triedJpg = false;
+        img.onerror = () => {
+          if (!triedJpg && current.src.endsWith('.png')) {
+            triedJpg = true;
+            img.src = current.src.replace(/\.png$/, '.jpg');
+            return;
+          }
+          box.innerHTML = `<div class="p-8 text-sm italic text-[#f5d58b]">Photo not found yet: ${current.src}</div>`;
+        };
+        box.appendChild(img);
+
+        document.getElementById('photoCaption').textContent =
+          `${current.eventTitle} • ${current.caption} (${activePhotoIndex + 1}/${activeFlatPhotos.length})`;
+
+        document.querySelectorAll('.photo-chip').forEach((chip) => {
+          chip.classList.toggle('active', Number(chip.dataset.photoIndex) === activePhotoIndex);
+        });
+      }
+
+      function stepFolder(delta) {
+        if (!folders.length) return;
+        const idx = folders.findIndex(f => f.folder === activeFolderName);
+        const nextIdx = (idx + delta + folders.length) % folders.length;
+        openFolderModal(folders[nextIdx].folder);
+      }
+
+      function populateFolderSelect(selectedFolder) {
+        folderSelect.innerHTML = '';
+        folders.forEach(f => {
+          const opt = document.createElement('option');
+          opt.value = f.folder;
+          opt.textContent = `${f.label} (${f.folder})`;
+          folderSelect.appendChild(opt);
+        });
+        const target = folders.find(f => f.folder === selectedFolder) || folders[0];
+        if (target) {
+          folderSelect.value = target.folder;
+          fillEditor(target);
+        }
+      }
+
+      function fillEditor(item) {
+        document.getElementById('fieldLabel').value = item.label || '';
+        document.getElementById('fieldFolder').value = item.folder || '';
+        document.getElementById('fieldX').value = item.x ?? 50;
+        document.getElementById('fieldY').value = item.y ?? 50;
+        document.getElementById('fieldStory').value = item.story || '';
+      }
+
+      // Events
+      document.getElementById('folderPicker').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        sessionPhotos.clear();
+        let matched = 0;
+        files.forEach(file => {
+          if (!file.type || !file.type.startsWith('image/')) return;
+          const parts = (file.webkitRelativePath || '').split('/').filter(Boolean);
+          if (parts.length >= 2) {
+            const parentFolder = parts[parts.length - 2].toLowerCase();
+            if (!sessionPhotos.has(parentFolder)) sessionPhotos.set(parentFolder, []);
+            sessionPhotos.get(parentFolder).push({ name: file.name, url: URL.createObjectURL(file) });
+            matched++;
+          }
+        });
+        renderOrbs();
+        showToast(matched ? `Linked ${matched} photos.` : 'No subfolder photos matched.');
+      });
+
+      document.getElementById('closeStoryBtn').addEventListener('click', () => storyModal.classList.remove('open'));
+      document.getElementById('prevFolderBtn').addEventListener('click', () => stepFolder(-1));
+      document.getElementById('nextFolderBtn').addEventListener('click', () => stepFolder(1));
+      document.getElementById('prevPhotoBtn').addEventListener('click', () => selectPhoto(activePhotoIndex - 1));
+      document.getElementById('nextPhotoBtn').addEventListener('click', () => selectPhoto(activePhotoIndex + 1));
+
+      document.getElementById('openEditorBtn').addEventListener('click', () => {
+        if (LOCK_EDITOR) return;
+        populateFolderSelect(activeFolderName);
+        editorModal.classList.add('open');
+      });
+      document.getElementById('closeEditorBtn').addEventListener('click', () => editorModal.classList.remove('open'));
+      folderSelect.addEventListener('change', () => {
+        const item = folders.find(f => f.folder === folderSelect.value);
+        if (item) fillEditor(item);
+      });
+
+      document.getElementById('saveFolderBtn').addEventListener('click', () => {
+        const item = folders.find(f => f.folder === folderSelect.value);
+        if (!item) return;
+        item.label = document.getElementById('fieldLabel').value.trim() || item.folder;
+        item.folder = document.getElementById('fieldFolder').value.trim() || item.folder;
+        item.x = Math.min(95, Math.max(5, parseFloat(document.getElementById('fieldX').value) || 50));
+        item.y = Math.min(95, Math.max(5, parseFloat(document.getElementById('fieldY').value) || 50));
+        item.story = document.getElementById('fieldStory').value.trim();
+        saveFolders();
+        renderOrbs();
+        showToast('Saved changes.');
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(VISITED_KEY);
+        } catch {}
+        folders = DEFAULT_FOLDERS.map(f => ({ ...f }));
+        visited = new Set();
+        sessionPhotos.clear();
+        renderOrbs();
+        showToast('Reset to defaults.');
+      });
+
+      const controls = document.getElementById('viewerControls');
+      if (LOCK_EDITOR && controls) {
+        controls.style.display = 'none';
+        editorModal.classList.remove('open');
+      }
+
+      initTreeImage();
+      renderOrbs();
+      loadMemoriesJson();
+    })();
+  </script>
+</body>
+</html>
