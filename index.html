@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     /* Base reset and atmospheric evergreen palette */
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
@@ -582,14 +582,18 @@
       async function loadMemoriesJson() {
         try {
           const res = await fetch('memories.json', { cache: 'no-store' });
-          if (!res.ok) return;
+          if (!res.ok) {
+            statusLine.textContent = `Viewer mode • memories.json HTTP ${res.status} (using fallback)`;
+            return;
+          }
           const json = await res.json();
           if (json && typeof json === 'object') {
             curatedData = json;
+            renderOrbs();
             updateStatusLine();
           }
-        } catch {
-          // Local file:// opens often block fetch; fallback still works cleanly
+        } catch (err) {
+          statusLine.textContent = `Viewer mode • memories.json error: ${err && err.message ? err.message : 'failed to parse'} (using fallback)`;
         }
       }
 
@@ -819,11 +823,37 @@
         showToast(matched ? `Linked ${matched} photos.` : 'No subfolder photos matched.');
       });
 
-      document.getElementById('closeStoryBtn').addEventListener('click', () => storyModal.classList.remove('open'));
-      document.getElementById('prevFolderBtn').addEventListener('click', () => stepFolder(-1));
-      document.getElementById('nextFolderBtn').addEventListener('click', () => stepFolder(1));
-      document.getElementById('prevPhotoBtn').addEventListener('click', () => selectPhoto(activePhotoIndex - 1));
-      document.getElementById('nextPhotoBtn').addEventListener('click', () => selectPhoto(activePhotoIndex + 1));
+      function closeStoryModal() {
+        storyModal.classList.remove('open');
+      }
+
+      document.getElementById('closeStoryBtn')?.addEventListener('click', closeStoryModal);
+      document.getElementById('prevFolderBtn')?.addEventListener('click', () => stepFolder(-1));
+      document.getElementById('nextFolderBtn')?.addEventListener('click', () => stepFolder(1));
+      document.getElementById('prevPhotoBtn')?.addEventListener('click', () => selectPhoto(activePhotoIndex - 1));
+      document.getElementById('nextPhotoBtn')?.addEventListener('click', () => selectPhoto(activePhotoIndex + 1));
+
+      // Delegated fallback inside storyModal so buttons always respond even after re-renders
+      storyModal?.addEventListener('click', (e) => {
+        if (e.target === storyModal) {
+          closeStoryModal();
+          return;
+        }
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn.id === 'closeStoryBtn') closeStoryModal();
+        else if (btn.id === 'prevFolderBtn') stepFolder(-1);
+        else if (btn.id === 'nextFolderBtn') stepFolder(1);
+        else if (btn.id === 'prevPhotoBtn') selectPhoto(activePhotoIndex - 1);
+        else if (btn.id === 'nextPhotoBtn') selectPhoto(activePhotoIndex + 1);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!storyModal.classList.contains('open')) return;
+        if (e.key === 'Escape') closeStoryModal();
+        else if (e.key === 'ArrowLeft') selectPhoto(activePhotoIndex - 1);
+        else if (e.key === 'ArrowRight') selectPhoto(activePhotoIndex + 1);
+      });
 
       document.getElementById('openEditorBtn').addEventListener('click', () => {
         if (LOCK_EDITOR) return;
