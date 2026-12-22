@@ -250,8 +250,8 @@
 
     /* Keepsake / Museum mat photo frame */
     .keepsake-frame {
-      margin: 14px 0 10px;
-      padding: 16px;
+      margin: 12px 0 6px;
+      padding: 14px;
       border-radius: 14px;
       background: linear-gradient(145deg, #f7f1e3, #e7dec8);
       border: 2px solid #c5a568;
@@ -284,7 +284,7 @@
       gap: 8px;
       font: 12px / 1.4 Arial, sans-serif;
       color: #d6cbb2;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     /* Event / Chapter cards inside a year */
@@ -308,27 +308,6 @@
       line-height: 1.8;
       color: #eee4d0;
       margin: 0 0 12px;
-    }
-
-    .photo-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      margin: 0 6px 6px 0;
-      border-radius: 999px;
-      border: 1px solid rgba(245, 213, 139, 0.55);
-      background: rgba(245, 213, 139, 0.12);
-      color: #fff2d5;
-      font: 12px / 1.2 Arial, sans-serif;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.18s ease;
-    }
-
-    .photo-chip:hover,
-    .photo-chip.active {
-      background: rgba(245, 213, 139, 0.3);
-      transform: translateY(-1px);
     }
 
     .toast {
@@ -409,12 +388,7 @@
       <h2 id="storyTitle"></h2>
       <div id="storyDate" class="date"></div>
 
-      <!-- Keepsake Framed Photo Stage (moved inline into the active event card) -->
-      <div id="keepsakeFrame" class="keepsake-frame hidden">
-        <div id="storyPhotoBox" class="keepsake-inner"></div>
-      </div>
-
-      <!-- Grouped Events / Chapters -->
+      <!-- Grouped Events / Chapters with Inline Photos -->
       <div id="eventsContainer"></div>
     </div>
   </div>
@@ -498,22 +472,7 @@
         { folder: '2026', label: '2026', x: 78.5, y: 83.5, story: 'This year’s winter memories.' }
       ];
 
-      let folders = loadFolders();
-      let visited = new Set(loadVisited());
-      let curatedData = {};
-      let sessionPhotos = new Map();
-      let activeFolderName = null;
-      let activeFlatPhotos = [];
-      let activePhotoIndex = 0;
-
-      const treeArtImg = document.getElementById('treeArtImg');
-      const orbsLayer = document.getElementById('orbsLayer');
-      const statusLine = document.getElementById('statusLine');
-      const storyModal = document.getElementById('storyModal');
-      const editorModal = document.getElementById('editorModal');
-      const folderSelect = document.getElementById('folderSelect');
-
-      const EMBEDDED_FALLBACK_2012 = {
+      const EMBEDDED_FALLBACK = {
         "2012": {
           "title": "2012 — Where Our Journey Began",
           "events": [
@@ -555,8 +514,35 @@
               ]
             }
           ]
+        },
+        "2013": {
+          "title": "2013 — Skype Calls & Distance Test",
+          "events": [
+            {
+              "id": "2013-ev-1",
+              "title": "Long Distance, Audit Hours & Architecture Nights",
+              "description": "2013 is a memorable year for us because this is where the test on both of us being in a long distance relationship. Me being an Auditor and you being architecture student sometime is our blessing in disguise as we are both having very tight hour at work / assignments. Despite that, now that the skype is free as long as we have internet, it become our main medium of communication. Every time we skype, I secretly screenshot your photo whenever we skype just as a safekeeping and reminder that our relationship doesn't come easy. Seeing the timeline never stop at 2013 shows that we made it to the next level of relationship. 💻❤️",
+              "photos": Array.from({ length: 23 }, (_, i) => ({
+                src: `2013/Video ${i + 1}.png`,
+                caption: `Skype screenshot ${i + 1}`
+              }))
+            }
+          ]
         }
       };
+
+      let folders = loadFolders();
+      let visited = new Set(loadVisited());
+      let curatedData = {};
+      let sessionPhotos = new Map();
+      let activeFolderName = null;
+
+      const treeArtImg = document.getElementById('treeArtImg');
+      const orbsLayer = document.getElementById('orbsLayer');
+      const statusLine = document.getElementById('statusLine');
+      const storyModal = document.getElementById('storyModal');
+      const editorModal = document.getElementById('editorModal');
+      const folderSelect = document.getElementById('folderSelect');
 
       function loadFolders() {
         try {
@@ -619,31 +605,31 @@
       async function loadMemoriesJson() {
         const baseHref = window.location.href || '';
         if (!baseHref || baseHref.startsWith('blob:') || baseHref.startsWith('data:')) {
-          curatedData = { ...EMBEDDED_FALLBACK_2012 };
+          curatedData = { ...EMBEDDED_FALLBACK };
           renderOrbs();
-          statusLine.textContent = 'Preview sandbox • using embedded 2012 fallback (memories.json loads on GitHub Pages)';
+          statusLine.textContent = 'Preview sandbox • using embedded fallback (memories.json loads on GitHub Pages)';
           return;
         }
         const jsonUrl = new URL('memories.json', baseHref).href + '?v=' + Date.now();
         try {
           const res = await fetch(jsonUrl, { cache: 'no-store' });
           if (!res.ok) {
-            curatedData = { ...EMBEDDED_FALLBACK_2012 };
+            curatedData = { ...EMBEDDED_FALLBACK };
             renderOrbs();
-            statusLine.textContent = `Viewer mode • memories.json HTTP ${res.status} • using 2012 fallback`;
+            statusLine.textContent = `Viewer mode • memories.json HTTP ${res.status} • using fallback`;
             return;
           }
           const rawText = await res.text();
           const json = JSON.parse(rawText);
           if (json && typeof json === 'object') {
-            curatedData = json;
+            curatedData = { ...EMBEDDED_FALLBACK, ...json };
             renderOrbs();
             updateStatusLine();
           }
         } catch (err) {
-          curatedData = { ...EMBEDDED_FALLBACK_2012 };
+          curatedData = { ...EMBEDDED_FALLBACK };
           renderOrbs();
-          statusLine.textContent = `Viewer mode • memories.json error: ${err && err.message ? err.message : 'failed to parse'} • using 2012 fallback`;
+          statusLine.textContent = `Viewer mode • memories.json error: ${err && err.message ? err.message : 'failed to parse'} • using fallback`;
         }
       }
 
@@ -751,7 +737,6 @@
         document.getElementById('storyDate').textContent = `Folder: ${item.folder}`;
 
         const events = buildEventsForYear(item);
-        activeFlatPhotos = [];
         const container = document.getElementById('eventsContainer');
         container.innerHTML = '';
 
@@ -779,7 +764,6 @@
               const captionText = ph.caption || `${ev.title || 'Moment'} — Photo ${phIdx + 1}`;
               const frame = document.createElement('div');
               frame.className = 'keepsake-frame';
-              frame.style.margin = '10px 0 6px';
 
               const inner = document.createElement('div');
               inner.className = 'keepsake-inner';
@@ -802,7 +786,6 @@
 
               const cap = document.createElement('div');
               cap.className = 'photo-caption-bar';
-              cap.style.marginBottom = '10px';
               cap.textContent = `${ev.title || `Moment ${evIdx + 1}`} • ${captionText} (${phIdx + 1}/${photos.length})`;
               gallery.appendChild(cap);
             });
@@ -815,6 +798,35 @@
 
         storyModal.classList.add('open');
         storyModal.scrollTop = 0;
+      }
+
+      function closeStoryModal() {
+        storyModal.classList.remove('open');
+        storyModal.scrollTop = 0;
+        activeFolderName = null;
+      }
+
+      function stepFolder(delta) {
+        if (!folders.length) return;
+        const current = activeFolderName || folders[0].folder;
+        const idx = folders.findIndex(f => f.folder === current);
+        const nextIdx = (idx + delta + folders.length) % folders.length;
+        openFolderModal(folders[nextIdx].folder);
+      }
+
+      function populateFolderSelect(selectedFolder) {
+        folderSelect.innerHTML = '';
+        folders.forEach(f => {
+          const opt = document.createElement('option');
+          opt.value = f.folder;
+          opt.textContent = `${f.label} (${f.folder})`;
+          folderSelect.appendChild(opt);
+        });
+        const target = folders.find(f => f.folder === selectedFolder) || folders[0];
+        if (target) {
+          folderSelect.value = target.folder;
+          fillEditor(target);
+        }
       }
 
       function fillEditor(item) {
@@ -844,50 +856,21 @@
         showToast(matched ? `Linked ${matched} photos.` : 'No subfolder photos matched.');
       });
 
-      function closeStoryModal() {
-        storyModal.classList.remove('open');
-        storyModal.scrollTop = 0;
-        activeFolderName = null;
-      }
-
-      function stepFolder(delta) {
-        if (!folders.length) return;
-        const current = activeFolderName || folders[0].folder;
-        const idx = folders.findIndex(f => f.folder === current);
-        const nextIdx = (idx + delta + folders.length) % folders.length;
-        openFolderModal(folders[nextIdx].folder);
-      }
-
-      document.getElementById('closeStoryBtn')?.addEventListener('click', (e) => {
+      document.getElementById('closeStoryBtn').addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
         closeStoryModal();
       });
-      document.getElementById('prevFolderBtn')?.addEventListener('click', () => stepFolder(-1));
-      document.getElementById('nextFolderBtn')?.addEventListener('click', () => stepFolder(1));
+      document.getElementById('prevFolderBtn').addEventListener('click', () => stepFolder(-1));
+      document.getElementById('nextFolderBtn').addEventListener('click', () => stepFolder(1));
 
-      storyModal?.addEventListener('click', (e) => {
-        if (e.target === storyModal) {
-          closeStoryModal();
-          return;
-        }
-        const btn = e.target.closest('button');
-        if (!btn) return;
-        if (btn.id === 'closeStoryBtn') closeStoryModal();
-        else if (btn.id === 'prevFolderBtn') stepFolder(-1);
-        else if (btn.id === 'nextFolderBtn') stepFolder(1);
+      storyModal.addEventListener('click', (e) => {
+        if (e.target === storyModal) closeStoryModal();
       });
 
       document.addEventListener('keydown', (e) => {
         if (!storyModal.classList.contains('open')) return;
         if (e.key === 'Escape') closeStoryModal();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (!storyModal.classList.contains('open')) return;
-        if (e.key === 'Escape') closeStoryModal();
-        else if (e.key === 'ArrowLeft') selectPhoto(activePhotoIndex - 1);
-        else if (e.key === 'ArrowRight') selectPhoto(activePhotoIndex + 1);
       });
 
       document.getElementById('openEditorBtn').addEventListener('click', () => {
