@@ -326,14 +326,24 @@
 ]
 },
 "2016": {
-"title": "2016 — Growing Closer",
+"title": "2016 — Buying Our Home & Coming Back for Good",
 "events": [
 {
 "id": "2016-ev-1",
-"title": "Highlights",
-"description": "Add your grouped 2016 photos and notes here.",
+"title": "Heavy Workloads, Trust & Accepting Flaws",
+"description": "2016 moved very fast for both of us, with less time together due to heavy workload and assignments before you graduated. Despite spending less time together, we still kept in touch whenever we could to make sure each other were doing okay and staying strong. Occasionally we had disagreements and arguments, but they did not break our bond—we learned to accept each other's flaws and weaknesses and embrace each other's strengths instead. Trust and love are what really kept us together throughout 2016.",
+"photos": []
+},
+{
+"id": "2016-ev-2",
+"title": "Buying Our House & Mian Hui's Wedding",
+"description": "My dad told me that if we wanted to start a family, it was time to find a place to settle down and buy a house. I bought my house this year and looked forward to you coming back soon so we could be together as a couple. 😊 It was December when we really met again and you came back for good. We used to take a lot of photos together, but this year we only managed to take photos together during Mian Hui's wedding.",
 "photos": [
-{ "src": "thumb/2016.png", "caption": "2016 keepsake" }
+{ "src": "2016/IMG_20161225.jpg", "caption": "Mian Hui's wedding (IMG_20161225)" },
+{ "src": "2016/IMG_20161225_193715.jpg", "caption": "Mian Hui's wedding (IMG_20161225_193715)" },
+{ "src": "2016/IMG_20161225_193910.jpg", "caption": "Mian Hui's wedding (IMG_20161225_193910)" },
+{ "src": "2016/IMG_20161225_193905.jpg", "caption": "Mian Hui's wedding (IMG_20161225_193905)" },
+{ "src": "2016/IMG_20161225_194608.jpg", "caption": "Mian Hui's wedding (IMG_20161225_194608)" }
 ]
 }
 ]
