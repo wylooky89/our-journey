@@ -654,15 +654,52 @@
 ]
 },
 "2021": {
-"title": "2021 — Back Into the Light",
+"title": "2021 — New Pathways, Recovery & Breathing Room",
 "events": [
 {
 "id": "2021-ev-1",
-"title": "Highlights",
-"description": "Add your grouped 2021 photos and notes here.",
+"title": "New Job Pathways & Outstation Days",
+"description": "2021 marked a new job pathway for us—I was 6 months into Wellness Concept and you were doing insurance full-time. Being in healthcare meant MCO didn't affect my work as much, leaving me busier with outstation visits to pharmacies and TCM clinics. I really apologize for not having as much time together as during Mc-Ocean, and thank you for being such an understanding wife.",
+"photos": []
+},
+{
+"id": "2021-ev-2",
+"title": "10 July 2021: First Vaccine & Covid Recovery",
+"description": "We got our first vaccine injection on 10 July. A few weeks before our second dose, I was diagnosed with Covid and had to self-quarantine at home. Thank you very much for taking care of me until I recovered.",
 "photos": [
-{ "src": "thumb/2021.png", "caption": "2021 keepsake" }
+{ "src": "2021/IMG_20210710_112047.jpg", "caption": "First vaccine day (IMG_20210710_112047)" }
 ]
+},
+{
+"id": "2021-ev-3",
+"title": "SoFruity Special Gift",
+"description": "During my time with Wellness Concept, I was really into SoFruity. This photo was taken when I won their special gift.",
+"photos": [
+{ "src": "2021/IMG_20210720_214222.jpg", "caption": "SoFruity special gift (IMG_20210720_214222)" }
+]
+},
+{
+"id": "2021-ev-4",
+"title": "MCO Relaxation, Birthday & Year-End Moments",
+"description": "When MCO relaxed for fully vaccinated citizens at the end of August, the first thing we did was step out for fresh air on my Sunday off—and of course, celebrate your birthday.",
+"photos": [
+{ "src": "2021/IMG_20211113_191607.jpg", "caption": "IMG_20211113_191607" },
+{ "src": "2021/IMG_20211113_191656.jpg", "caption": "IMG_20211113_191656" },
+{ "src": "2021/IMG_20211114_085411.jpg", "caption": "IMG_20211114_085411" },
+{ "src": "2021/IMG_20211212_093751.jpg", "caption": "IMG_20211212_093751" },
+{ "src": "2021/IMG_20211212_094741.jpg", "caption": "IMG_20211212_094741" },
+{ "src": "2021/IMG_20211225_105051.jpg", "caption": "IMG_20211225_105051" },
+{ "src": "2021/IMG_20211225_105328.jpg", "caption": "IMG_20211225_105328" },
+{ "src": "2021/IMG_20211227_134050.jpg", "caption": "IMG_20211227_134050" },
+{ "src": "2021/IMG_20211227_134111.jpg", "caption": "IMG_20211227_134111" }
+]
+},
+{
+"id": "2021-ev-5",
+"title": "Nearly 10 Years Side by Side",
+"description": "Going on 10 years together, I am thankful to have you walking this journey by my side—no matter how hard the road gets, you are always there 😊",
+"photos": []
+}
 }
 ]
 },
