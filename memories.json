@@ -704,14 +704,134 @@
 ]
 },
 "2022": {
-"title": "2022 — Favorite Frames",
+"title": "2022 — Traditions, Milestones & Trips Together",
 "events": [
 {
 "id": "2022-ev-1",
-"title": "Highlights",
-"description": "Add your grouped 2022 photos and notes here.",
+"title": "17 January 2022: 过大礼 & Asking for Your Hand",
+"description": "With the relaxation of MCO, most activities were allowed for the vaccinated, so tradition continued. Despite already being ROM'd, 过大礼 proceeded. On 17 January 2022, Achik Hoon and Akor Tuan represented my parents to visit yours and ask for your hand, and we visited 大伯's house for prayers and ceremony.",
 "photos": [
-{ "src": "thumb/2022.png", "caption": "2022 keepsake" }
+{ "src": "2022/IMG_20220117_100538.jpg", "caption": "IMG_20220117_100538" },
+{ "src": "2022/IMG_20220116_221646.jpg", "caption": "IMG_20220116_221646" },
+{ "src": "2022/IMG_20220116_221547.jpg", "caption": "IMG_20220116_221547" },
+{ "src": "2022/IMG_20220117_122633_2.jpg", "caption": "IMG_20220117_122633_2" },
+{ "src": "2022/IMG_20220117_122728.jpg", "caption": "IMG_20220117_122728" },
+{ "src": "2022/IMG_20220117_122752.jpg", "caption": "IMG_20220117_122752" },
+{ "src": "2022/IMG_20220117_122855.jpg", "caption": "IMG_20220117_122855" }
+]
+},
+{
+"id": "2022-ev-2",
+"title": "20 January 2022: Kelantan Ceremony & First CNY Together",
+"description": "The ceremony in Kelantan was on 20 January 2022—officially husband and wife 😊 This year was also the first CNY you followed me back to Kelantan, and we visited Pantai Kundur on the second day.",
+"photos": [
+{ "src": "2022/IMG_20220120_094647.jpg", "caption": "IMG_20220120_094647" },
+{ "src": "2022/IMG_20220120_093939.jpg", "caption": "IMG_20220120_093939" },
+{ "src": "2022/IMG_20220120_100943.jpg", "caption": "IMG_20220120_100943" },
+{ "src": "2022/IMG_20220120_101003.jpg", "caption": "IMG_20220120_101003" },
+{ "src": "2022/IMG_20220120_101044.jpg", "caption": "IMG_20220120_101044" },
+{ "src": "2022/IMG_20220202_160628.jpg", "caption": "Pantai Kundur (IMG_20220202_160628)" },
+{ "src": "2022/IMG_20220202_160910.jpg", "caption": "Pantai Kundur (IMG_20220202_160910)" }
+]
+},
+{
+"id": "2022-ev-3",
+"title": "Lin's Graduation at Taman Saujana Hijau",
+"description": "Lin's graduation at the end of March, with a photo shoot at Taman Saujana Hijau.",
+"photos": [
+{ "src": "2022/IMG_20220327_173733.jpg", "caption": "IMG_20220327_173733" },
+{ "src": "2022/IMG_20220327_174733.jpg", "caption": "IMG_20220327_174733" }
+]
+},
+{
+"id": "2022-ev-4",
+"title": "FamilyMart Sofuto Craving & Doctor Strange",
+"description": "On 11 April you craved ice cream, so we grabbed FamilyMart Sofuto—and we also returned to the cinema for Doctor Strange in the Multiverse of Madness.",
+"photos": [
+{ "src": "2022/IMG_20220411_175224.jpg", "caption": "FamilyMart Sofuto (IMG_20220411_175224)" },
+{ "src": "2022/IMG_20220504_095146.jpg", "caption": "IMG_20220504_095146" },
+{ "src": "2022/IMG_20220504_095959.jpg", "caption": "IMG_20220504_095959" }
+]
+},
+{
+"id": "2022-ev-5",
+"title": "Anniversary Dinner & Renovation Steamboat",
+"description": "A simple anniversary celebration over Japanese food, and steamboat at your brother's house while your dad was in town for the renovation.",
+"photos": [
+{ "src": "2022/IMG_20220612_200003.jpg", "caption": "Anniversary Japanese food (IMG_20220612_200003)" },
+{ "src": "2022/IMG_20220626_185709_1.jpg", "caption": "Steamboat (IMG_20220626_185709_1)" }
+]
+},
+{
+"id": "2022-ev-6",
+"title": "Sunday Puzzle Box",
+"description": "Bought a puzzle box to fill our free time 😊—only to realize we had no place to hang it.",
+"photos": [
+{ "src": "2022/IMG_20220806_225419.jpg", "caption": "IMG_20220806_225419" },
+{ "src": "2022/IMG_20220807_162312.jpg", "caption": "IMG_20220807_162312" }
+]
+},
+{
+"id": "2022-ev-7",
+"title": "August Family Trip: Cameron Highlands & Tzer Ee's Wedding",
+"description": "Our August family trip to Cameron Highlands, followed by returning to Kelantan in September for Tzer Ee's wedding.",
+"photos": [
+{ "src": "2022/IMG_20220814_150319.jpg", "caption": "IMG_20220814_150319" },
+{ "src": "2022/IMG_20220814_210357.jpg", "caption": "IMG_20220814_210357" },
+{ "src": "2022/IMG_20220814_210419.jpg", "caption": "IMG_20220814_210419" },
+{ "src": "2022/IMG_20220814_210620.jpg", "caption": "IMG_20220814_210620" },
+{ "src": "2022/IMG_20220814_210823.jpg", "caption": "IMG_20220814_210823" },
+{ "src": "2022/IMG_20220814_210923.jpg", "caption": "IMG_20220814_210923" },
+{ "src": "2022/IMG_20220815_110518.jpg", "caption": "IMG_20220815_110518" },
+{ "src": "2022/IMG_20220815_111415.jpg", "caption": "IMG_20220815_111415" },
+{ "src": "2022/IMG_20220815_111742.jpg", "caption": "IMG_20220815_111742" },
+{ "src": "2022/IMG_20220815_111820.jpg", "caption": "IMG_20220815_111820" },
+{ "src": "2022/IMG_20220815_111855.jpg", "caption": "IMG_20220815_111855" },
+{ "src": "2022/IMG_20220815_112532.jpg", "caption": "IMG_20220815_112532" },
+{ "src": "2022/20220907_114908.jpg", "caption": "Tzer Ee's wedding (20220907_114908)" },
+{ "src": "2022/20220907_114914.jpg", "caption": "Tzer Ee's wedding (20220907_114914)" }
+]
+},
+{
+"id": "2022-ev-8",
+"title": "Christmas Getaway: Tanjung Sepat, Daratan Tanjung & Dragon Fruit Farm",
+"description": "Our personal Christmas trip to Tanjung Sepat, Daratan Tanjung, and stopping by a dragon fruit farm on the way back.",
+"photos": [
+{ "src": "2022/IMG_20221225_101856.jpg", "caption": "IMG_20221225_101856" },
+{ "src": "2022/IMG_20221225_102028.jpg", "caption": "IMG_20221225_102028" },
+{ "src": "2022/IMG_20221225_102155.jpg", "caption": "IMG_20221225_102155" },
+{ "src": "2022/IMG_20221225_102231.jpg", "caption": "IMG_20221225_102231" },
+{ "src": "2022/IMG_20221225_102338.jpg", "caption": "IMG_20221225_102338" },
+{ "src": "2022/IMG_20221225_102409.jpg", "caption": "IMG_20221225_102409" },
+{ "src": "2022/IMG_20221225_102452.jpg", "caption": "IMG_20221225_102452" },
+{ "src": "2022/IMG_20221225_102521.jpg", "caption": "IMG_20221225_102521" },
+{ "src": "2022/IMG_20221225_103503.jpg", "caption": "IMG_20221225_103503" },
+{ "src": "2022/IMG_20221225_103606.jpg", "caption": "IMG_20221225_103606" },
+{ "src": "2022/IMG_20221225_103639.jpg", "caption": "IMG_20221225_103639" },
+{ "src": "2022/IMG_20221225_103701.jpg", "caption": "IMG_20221225_103701" },
+{ "src": "2022/IMG_20221225_103806.jpg", "caption": "IMG_20221225_103806" },
+{ "src": "2022/IMG_20221225_103945_1.jpg", "caption": "IMG_20221225_103945_1" },
+{ "src": "2022/IMG_20221225_104015.jpg", "caption": "IMG_20221225_104015" },
+{ "src": "2022/IMG_20221225_104059.jpg", "caption": "IMG_20221225_104059" },
+{ "src": "2022/IMG_20221225_104639.jpg", "caption": "Daratan Tanjung (IMG_20221225_104639)" },
+{ "src": "2022/IMG_20221225_104930.jpg", "caption": "Daratan Tanjung (IMG_20221225_104930)" },
+{ "src": "2022/IMG_20221225_104940.jpg", "caption": "Daratan Tanjung (IMG_20221225_104940)" },
+{ "src": "2022/IMG_20221225_105045.jpg", "caption": "Daratan Tanjung (IMG_20221225_105045)" },
+{ "src": "2022/IMG_20221225_111020.jpg", "caption": "Daratan Tanjung (IMG_20221225_111020)" },
+{ "src": "2022/IMG_20221225_125502.jpg", "caption": "Daratan Tanjung (IMG_20221225_125502)" },
+{ "src": "2022/IMG_20221225_133111.jpg", "caption": "Daratan Tanjung (IMG_20221225_133111)" },
+{ "src": "2022/IMG_20221225_133251.jpg", "caption": "Daratan Tanjung (IMG_20221225_133251)" },
+{ "src": "2022/IMG_20221225_135115.jpg", "caption": "Daratan Tanjung (IMG_20221225_135115)" },
+{ "src": "2022/IMG_20221225_161454.jpg", "caption": "Dragon Fruit farm (IMG_20221225_161454)" },
+{ "src": "2022/IMG_20221225_161536.jpg", "caption": "Dragon Fruit farm (IMG_20221225_161536)" }
+]
+},
+{
+"id": "2022-ev-9",
+"title": "Keep Smiling Like This",
+"description": "Despite a busy year working, we spent quality time with family and ourselves. Keep smiling and stay happy like in this photo.",
+"photos": [
+{ "src": "2022/IMG_20220626_073928.jpg", "caption": "IMG_20220626_073928" }
 ]
 }
 ]
