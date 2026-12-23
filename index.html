@@ -1039,6 +1039,44 @@
               ]
             }
           ]
+        },
+        "2020": {
+          "title": "2020 — Ups, Downs & Resilience",
+          "events": [
+            {
+              "id": "2020-ev-1",
+              "title": "Survival Mode & Part-Time Grab",
+              "description": "2020 marked one of the most important years for us—also my very up and very down year. I worked part-time doing Grab while the business grew slower and everyone shifted into survival mode.",
+              "photos": []
+            },
+            {
+              "id": "2020-ev-2",
+              "title": "9 March 2020: Pre-Wedding Shoot in Putrajaya",
+              "description": "Thank you for covering the expenses for our pre-wedding shoot on 9 March 2020 in Putrajaya, together with Mario and our makeup artist.",
+              "photos": [
+                { "src": "2020/IMG-20200309-WA0000.jpg", "caption": "IMG-20200309-WA0000" },
+                { "src": "2020/IMG-20200309-WA0040.jpg", "caption": "IMG-20200309-WA0040" },
+                { "src": "2020/IMG-20200309-WA0004.jpg", "caption": "IMG-20200309-WA0004" },
+                { "src": "2020/IMG-20200309-WA0007.jpg", "caption": "IMG-20200309-WA0007" }
+              ]
+            },
+            {
+              "id": "2020-ev-3",
+              "title": "The Secret Album",
+              "description": "The secret album to safekeep forever.",
+              "photos": [
+                { "src": "2020/a0a8c04e-98b3-4a2a-aef6-7236cf7c82c2.jpg", "caption": "a0a8c04e-98b3-4a2a-aef6-7236cf7c82c2" },
+                { "src": "2020/bf7c3b89-9e91-4974-ba0c-ed7240f499a3.jpg", "caption": "bf7c3b89-9e91-4974-ba0c-ed7240f499a3" },
+                { "src": "2020/phototune.ai_1797860704.jpg", "caption": "phototune.ai_1797860704" }
+              ]
+            },
+            {
+              "id": "2020-ev-4",
+              "title": "Nationwide MCO & Wellness Concept",
+              "description": "One week after our pre-wedding shoot, nationwide MCO postponed our wedding indefinitely. Receiving the full-time offer from Estrel at Wellness Concept kept us steady through the storm.",
+              "photos": []
+            }
+          ]
         }
       };
 
@@ -1133,7 +1171,15 @@
           const rawText = await res.text();
           const json = JSON.parse(rawText);
           if (json && typeof json === 'object') {
-            curatedData = { ...EMBEDDED_FALLBACK, ...json };
+            // Merge only valid year objects with non-empty events so a partial/broken year never wipes fallback data
+            const merged = { ...EMBEDDED_FALLBACK };
+            Object.keys(json).forEach((yr) => {
+              const entry = json[yr];
+              if (entry && typeof entry === 'object' && Array.isArray(entry.events) && entry.events.length) {
+                merged[yr] = entry;
+              }
+            });
+            curatedData = merged;
             renderOrbs();
             updateStatusLine();
           }
