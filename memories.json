@@ -1428,6 +1428,22 @@
 { "src": "2026/IMG_20261206_122950.jpg", "caption": "Space & Time Cube (IMG_20261206_122950)" }
 ]
 }
+]"mystery": {
+"title": "Mystery — A Little Surprise For You",
+"events": [
+{
+"id": "mystery-ev-1",
+"title": "Unlocked Surprise",
+"description": "LOVE YOU BABY ❤️",
+"photos": [
+{ "src": "mystery/FB_IMG_1798130190652.jpg", "caption": "FB_IMG_1798130190652" },
+{ "src": "mystery/FB_IMG_1798130197418.jpg", "caption": "FB_IMG_1798130197418" },
+{ "src": "mystery/FB_IMG_1798130204936.jpg", "caption": "FB_IMG_1798130204936" },
+{ "src": "mystery/FB_IMG_1798130210977.jpg", "caption": "FB_IMG_1798130210977" },
+{ "src": "mystery/FB_IMG_1798130433018.jpg", "caption": "FB_IMG_1798130433018" },
+{ "src": "mystery/FB_IMG_1798130424073.jpg", "caption": "FB_IMG_1798130424073" },
+{ "src": "mystery/FB_IMG_1798130622462.jpg", "caption": "FB_IMG_1798130622462" }
 ]
+
 }
 }
