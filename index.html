@@ -335,8 +335,8 @@
 
     @media (max-width: 420px) {
       .orb { width: 11.8%; border-width: 2px; }
-      .panel { padding: 16px; }
-      .keepsake-frame { padding: 10px; }
+      .panel { padding: 14px; }
+      .keepsake-frame { padding: 8px; }
     }
   </style>
 </head>
@@ -472,6 +472,7 @@
         { folder: '2026', label: '2026', x: 78.5, y: 83.5, story: 'This year’s winter memories.' }
       ];
 
+      // Complete fallback dataset matching memories.json (2012–2026)
       const EMBEDDED_FALLBACK = {
         "2012": {
           "title": "2012 — Where Our Journey Began",
@@ -778,35 +779,35 @@
           ]
         },
         "2016": {
-          "title": "2016 — Finishing Strong & Coming Home",
+          "title": "2016 — Buying Our Home & Coming Back for Good",
           "events": [
             {
               "id": "2016-ev-1",
-              "title": "Distance, Growth & Buying Our House",
-              "description": "2016 moved very fast for both of us, with less time together due to heavy workload and assignments before you graduated. Despite that, we stayed in touch whenever we could. Occasional arguments didn't break our bond—we learned to accept each other's flaws and embrace each other's strengths. My dad told me it was time to settle down, so I bought our house this year and looked forward to you coming back for good. 😊",
+              "title": "Heavy Workloads, Trust & Accepting Flaws",
+              "description": "2016 moved very fast for both of us, with less time together due to heavy workload and assignments before you graduated. Despite spending less time together, we still kept in touch whenever we could to make sure each other were doing okay and staying strong. Occasionally we had disagreements and arguments, but they did not break our bond—we learned to accept each other's flaws and weaknesses and embrace each other's strengths instead. Trust and love are what really kept us together throughout 2016.",
               "photos": []
             },
             {
               "id": "2016-ev-2",
-              "title": "December 2016: Back for Good & Mian Hui's Wedding",
-              "description": "In December you returned for good. We used to take lots of photos together, and this year our photos together were at Mian Hui's wedding.",
+              "title": "Buying Our House & Mian Hui's Wedding",
+              "description": "My dad told me that if we wanted to start a family, it was time to find a place to settle down and buy a house. I bought our house this year and looked forward to you coming back soon so we could be together as a couple. 😊 It was December when we really met again and you came back for good. We used to take a lot of photos together, but this year we only managed to take photos together during Mian Hui's wedding.",
               "photos": [
-                { "src": "2016/IMG_20161225.jpg", "caption": "IMG_20161225" },
-                { "src": "2016/IMG_20161225_193715.jpg", "caption": "IMG_20161225_193715" },
-                { "src": "2016/IMG_20161225_193910.jpg", "caption": "IMG_20161225_193910" },
-                { "src": "2016/IMG_20161225_193905.jpg", "caption": "IMG_20161225_193905" },
-                { "src": "2016/IMG_20161225_194608.jpg", "caption": "IMG_20161225_194608" }
+                { "src": "2016/IMG_20161225.jpg", "caption": "Mian Hui's wedding (IMG_20161225)" },
+                { "src": "2016/IMG_20161225_193715.jpg", "caption": "Mian Hui's wedding (IMG_20161225_193715)" },
+                { "src": "2016/IMG_20161225_193910.jpg", "caption": "Mian Hui's wedding (IMG_20161225_193910)" },
+                { "src": "2016/IMG_20161225_193905.jpg", "caption": "Mian Hui's wedding (IMG_20161225_193905)" },
+                { "src": "2016/IMG_20161225_194608.jpg", "caption": "Mian Hui's wedding (IMG_20161225_194608)" }
               ]
             }
           ]
         },
         "2017": {
-          "title": "2017 — Together in Puchong & New Beginnings",
+          "title": "2017 — Moving In Together in Puchong & New Horizons",
           "events": [
             {
               "id": "2017-ev-1",
-              "title": "New Year: Gaharu Tea Valley & Kellie's Castle",
-              "description": "In 2017 you finally moved in to stay together in Puchong. We celebrated New Year visiting Gaharu Tea Valley in Gopeng and Kellie's Castle.",
+              "title": "New Year in Puchong, Gaharu Tea Valley & Kellie's Castle",
+              "description": "2017 finally saw you back for good and moving in to stay together in Puchong. We celebrated our New Year visiting Gaharu Tea Valley in Gopeng and Kellie's Castle.",
               "photos": [
                 { "src": "2017/IMG_20170101_135538.jpg", "caption": "IMG_20170101_135538" },
                 { "src": "2017/IMG_20170101_135545.jpg", "caption": "IMG_20170101_135545" },
@@ -818,8 +819,8 @@
             },
             {
               "id": "2017-ev-2",
-              "title": "Joining Mc-Ocean & Shared Dreams",
-              "description": "2017 marked the biggest decision of my life when I joined Mc-Ocean—stepping out of my comfort zone and leaving audit stress behind. Building a network of people who shared dreams was special because you were right beside me. Being achievers brought a heavy burden of carrying everyone's dreams and moments of self-doubt, yet promises were made and life moved forward.",
+              "title": "Joining Mc-Ocean & Carrying Shared Dreams",
+              "description": "2017 marked the biggest decision I ever made in my life, when I joined Mc-Ocean. It was indeed something out of my comfort zone, and being free from audit stress might be the best choice I ever made. Things were great when we built a strong network of great people willing to share dreams together and work hard to support each other. It was definitely a very different year compared to others, because I knew you were right beside me and would support me for who I am. Being achievers in Mc-Ocean felt great, yet it also came with a heavy burden of carrying everyone's dreams, the pressure to make sure everyone made it real, and moments of doubting whether this was the right path. Going full time in Mc-Ocean and quit Audit is a bold decision. But promises were made, and life had to move forward regardless of how tough it might be.",
               "photos": []
             }
           ]
@@ -1041,93 +1042,102 @@
           ]
         },
         "2020": {
-          "title": "2020 — Ups, Downs & Resilience",
+          "title": "2020 — Ups, Downs & Pre-Wedding",
           "events": [
             {
               "id": "2020-ev-1",
-              "title": "Survival Mode & Part-Time Grab",
-              "description": "2020 marked one of the most important years for us—also my very up and very down year. I worked part-time doing Grab while the business grew slower and everyone shifted into survival mode.",
+              "title": "Financial Struggles & Grab Days",
+              "description": "2020 marked one of the most important years for us—and also my very up and very down year. I did part-time Grab for a while trying to cope with income versus expenses. Business grew unstable as everyone shifted into survival mode with chaotic directions, leaving me in a dilemma of choices.",
               "photos": []
             },
             {
               "id": "2020-ev-2",
               "title": "9 March 2020: Pre-Wedding Shoot in Putrajaya",
-              "description": "Thank you for covering the expenses for our pre-wedding shoot on 9 March 2020 in Putrajaya, together with Mario and our makeup artist.",
+              "description": "Despite the financial strain, we had our pre-wedding shoot in Putrajaya on 9 March 2020—and I am so thankful to you for covering the expenses while I was struggling to stabilize. Shot with Mario and our makeup artist.",
               "photos": [
-                { "src": "2020/IMG-20200309-WA0000.jpg", "caption": "IMG-20200309-WA0000" },
-                { "src": "2020/IMG-20200309-WA0040.jpg", "caption": "IMG-20200309-WA0040" },
-                { "src": "2020/IMG-20200309-WA0004.jpg", "caption": "IMG-20200309-WA0004" },
-                { "src": "2020/IMG-20200309-WA0007.jpg", "caption": "IMG-20200309-WA0007" }
+                { "src": "2020/IMG-20200309-WA0000.jpg", "caption": "Pre-wedding (IMG-20200309-WA0000)" },
+                { "src": "2020/IMG-20200309-WA0040.jpg", "caption": "Pre-wedding (IMG-20200309-WA0040)" },
+                { "src": "2020/IMG-20200309-WA0004.jpg", "caption": "With Mario & makeup artist (WA0004)" },
+                { "src": "2020/IMG-20200309-WA0007.jpg", "caption": "With Mario & makeup artist (WA0007)" }
               ]
             },
             {
               "id": "2020-ev-3",
               "title": "The Secret Album",
-              "description": "The secret album to safekeep forever.",
+              "description": "This album is our secret album to safekeep forever.",
               "photos": [
-                { "src": "2020/a0a8c04e-98b3-4a2a-aef6-7236cf7c82c2.jpg", "caption": "a0a8c04e-98b3-4a2a-aef6-7236cf7c82c2" },
-                { "src": "2020/bf7c3b89-9e91-4974-ba0c-ed7240f499a3.jpg", "caption": "bf7c3b89-9e91-4974-ba0c-ed7240f499a3" },
-                { "src": "2020/phototune.ai_1797860704.jpg", "caption": "phototune.ai_1797860704" },
-                { "src": "2020/phototune.ai_1797903279.jpg", "caption": "phototune.ai_1797903279" },
-                { "src": "2020/phototune.ai_1797904628.jpg", "caption": "phototune.ai_1797904628" },
-                { "src": "2020/phototune.ai_1797904734.jpg", "caption": "phototune.ai_1797904734" },
-                { "src": "2020/phototune.ai_1797904239.jpg", "caption": "phototune.ai_1797904239" },
-                { "src": "2020/phototune.ai_1797904372.jpg", "caption": "phototune.ai_1797904372" },
-                { "src": "2020/phototune.ai_1797904498.jpg", "caption": "phototune.ai_1797904498" },
-                { "src": "2020/phototune.ai_1797904524.jpg", "caption": "phototune.ai_1797904524" },
-                { "src": "2020/phototune.ai_1797904816.jpg", "caption": "phototune.ai_1797904816" },
-                { "src": "2020/phototune.ai_1797904914.jpg", "caption": "phototune.ai_1797904914" },
-                { "src": "2020/phototune.ai_1797860331.jpg", "caption": "phototune.ai_1797860331" },
-                { "src": "2020/phototune.ai_1797860938.jpg", "caption": "phototune.ai_1797860938" },
-                { "src": "2020/phototune.ai_1797861049.jpg", "caption": "phototune.ai_1797861049" },
-                { "src": "2020/phototune.ai_1797861489.jpg", "caption": "phototune.ai_1797861489" },
-                { "src": "2020/phototune.ai_1797861648.jpg", "caption": "phototune.ai_1797861648" },
-                { "src": "2020/phototune.ai_1797903548.jpg", "caption": "phototune.ai_1797903548" },
-                { "src": "2020/phototune.ai_1797903686.jpg", "caption": "phototune.ai_1797903686" },
-                { "src": "2020/phototune.ai_1797903748.jpg", "caption": "phototune.ai_1797903748" },
-                { "src": "2020/phototune.ai_1797860580.jpg", "caption": "phototune.ai_1797860580" },
-                { "src": "2020/phototune.ai_1797861166.jpg", "caption": "phototune.ai_1797861166" },
-                { "src": "2020/phototune.ai_1797861564.jpg", "caption": "phototune.ai_1797861564" },
-                { "src": "2020/phototune.ai_1797903421.jpg", "caption": "phototune.ai_1797903421" }
-              ]
+                "a0a8c04e-98b3-4a2a-aef6-7236cf7c82c2",
+                "bf7c3b89-9e91-4974-ba0c-ed7240f499a3",
+                "phototune.ai_1797860704",
+                "phototune.ai_1797903279",
+                "phototune.ai_1797904628",
+                "phototune.ai_1797904734",
+                "phototune.ai_1797904239",
+                "phototune.ai_1797904372",
+                "phototune.ai_1797904498",
+                "phototune.ai_1797904524",
+                "phototune.ai_1797904816",
+                "phototune.ai_1797904914",
+                "phototune.ai_1797860331",
+                "phototune.ai_1797860938",
+                "phototune.ai_1797861049",
+                "phototune.ai_1797861489",
+                "phototune.ai_1797861648",
+                "phototune.ai_1797903548",
+                "phototune.ai_1797903686",
+                "phototune.ai_1797903748",
+                "phototune.ai_1797860580",
+                "phototune.ai_1797861166",
+                "phototune.ai_1797861564",
+                "phototune.ai_1797903421"
+              ].map((name, i) => ({
+                src: `2020/${name}.jpg`,
+                caption: `Secret album ${i + 1}`
+              }))
             },
             {
               "id": "2020-ev-4",
-              "title": "Nationwide MCO & Wellness Concept",
-              "description": "One week after our pre-wedding shoot, nationwide MCO postponed our wedding indefinitely. Receiving the full-time offer from Estrel at Wellness Concept kept us steady through the storm.",
+              "title": "MCO Lockdown & The Darkest Stretch",
+              "description": "One week after our pre-wedding shoot, the nationwide MCO lockdown postponed our wedding indefinitely. Relying on Grab income while watching savings hit rock bottom was torturous—so many quiet tears in the car, feeling close to depression.",
+              "photos": []
+            },
+            {
+              "id": "2020-ev-5",
+              "title": "A Lifeline at Wellness Concept",
+              "description": "Estrel's call from Wellness Concept gave me a full-time lifeline. Six-day weeks (6:30am to ~10pm) meant Sundays were our time, yet it kept us afloat and made us more resilient.",
               "photos": []
             }
           ]
         },
         "2021": {
-          "title": "2021 — New Pathways, Recovery & Breathing Room",
+          "title": "2021 — New Job Pathway & Resilience",
           "events": [
             {
               "id": "2021-ev-1",
-              "title": "New Job Pathways & Outstation Days",
-              "description": "6 months into Wellness Concept and you in insurance full-time—busier outstation visits, and thank you for being such an understanding wife.",
+              "title": "Healthcare & Insurance Grind",
+              "description": "Six months into Wellness Concept while you were full-time in insurance. Healthcare kept moving through MCO with heavy outstation pharmacy and TCM visits—thank you for understanding my schedule.",
               "photos": []
             },
             {
               "id": "2021-ev-2",
-              "title": "10 July 2021: First Vaccine & Covid Recovery",
-              "description": "First vaccine injection on 10 July, and thank you for caring for me through self-quarantine until recovery.",
+              "title": "First Vaccine & Covid Recovery",
+              "description": "We got our 1st vaccine on 10 July. A few weeks before the 2nd dose, I tested positive for Covid and quarantined at home—thank you for taking care of me until I recovered.",
               "photos": [
-                { "src": "2021/IMG_20210710_112047.jpg", "caption": "IMG_20210710_112047" }
+                { "src": "2021/IMG_20210710_112047.jpg", "caption": "1st vaccine (IMG_20210710_112047)" }
               ]
             },
             {
               "id": "2021-ev-3",
               "title": "SoFruity Special Gift",
-              "description": "Winning the special gift from SoFruity during my Wellness Concept days.",
+              "description": "During my Wellness Concept days I was super into SoFruity—this photo is from winning their special gift.",
               "photos": [
-                { "src": "2021/IMG_20210720_214222.jpg", "caption": "IMG_20210720_214222" }
+                { "src": "2021/IMG_20210720_214222.jpg", "caption": "SoFruity gift (IMG_20210720_214222)" }
               ]
             },
             {
               "id": "2021-ev-4",
-              "title": "MCO Relaxation, Birthday & Year-End Moments",
-              "description": "Stepping out for fresh air on Sundays and celebrating your birthday after MCO relaxed.",
+              "title": "MCO Relaxation, Birthdays & Year-End Moments",
+              "description": "Once restrictions eased for fully vaccinated citizens in late August, we finally got fresh air on Sundays, celebrated your birthday, and closed out the year together.",
               "photos": [
                 { "src": "2021/IMG_20211113_191607.jpg", "caption": "IMG_20211113_191607" },
                 { "src": "2021/IMG_20211113_191656.jpg", "caption": "IMG_20211113_191656" },
@@ -1142,19 +1152,19 @@
             },
             {
               "id": "2021-ev-5",
-              "title": "Nearly 10 Years Side by Side",
-              "description": "Going on 10 years together, thankful to have you by my side through every hard stretch 😊",
+              "title": "Almost 10 Years Side by Side",
+              "description": "Going 10 years together, thankful to have you walking this journey with me no matter how tough it gets 😊",
               "photos": []
             }
           ]
         },
         "2022": {
-          "title": "2022 — Traditions, Milestones & Trips Together",
+          "title": "2022 — Traditions, Milestones & Trips",
           "events": [
             {
               "id": "2022-ev-1",
-              "title": "17 January 2022: 过大礼 & Asking for Your Hand",
-              "description": "With the relaxation of MCO, most activities were allowed for the vaccinated, so tradition continued. Despite already being ROM'd, 过大礼 proceeded. On 17 January 2022, Achik Hoon and Akor Tuan represented my parents to visit yours and ask for your hand, and we visited 大伯's house for prayers and ceremony.",
+              "title": "Guo Da Li & Ceremonies (Jan 2022)",
+              "description": "With MCO easing, traditions continued. On 17 January 2022, Achik Hoon and Akor Tuan represented my parents to ask for your hand, followed by prayers at 大伯's house and the Kelantan ceremony on 20 January 2022.",
               "photos": [
                 { "src": "2022/IMG_20220117_100538.jpg", "caption": "IMG_20220117_100538" },
                 { "src": "2022/IMG_20220116_221646.jpg", "caption": "IMG_20220116_221646" },
@@ -1162,27 +1172,27 @@
                 { "src": "2022/IMG_20220117_122633_2.jpg", "caption": "IMG_20220117_122633_2" },
                 { "src": "2022/IMG_20220117_122728.jpg", "caption": "IMG_20220117_122728" },
                 { "src": "2022/IMG_20220117_122752.jpg", "caption": "IMG_20220117_122752" },
-                { "src": "2022/IMG_20220117_122855.jpg", "caption": "IMG_20220117_122855" }
+                { "src": "2022/IMG_20220117_122855.jpg", "caption": "IMG_20220117_122855" },
+                { "src": "2022/IMG_20220120_094647.jpg", "caption": "Kelantan ceremony (IMG_20220120_094647)" },
+                { "src": "2022/IMG_20220120_093939.jpg", "caption": "Kelantan ceremony (IMG_20220120_093939)" },
+                { "src": "2022/IMG_20220120_100943.jpg", "caption": "Kelantan ceremony (IMG_20220120_100943)" },
+                { "src": "2022/IMG_20220120_101003.jpg", "caption": "Kelantan ceremony (IMG_20220120_101003)" },
+                { "src": "2022/IMG_20220120_101044.jpg", "caption": "Kelantan ceremony (IMG_20220120_101044)" }
               ]
             },
             {
               "id": "2022-ev-2",
-              "title": "20 January 2022: Kelantan Ceremony & First CNY Together",
-              "description": "The ceremony in Kelantan was on 20 January 2022—officially husband and wife 😊 This year was also the first CNY you followed me back to Kelantan, and we visited Pantai Kundur on the second day.",
+              "title": "First CNY in Kelantan & Pantai Kundur",
+              "description": "First Chinese New Year following me back to Kelantan, visiting Pantai Kundur on Day 2.",
               "photos": [
-                { "src": "2022/IMG_20220120_094647.jpg", "caption": "IMG_20220120_094647" },
-                { "src": "2022/IMG_20220120_093939.jpg", "caption": "IMG_20220120_093939" },
-                { "src": "2022/IMG_20220120_100943.jpg", "caption": "IMG_20220120_100943" },
-                { "src": "2022/IMG_20220120_101003.jpg", "caption": "IMG_20220120_101003" },
-                { "src": "2022/IMG_20220120_101044.jpg", "caption": "IMG_20220120_101044" },
                 { "src": "2022/IMG_20220202_160628.jpg", "caption": "Pantai Kundur (IMG_20220202_160628)" },
                 { "src": "2022/IMG_20220202_160910.jpg", "caption": "Pantai Kundur (IMG_20220202_160910)" }
               ]
             },
             {
               "id": "2022-ev-3",
-              "title": "Lin's Graduation at Taman Saujana Hijau",
-              "description": "Lin's graduation at the end of March, with a photo shoot at Taman Saujana Hijau.",
+              "title": "Lin's Graduation Shoot at Taman Saujana Hijau",
+              "description": "Celebrating Lin's graduation at the end of March with photos at Taman Saujana Hijau.",
               "photos": [
                 { "src": "2022/IMG_20220327_173733.jpg", "caption": "IMG_20220327_173733" },
                 { "src": "2022/IMG_20220327_174733.jpg", "caption": "IMG_20220327_174733" }
@@ -1190,91 +1200,65 @@
             },
             {
               "id": "2022-ev-4",
-              "title": "FamilyMart Sofuto Craving & Doctor Strange",
-              "description": "On 11 April you craved ice cream, so we grabbed FamilyMart Sofuto—and we also returned to the cinema for Doctor Strange in the Multiverse of Madness.",
+              "title": "Sofuto Cravings, Dr. Strange & Anniversary",
+              "description": "FamilyMart Sofuto cravings in April, Doctor Strange in the Multiverse of Madness in May, and a simple Japanese dinner for our anniversary.",
               "photos": [
                 { "src": "2022/IMG_20220411_175224.jpg", "caption": "FamilyMart Sofuto (IMG_20220411_175224)" },
-                { "src": "2022/IMG_20220504_095146.jpg", "caption": "IMG_20220504_095146" },
-                { "src": "2022/IMG_20220504_095959.jpg", "caption": "IMG_20220504_095959" }
+                { "src": "2022/IMG_20220504_095146.jpg", "caption": "Movie date (IMG_20220504_095146)" },
+                { "src": "2022/IMG_20220504_095959.jpg", "caption": "Movie date (IMG_20220504_095959)" },
+                { "src": "2022/IMG_20220612_200003.jpg", "caption": "Anniversary dinner (IMG_20220612_200003)" }
               ]
             },
             {
               "id": "2022-ev-5",
-              "title": "Anniversary Dinner & Renovation Steamboat",
-              "description": "A simple anniversary celebration over Japanese food, and steamboat at your brother's house while your dad was in town for the renovation.",
+              "title": "Renovation Steamboat & Sunday Puzzle Box",
+              "description": "Steamboat with your brother while your dad was in town for renovations, plus a Sunday puzzle box we realized we had nowhere to hang.",
               "photos": [
-                { "src": "2022/IMG_20220612_200003.jpg", "caption": "Anniversary Japanese food (IMG_20220612_200003)" },
-                { "src": "2022/IMG_20220626_185709_1.jpg", "caption": "Steamboat (IMG_20220626_185709_1)" }
+                { "src": "2022/IMG_20220626_185709_1.jpg", "caption": "Steamboat (IMG_20220626_185709_1)" },
+                { "src": "2022/IMG_20220806_225419.jpg", "caption": "Puzzle box (IMG_20220806_225419)" },
+                { "src": "2022/IMG_20220807_162312.jpg", "caption": "Puzzle box (IMG_20220807_162312)" }
               ]
             },
             {
               "id": "2022-ev-6",
-              "title": "Sunday Puzzle Box",
-              "description": "Bought a puzzle box to fill our free time 😊—only to realize we had no place to hang it.",
+              "title": "Cameron Highlands Family Trip",
+              "description": "August family trip up to Cameron Highlands.",
               "photos": [
-                { "src": "2022/IMG_20220806_225419.jpg", "caption": "IMG_20220806_225419" },
-                { "src": "2022/IMG_20220807_162312.jpg", "caption": "IMG_20220807_162312" }
-              ]
+                "IMG_20220814_150319", "IMG_20220814_210357", "IMG_20220814_210419",
+                "IMG_20220814_210620", "IMG_20220814_210823", "IMG_20220814_210923",
+                "IMG_20220815_110518", "IMG_20220815_111415", "IMG_20220815_111742",
+                "IMG_20220815_111820", "IMG_20220815_111855", "IMG_20220815_112532"
+              ].map(name => ({ src: `2022/${name}.jpg`, caption: name }))
             },
             {
               "id": "2022-ev-7",
-              "title": "August Family Trip: Cameron Highlands & Tzer Ee's Wedding",
-              "description": "Our August family trip to Cameron Highlands, followed by returning to Kelantan in September for Tzer Ee's wedding.",
+              "title": "Tzer Ee's Wedding in Kelantan",
+              "description": "Back to Kelantan in September for Tzer Ee's wedding.",
               "photos": [
-                { "src": "2022/IMG_20220814_150319.jpg", "caption": "IMG_20220814_150319" },
-                { "src": "2022/IMG_20220814_210357.jpg", "caption": "IMG_20220814_210357" },
-                { "src": "2022/IMG_20220814_210419.jpg", "caption": "IMG_20220814_210419" },
-                { "src": "2022/IMG_20220814_210620.jpg", "caption": "IMG_20220814_210620" },
-                { "src": "2022/IMG_20220814_210823.jpg", "caption": "IMG_20220814_210823" },
-                { "src": "2022/IMG_20220814_210923.jpg", "caption": "IMG_20220814_210923" },
-                { "src": "2022/IMG_20220815_110518.jpg", "caption": "IMG_20220815_110518" },
-                { "src": "2022/IMG_20220815_111415.jpg", "caption": "IMG_20220815_111415" },
-                { "src": "2022/IMG_20220815_111742.jpg", "caption": "IMG_20220815_111742" },
-                { "src": "2022/IMG_20220815_111820.jpg", "caption": "IMG_20220815_111820" },
-                { "src": "2022/IMG_20220815_111855.jpg", "caption": "IMG_20220815_111855" },
-                { "src": "2022/IMG_20220815_112532.jpg", "caption": "IMG_20220815_112532" },
-                { "src": "2022/20220907_114908.jpg", "caption": "Tzer Ee's wedding (20220907_114908)" },
-                { "src": "2022/20220907_114914.jpg", "caption": "Tzer Ee's wedding (20220907_114914)" }
+                { "src": "2022/20220907_114908.jpg", "caption": "20220907_114908" },
+                { "src": "2022/20220907_114914.jpg", "caption": "20220907_114914" }
               ]
             },
             {
               "id": "2022-ev-8",
-              "title": "Christmas Getaway: Tanjung Sepat, Daratan Tanjung & Dragon Fruit Farm",
-              "description": "Our personal Christmas trip to Tanjung Sepat, Daratan Tanjung, and stopping by a dragon fruit farm on the way back.",
+              "title": "Christmas Trip: Tanjung Sepat, Bagan Lalang & Dragon Fruit Farm",
+              "description": "Our personal Christmas getaway to Tanjung Sepat, Daratan Tanjung, and stopping by a dragon fruit farm on the way back.",
               "photos": [
-                { "src": "2022/IMG_20221225_101856.jpg", "caption": "IMG_20221225_101856" },
-                { "src": "2022/IMG_20221225_102028.jpg", "caption": "IMG_20221225_102028" },
-                { "src": "2022/IMG_20221225_102155.jpg", "caption": "IMG_20221225_102155" },
-                { "src": "2022/IMG_20221225_102231.jpg", "caption": "IMG_20221225_102231" },
-                { "src": "2022/IMG_20221225_102338.jpg", "caption": "IMG_20221225_102338" },
-                { "src": "2022/IMG_20221225_102409.jpg", "caption": "IMG_20221225_102409" },
-                { "src": "2022/IMG_20221225_102452.jpg", "caption": "IMG_20221225_102452" },
-                { "src": "2022/IMG_20221225_102521.jpg", "caption": "IMG_20221225_102521" },
-                { "src": "2022/IMG_20221225_103503.jpg", "caption": "IMG_20221225_103503" },
-                { "src": "2022/IMG_20221225_103606.jpg", "caption": "IMG_20221225_103606" },
-                { "src": "2022/IMG_20221225_103639.jpg", "caption": "IMG_20221225_103639" },
-                { "src": "2022/IMG_20221225_103701.jpg", "caption": "IMG_20221225_103701" },
-                { "src": "2022/IMG_20221225_103806.jpg", "caption": "IMG_20221225_103806" },
-                { "src": "2022/IMG_20221225_103945_1.jpg", "caption": "IMG_20221225_103945_1" },
-                { "src": "2022/IMG_20221225_104015.jpg", "caption": "IMG_20221225_104015" },
-                { "src": "2022/IMG_20221225_104059.jpg", "caption": "IMG_20221225_104059" },
-                { "src": "2022/IMG_20221225_104639.jpg", "caption": "Daratan Tanjung (IMG_20221225_104639)" },
-                { "src": "2022/IMG_20221225_104930.jpg", "caption": "Daratan Tanjung (IMG_20221225_104930)" },
-                { "src": "2022/IMG_20221225_104940.jpg", "caption": "Daratan Tanjung (IMG_20221225_104940)" },
-                { "src": "2022/IMG_20221225_105045.jpg", "caption": "Daratan Tanjung (IMG_20221225_105045)" },
-                { "src": "2022/IMG_20221225_111020.jpg", "caption": "Daratan Tanjung (IMG_20221225_111020)" },
-                { "src": "2022/IMG_20221225_125502.jpg", "caption": "Daratan Tanjung (IMG_20221225_125502)" },
-                { "src": "2022/IMG_20221225_133111.jpg", "caption": "Daratan Tanjung (IMG_20221225_133111)" },
-                { "src": "2022/IMG_20221225_133251.jpg", "caption": "Daratan Tanjung (IMG_20221225_133251)" },
-                { "src": "2022/IMG_20221225_135115.jpg", "caption": "Daratan Tanjung (IMG_20221225_135115)" },
-                { "src": "2022/IMG_20221225_161454.jpg", "caption": "Dragon Fruit farm (IMG_20221225_161454)" },
-                { "src": "2022/IMG_20221225_161536.jpg", "caption": "Dragon Fruit farm (IMG_20221225_161536)" }
-              ]
+                "IMG_20221225_101856", "IMG_20221225_102028", "IMG_20221225_102155",
+                "IMG_20221225_102231", "IMG_20221225_102338", "IMG_20221225_102409",
+                "IMG_20221225_102452", "IMG_20221225_102521", "IMG_20221225_103503",
+                "IMG_20221225_103606", "IMG_20221225_103639", "IMG_20221225_103701",
+                "IMG_20221225_103806", "IMG_20221225_103945_1", "IMG_20221225_104015",
+                "IMG_20221225_104059", "IMG_20221225_104639", "IMG_20221225_104930",
+                "IMG_20221225_104940", "IMG_20221225_105045", "IMG_20221225_111020",
+                "IMG_20221225_125502", "IMG_20221225_133111", "IMG_20221225_133251",
+                "IMG_20221225_135115", "IMG_20221225_161454", "IMG_20221225_161536"
+              ].map(name => ({ src: `2022/${name}.jpg`, caption: name }))
             },
             {
               "id": "2022-ev-9",
-              "title": "Keep Smiling Like This",
-              "description": "Despite a busy year working, we spent quality time with family and ourselves. Keep smiling and stay happy like in this photo.",
+              "title": "Keep Smiling Together",
+              "description": "Despite a busy year working, we spent plenty of time with family and each other. Keep smiling and stay happy like this.",
               "photos": [
                 { "src": "2022/IMG_20220626_073928.jpg", "caption": "IMG_20220626_073928" }
               ]
@@ -1282,279 +1266,165 @@
           ]
         },
         "2023": {
-          "title": "2023 — Career Shifts, Kayaking & Malaysia Road Trip",
+          "title": "2023 — Career Shift & The Great Malaysia Road Trip",
           "events": [
             {
               "id": "2023-ev-1",
-              "title": "New Year: Home Love Expo & Wai Wai Breakfast",
-              "description": "2023 was a happening year with so much going on. We kicked it off at the Home Love Expo in IOI City Mall, wrote our wishes, and enjoyed ice cream, mini waffles, and Mookata. When your parents visited KL at the end of the month, we bumped into Ko Yih and his family at Wai Wai and had breakfast together.",
+              "title": "New Year Expo, Mookata & Wai Wai Breakfast",
+              "description": "Started 2023 at Home Love Expo in IOI City Mall with wishes, ice cream, mini waffles, and Mookata—and bumped into Ko Yih's family at Wai Wai later that month.",
               "photos": [
-                { "src": "2023/IMG_20230101_110908.jpg", "caption": "IMG_20230101_110908" },
-                { "src": "2023/IMG_20230101_111009.jpg", "caption": "IMG_20230101_111009" },
-                { "src": "2023/IMG_20230101_134005.jpg", "caption": "IMG_20230101_134005" },
-                { "src": "2023/IMG_20230101_141447.jpg", "caption": "IMG_20230101_141447" },
-                { "src": "2023/IMG_20230101_174504.jpg", "caption": "IMG_20230101_174504" },
-                { "src": "2023/IMG_20230126_091645.jpg", "caption": "Wai Wai breakfast (IMG_20230126_091645)" }
-              ]
+                "IMG_20230101_110908", "IMG_20230101_111009", "IMG_20230101_134005",
+                "IMG_20230101_141447", "IMG_20230101_174504", "IMG_20230126_091645"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-2",
-              "title": "February 2023: The Teddy Café in PJ",
-              "description": "My colleague mentioned his brother opened a café in PJ, so we visited The Teddy—a special bear-themed spot with matching food and photo corners.",
+              "title": "The Teddy Café in PJ",
+              "description": "Visited The Teddy café in PJ—a bear-themed spot with matching food and plenty of photos.",
               "photos": [
-                { "src": "2023/IMG_20230212_185014.jpg", "caption": "IMG_20230212_185014" },
-                { "src": "2023/IMG_20230212_184354.jpg", "caption": "IMG_20230212_184354" },
-                { "src": "2023/IMG_20230212_184513.jpg", "caption": "IMG_20230212_184513" },
-                { "src": "2023/IMG_20230212_185235.jpg", "caption": "IMG_20230212_185235" },
-                { "src": "2023/IMG_20230212_185303.jpg", "caption": "IMG_20230212_185303" },
-                { "src": "2023/IMG_20230212_185616.jpg", "caption": "IMG_20230212_185616" },
-                { "src": "2023/IMG_20230212_185738.jpg", "caption": "IMG_20230212_185738" },
-                { "src": "2023/IMG_20230212_200311.jpg", "caption": "IMG_20230212_200311" },
-                { "src": "2023/IMG_20230212_200336.jpg", "caption": "IMG_20230212_200336" },
-                { "src": "2023/IMG_20230212_200401.jpg", "caption": "IMG_20230212_200401" }
-              ]
+                "IMG_20230212_185014", "IMG_20230212_184354", "IMG_20230212_184513",
+                "IMG_20230212_185235", "IMG_20230212_185303", "IMG_20230212_185616",
+                "IMG_20230212_185738", "IMG_20230212_200311", "IMG_20230212_200336",
+                "IMG_20230212_200401"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-3",
-              "title": "April 2023: Puchong Yong Tau Fu & KL Sunday Walks",
-              "description": "My parents accompanied Ah Pek and Ah Emm to KL and we had Puchong Yong Tau Fu. With work busy, we spent Sundays exploring KL spots we hadn't visited before: River of Life, Bamboo Hills, Saloma Bridge, and KLCC.",
+              "title": "Puchong Yong Tau Foo & KL Sunday Walks",
+              "description": "Puchong Yong Tau Foo with Ah Pek & Ah Emm, plus Sunday explorations around River of Life, Bamboo Hills, Saloma Bridge, and KLCC.",
               "photos": [
-                { "src": "2023/IMG_20230421_200318.jpg", "caption": "Puchong Yong Tau Fu (IMG_20230421_200318)" },
-                { "src": "2023/IMG_20230423_194402.jpg", "caption": "IMG_20230423_194402" },
-                { "src": "2023/IMG_20230423_194738_1.jpg", "caption": "IMG_20230423_194738_1" },
-                { "src": "2023/IMG_20230423_195015.jpg", "caption": "IMG_20230423_195015" },
-                { "src": "2023/IMG_20230423_195032.jpg", "caption": "IMG_20230423_195032" },
-                { "src": "2023/IMG_20230423_195256.jpg", "caption": "IMG_20230423_195256" },
-                { "src": "2023/IMG_20230423_195957.jpg", "caption": "IMG_20230423_195957" },
-                { "src": "2023/IMG_20230430_115725.jpg", "caption": "IMG_20230430_115725" },
-                { "src": "2023/IMG_20230430_115755.jpg", "caption": "IMG_20230430_115755" },
-                { "src": "2023/IMG_20230430_120149.jpg", "caption": "IMG_20230430_120149" },
-                { "src": "2023/IMG_20230430_120207.jpg", "caption": "IMG_20230430_120207" },
-                { "src": "2023/IMG_20230430_120442.jpg", "caption": "IMG_20230430_120442" },
-                { "src": "2023/IMG_20230430_120504.jpg", "caption": "IMG_20230430_120504" },
-                { "src": "2023/IMG_20230430_121445.jpg", "caption": "IMG_20230430_121445" },
-                { "src": "2023/IMG_20230430_134602.jpg", "caption": "IMG_20230430_134602" },
-                { "src": "2023/IMG_20230430_135405.jpg", "caption": "IMG_20230430_135405" },
-                { "src": "2023/IMG_20230430_135718.jpg", "caption": "IMG_20230430_135718" },
-                { "src": "2023/IMG_20230430_135737.jpg", "caption": "IMG_20230430_135737" },
-                { "src": "2023/IMG_20230430_135853_1.jpg", "caption": "IMG_20230430_135853_1" }
-              ]
+                "IMG_20230421_200318", "IMG_20230423_194402", "IMG_20230423_194738_1",
+                "IMG_20230423_195015", "IMG_20230423_195032", "IMG_20230423_195256",
+                "IMG_20230423_195957", "IMG_20230430_115725", "IMG_20230430_115755",
+                "IMG_20230430_120149", "IMG_20230430_120207", "IMG_20230430_120442",
+                "IMG_20230430_120504", "IMG_20230430_121445", "IMG_20230430_134602",
+                "IMG_20230430_135405", "IMG_20230430_135718", "IMG_20230430_135737",
+                "IMG_20230430_135853_1"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-4",
-              "title": "May 2023: Kuantan & Pantai Batu Hitam",
-              "description": "Visited your family in Kuantan in May—this time heading to Pantai Batu Hitam instead of our usual Pantai Gelora.",
+              "title": "Kuantan, Ipoh & Yuqi's Wedding",
+              "description": "Pantai Batu Hitam in Kuantan (May), a short Ipoh trip (July), and Yuqi's wedding at Janda Baik (August).",
               "photos": [
-                { "src": "2023/IMG_20230513_103749.jpg", "caption": "IMG_20230513_103749" },
-                { "src": "2023/IMG_20230513_104358.jpg", "caption": "IMG_20230513_104358" },
-                { "src": "2023/IMG_20230513_104508.jpg", "caption": "IMG_20230513_104508" },
-                { "src": "2023/IMG_20230513_130836.jpg", "caption": "IMG_20230513_130836" },
-                { "src": "2023/IMG_20230513_180753.jpg", "caption": "IMG_20230513_180753" }
-              ]
+                "IMG_20230513_103749", "IMG_20230513_104358", "IMG_20230513_104508",
+                "IMG_20230513_130836", "IMG_20230513_180753", "IMG_20230730_101614",
+                "IMG_20230730_111313", "IMG_20230730_111428", "IMG_20230730_114137",
+                "IMG_20230730_114148", "IMG_20230730_114220", "IMG_20230730_115732",
+                "IMG_20230730_120324", "IMG_20230730_121141", "IMG_20230730_153414",
+                "IMG_20230819_150319", "IMG_20230819_150327"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-5",
-              "title": "July & August: Ipoh Getaway & Yuqi's Wedding",
-              "description": "A short trip to Ipoh at the end of July, followed by attending Yuqi's wedding at Janda Baik in August.",
+              "title": "Resigning from Wellness Concept & Giant Pizza",
+              "description": "After 3 years at Wellness Concept, I accepted a role at Natural Options. In September we tried the Giant Pizza at Rata for Mid-Autumn Festival.",
               "photos": [
-                { "src": "2023/IMG_20230730_101614.jpg", "caption": "Ipoh (IMG_20230730_101614)" },
-                { "src": "2023/IMG_20230730_111313.jpg", "caption": "Ipoh (IMG_20230730_111313)" },
-                { "src": "2023/IMG_20230730_111428.jpg", "caption": "Ipoh (IMG_20230730_111428)" },
-                { "src": "2023/IMG_20230730_114137.jpg", "caption": "Ipoh (IMG_20230730_114137)" },
-                { "src": "2023/IMG_20230730_114148.jpg", "caption": "Ipoh (IMG_20230730_114148)" },
-                { "src": "2023/IMG_20230730_114220.jpg", "caption": "Ipoh (IMG_20230730_114220)" },
-                { "src": "2023/IMG_20230730_115732.jpg", "caption": "Ipoh (IMG_20230730_115732)" },
-                { "src": "2023/IMG_20230730_120324.jpg", "caption": "Ipoh (IMG_20230730_120324)" },
-                { "src": "2023/IMG_20230730_121141.jpg", "caption": "Ipoh (IMG_20230730_121141)" },
-                { "src": "2023/IMG_20230730_153414.jpg", "caption": "Ipoh (IMG_20230730_153414)" },
-                { "src": "2023/IMG_20230819_150319.jpg", "caption": "Yuqi's wedding (IMG_20230819_150319)" },
-                { "src": "2023/IMG_20230819_150327.jpg", "caption": "Yuqi's wedding (IMG_20230819_150327)" }
-              ]
+                "IMG_20230923_173437", "IMG_20230923_173527", "IMG_20230923_214210",
+                "IMG_20230923_214505", "IMG_20230923_214521"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-6",
-              "title": "Moving On to Natural Options & Mid-Autumn Pizza",
-              "description": "After 3 years at Wellness Concept—a great learning curve—I was headhunted to join Natural Options. Tendered my resignation, lifted a heavy burden, and celebrated Mid-Autumn in September at Rata Restaurant with giant pizza and lantern vibes at home.",
+              "title": "Doris in KL & Kayaking Weekends",
+              "description": "Night views at Saloma & KLCC with Doris, kayaking in Putrajaya, and kayaking at Taman Tasik Titiwangsa with Kai Yang & Hui Ting.",
               "photos": [
-                { "src": "2023/IMG_20230923_173437.jpg", "caption": "IMG_20230923_173437" },
-                { "src": "2023/IMG_20230923_173527.jpg", "caption": "IMG_20230923_173527" },
-                { "src": "2023/IMG_20230923_214210.jpg", "caption": "IMG_20230923_214210" },
-                { "src": "2023/IMG_20230923_214505.jpg", "caption": "IMG_20230923_214505" },
-                { "src": "2023/IMG_20230923_214521.jpg", "caption": "IMG_20230923_214521" }
-              ]
+                "IMG_20231017_203251", "IMG_20231017_223417", "IMG_20231017_224505",
+                "IMG_20231017_224605", "IMG_20231017_224627", "IMG_20231022_174215",
+                "IMG_20231029_092504", "IMG_20231029_093949", "IMG_20231029_095027",
+                "IMG_20231029_095533", "IMG_20231029_102055"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-7",
-              "title": "October 2023: Doris in KL & Kayaking Days",
-              "description": "Doris visited KL in October, so we revisited Saloma Bridge and KLCC for the night view. With my last day nearing, we tried kayaking in Putrajaya and then at Taman Tasik Titiwangsa with Kai Yang and Hui Ting.",
+              "title": "Farewell Ice Skating, Birthday llaollao & GE Fun Run",
+              "description": "Ice skating at IOI City Mall with colleagues for your early birthday & farewell, plus the GE Fun Run before our road trip.",
               "photos": [
-                { "src": "2023/IMG_20231017_203251.jpg", "caption": "IMG_20231017_203251" },
-                { "src": "2023/IMG_20231017_223417.jpg", "caption": "IMG_20231017_223417" },
-                { "src": "2023/IMG_20231017_224505.jpg", "caption": "IMG_20231017_224505" },
-                { "src": "2023/IMG_20231017_224605.jpg", "caption": "IMG_20231017_224605" },
-                { "src": "2023/IMG_20231017_224627.jpg", "caption": "IMG_20231017_224627" },
-                { "src": "2023/IMG_20231022_174215.jpg", "caption": "Putrajaya kayaking (IMG_20231022_174215)" },
-                { "src": "2023/IMG_20231029_092504.jpg", "caption": "Titiwangsa kayaking (IMG_20231029_092504)" },
-                { "src": "2023/IMG_20231029_093949.jpg", "caption": "Titiwangsa kayaking (IMG_20231029_093949)" },
-                { "src": "2023/IMG_20231029_095027.jpg", "caption": "Titiwangsa kayaking (IMG_20231029_095027)" },
-                { "src": "2023/IMG_20231029_095533.jpg", "caption": "Titiwangsa kayaking (IMG_20231029_095533)" },
-                { "src": "2023/IMG_20231029_102055.jpg", "caption": "Titiwangsa kayaking (IMG_20231029_102055)" }
-              ]
+                "IMG_20231112_131936", "IMG_20231113_142441", "IMG_20231113_153304",
+                "IMG_20231113_153329", "IMG_20231118_212217"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-8",
-              "title": "Farewell Ice Skating, Birthday llaollao & GE Fun Run",
-              "description": "For my farewell and your early birthday celebration, colleagues joined us for ice skating at IOI City Mall—and your birthday gift was llaollao. Right before our big road trip, we ran the GE Fun Run.",
+              "title": "Road Trip Leg 1: East Coast & Kelantan",
+              "description": "Lunch with Lin in Kemaman, Pantai Pulau Kekabu, Kuala Terengganu, and temples in Kelantan with Mammi.",
               "photos": [
-                { "src": "2023/IMG_20231112_131936.jpg", "caption": "IMG_20231112_131936" },
-                { "src": "2023/IMG_20231113_142441.jpg", "caption": "IMG_20231113_142441" },
-                { "src": "2023/IMG_20231113_153304.jpg", "caption": "IMG_20231113_153304" },
-                { "src": "2023/IMG_20231113_153329.jpg", "caption": "IMG_20231113_153329" },
-                { "src": "2023/IMG_20231118_212217.jpg", "caption": "GE Fun Run (IMG_20231118_212217)" }
-              ]
+                { "src": "2023/IMG-20231123-WA0014.jpg", "caption": "Lunch with Lin (IMG-20231123-WA0014)" },
+                "IMG_20231123_153757", "IMG_20231123_153807", "IMG_20231123_153820",
+                "IMG_20231123_180934", "IMG_20231123_181021", "IMG_20231123_181930",
+                "IMG_20231123_182349", "IMG_20231124_124444", "IMG_20231127_174804",
+                "IMG_20231127_174912"
+              ].map(item => typeof item === 'string' ? ({ src: `2023/${item}.jpg`, caption: item }) : item)
             },
             {
               "id": "2023-ev-9",
-              "title": "Road Trip Leg 1: East Coast, Terengganu & Kelantan",
-              "description": "During my 2-week break before Natural Options, we rounded Malaysia—lunch with Lin in Kemaman after Kuantan, Pantai Pulau Kekabu, passing items to Xin Jing's parents in Kuala Terengganu, and visiting Wat Uttamaram and Wat Phikulthong in Kelantan with Mammi.",
+              "title": "Road Trip Leg 2: Royal Belum, Sik & Tasik Raban",
+              "description": "Crossing via Gerik to Royal Belum, Sik temples, Tasik Raban, and paddy fields on the way to Alor Setar.",
               "photos": [
-                { "src": "2023/IMG-20231123-WA0014.jpg", "caption": "Kemaman lunch with Lin (IMG-20231123-WA0014)" },
-                { "src": "2023/IMG_20231123_153757.jpg", "caption": "Pantai Pulau Kekabu (IMG_20231123_153757)" },
-                { "src": "2023/IMG_20231123_153807.jpg", "caption": "Pantai Pulau Kekabu (IMG_20231123_153807)" },
-                { "src": "2023/IMG_20231123_153820.jpg", "caption": "Pantai Pulau Kekabu (IMG_20231123_153820)" },
-                { "src": "2023/IMG_20231123_180934.jpg", "caption": "Pantai Pulau Kekabu (IMG_20231123_180934)" },
-                { "src": "2023/IMG_20231123_181021.jpg", "caption": "Pantai Pulau Kekabu (IMG_20231123_181021)" },
-                { "src": "2023/IMG_20231123_181930.jpg", "caption": "Pantai Pulau Kekabu (IMG_20231123_181930)" },
-                { "src": "2023/IMG_20231123_182349.jpg", "caption": "Pantai Pulau Kekabu (IMG_20231123_182349)" },
-                { "src": "2023/IMG_20231124_124444.jpg", "caption": "Kelantan (IMG_20231124_124444)" },
-                { "src": "2023/IMG_20231127_174804.jpg", "caption": "Kelantan (IMG_20231127_174804)" },
-                { "src": "2023/IMG_20231127_174912.jpg", "caption": "Kelantan (IMG_20231127_174912)" }
-              ]
+                "IMG_20231128_120922", "IMG_20231128_122015", "IMG_20231128_123734",
+                "IMG_20231128_130754", "IMG_20231128_151720", "IMG_20231128_151733",
+                "IMG_20231128_154540", "IMG_20231128_160206", "IMG_20231128_160707",
+                "IMG_20231128_163406", "IMG_20231128_180002", "IMG_20231128_180041"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-10",
-              "title": "Road Trip Leg 2: Gerik, Royal Belum, Sik & Alor Setar",
-              "description": "On 28 November we headed west via Gerik, stopped at Royal Belum for early lunch, visited Wat Charok Padang and Wat Chong Charern Suddhaward in Sik, took in Tasik Raban and Kedah paddy fields, and ended in Alor Setar.",
+              "title": "Road Trip Leg 3: Perlis — Bukit Chabang, Mount Kelian & Gua Kelam",
+              "description": "Roti Celaru confusion, Bukit Chabang Mari, Superfruit Valley, misty sunrise at Mount Kelian, and Gua Kelam.",
               "photos": [
-                { "src": "2023/IMG_20231128_120922.jpg", "caption": "Royal Belum (IMG_20231128_120922)" },
-                { "src": "2023/IMG_20231128_122015.jpg", "caption": "Royal Belum (IMG_20231128_122015)" },
-                { "src": "2023/IMG_20231128_123734.jpg", "caption": "Royal Belum (IMG_20231128_123734)" },
-                { "src": "2023/IMG_20231128_130754.jpg", "caption": "Royal Belum (IMG_20231128_130754)" },
-                { "src": "2023/IMG_20231128_151720.jpg", "caption": "Sik temples (IMG_20231128_151720)" },
-                { "src": "2023/IMG_20231128_151733.jpg", "caption": "Sik temples (IMG_20231128_151733)" },
-                { "src": "2023/IMG_20231128_154540.jpg", "caption": "Sik temples (IMG_20231128_154540)" },
-                { "src": "2023/IMG_20231128_160206.jpg", "caption": "Tasik Raban (IMG_20231128_160206)" },
-                { "src": "2023/IMG_20231128_160707.jpg", "caption": "Tasik Raban (IMG_20231128_160707)" },
-                { "src": "2023/IMG_20231128_163406.jpg", "caption": "Tasik Raban (IMG_20231128_163406)" },
-                { "src": "2023/IMG_20231128_180002.jpg", "caption": "Kedah paddy fields (IMG_20231128_180002)" },
-                { "src": "2023/IMG_20231128_180041.jpg", "caption": "Kedah paddy fields (IMG_20231128_180041)" }
-              ]
+                "IMG_20231129_141535", "IMG_20231129_141715", "IMG_20231129_141928",
+                "IMG_20231129_141937", "IMG_20231129_142030", "IMG_20231129_142030_1",
+                "IMG_20231129_144452", "IMG_20231129_144511", "IMG_20231129_144521",
+                "IMG_20231129_144606", "IMG_20231129_162028", "IMG_20231130_070324",
+                "IMG_20231130_070519", "IMG_20231130_070649", "IMG_20231130_070706",
+                "IMG_20231130_070952", "IMG_20231130_071348", "IMG_20231130_071447",
+                "IMG_20231130_071745", "IMG_20231130_072323", "IMG_20231130_072855",
+                "IMG_20231130_073934", "IMG_20231130_073954", "IMG_20231130_090725",
+                "IMG_20231130_091715", "IMG_20231130_091845", "IMG_20231130_092208",
+                "IMG_20231130_092321", "IMG_20231130_092757", "IMG_20231130_093218",
+                "IMG_20231130_093237", "IMG_20231130_093519", "IMG_20231130_093834",
+                "IMG_20231130_094743"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-11",
-              "title": "Road Trip Leg 3: Perlis, Bukit Chabang & Gunung Jerai",
-              "description": "Tried Roti Celaru at Celaru Kitchen, visited Bukit Chabang Mari and Superfruit Valley, woke up early for misty Mount Kelian and Gua Kelam (such cheap, tasty Perlis food!), stopped at Wat Sukkhavutthalai, and climbed Gunung Jerai—the place you remember most.",
+              "title": "Road Trip Leg 4: Gunung Jerai, Taiping, Sitiawan & Teluk Intan",
+              "description": "Wat Sukkhavutthalai, Gunung Jerai (your most unforgettable stop), Butterworth temple, Taiping Lake, Tua Pek Kong Temple, Leaning Tower, and Hock Soon Temple.",
               "photos": [
-                { "src": "2023/IMG_20231129_141535.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_141535)" },
-                { "src": "2023/IMG_20231129_141715.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_141715)" },
-                { "src": "2023/IMG_20231129_141928.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_141928)" },
-                { "src": "2023/IMG_20231129_141937.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_141937)" },
-                { "src": "2023/IMG_20231129_142030.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_142030)" },
-                { "src": "2023/IMG_20231129_142030_1.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_142030_1)" },
-                { "src": "2023/IMG_20231129_144452.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_144452)" },
-                { "src": "2023/IMG_20231129_144511.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_144511)" },
-                { "src": "2023/IMG_20231129_144521.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_144521)" },
-                { "src": "2023/IMG_20231129_144606.jpg", "caption": "Bukit Chabang Mari (IMG_20231129_144606)" },
-                { "src": "2023/IMG_20231129_162028.jpg", "caption": "Superfruit Valley (IMG_20231129_162028)" },
-                { "src": "2023/IMG_20231130_070324.jpg", "caption": "Mount Kelian (IMG_20231130_070324)" },
-                { "src": "2023/IMG_20231130_070519.jpg", "caption": "Mount Kelian (IMG_20231130_070519)" },
-                { "src": "2023/IMG_20231130_070649.jpg", "caption": "Mount Kelian (IMG_20231130_070649)" },
-                { "src": "2023/IMG_20231130_070706.jpg", "caption": "Mount Kelian (IMG_20231130_070706)" },
-                { "src": "2023/IMG_20231130_070952.jpg", "caption": "Mount Kelian (IMG_20231130_070952)" },
-                { "src": "2023/IMG_20231130_071348.jpg", "caption": "Mount Kelian (IMG_20231130_071348)" },
-                { "src": "2023/IMG_20231130_071447.jpg", "caption": "Mount Kelian (IMG_20231130_071447)" },
-                { "src": "2023/IMG_20231130_071745.jpg", "caption": "Mount Kelian (IMG_20231130_071745)" },
-                { "src": "2023/IMG_20231130_072323.jpg", "caption": "Mount Kelian (IMG_20231130_072323)" },
-                { "src": "2023/IMG_20231130_072855.jpg", "caption": "Mount Kelian (IMG_20231130_072855)" },
-                { "src": "2023/IMG_20231130_073934.jpg", "caption": "Mount Kelian (IMG_20231130_073934)" },
-                { "src": "2023/IMG_20231130_073954.jpg", "caption": "Mount Kelian (IMG_20231130_073954)" },
-                { "src": "2023/IMG_20231130_090725.jpg", "caption": "Gua Kelam (IMG_20231130_090725)" },
-                { "src": "2023/IMG_20231130_091715.jpg", "caption": "Gua Kelam (IMG_20231130_091715)" },
-                { "src": "2023/IMG_20231130_091845.jpg", "caption": "Gua Kelam (IMG_20231130_091845)" },
-                { "src": "2023/IMG_20231130_092208.jpg", "caption": "Gua Kelam (IMG_20231130_092208)" },
-                { "src": "2023/IMG_20231130_092321.jpg", "caption": "Gua Kelam (IMG_20231130_092321)" },
-                { "src": "2023/IMG_20231130_092757.jpg", "caption": "Gua Kelam (IMG_20231130_092757)" },
-                { "src": "2023/IMG_20231130_093218.jpg", "caption": "Gua Kelam (IMG_20231130_093218)" },
-                { "src": "2023/IMG_20231130_093237.jpg", "caption": "Gua Kelam (IMG_20231130_093237)" },
-                { "src": "2023/IMG_20231130_093519.jpg", "caption": "Gua Kelam (IMG_20231130_093519)" },
-                { "src": "2023/IMG_20231130_093834.jpg", "caption": "Gua Kelam (IMG_20231130_093834)" },
-                { "src": "2023/IMG_20231130_094743.jpg", "caption": "Gua Kelam (IMG_20231130_094743)" },
-                { "src": "2023/IMG_20231130_130412.jpg", "caption": "Wat Sukkhavutthalai (IMG_20231130_130412)" },
-                { "src": "2023/IMG_20231130_131322.jpg", "caption": "Wat Sukkhavutthalai (IMG_20231130_131322)" },
-                { "src": "2023/IMG_20231130_131458.jpg", "caption": "Wat Sukkhavutthalai (IMG_20231130_131458)" },
-                { "src": "2023/IMG_20231130_161029.jpg", "caption": "Gunung Jerai (IMG_20231130_161029)" },
-                { "src": "2023/IMG_20231130_161046.jpg", "caption": "Gunung Jerai (IMG_20231130_161046)" },
-                { "src": "2023/IMG_20231130_161536.jpg", "caption": "Gunung Jerai (IMG_20231130_161536)" },
-                { "src": "2023/IMG_20231130_162335.jpg", "caption": "Gunung Jerai (IMG_20231130_162335)" },
-                { "src": "2023/IMG_20231130_162349.jpg", "caption": "Gunung Jerai (IMG_20231130_162349)" },
-                { "src": "2023/IMG_20231130_162520.jpg", "caption": "Gunung Jerai (IMG_20231130_162520)" },
-                { "src": "2023/IMG_20231130_162532.jpg", "caption": "Gunung Jerai (IMG_20231130_162532)" },
-                { "src": "2023/IMG_20231130_162617.jpg", "caption": "Gunung Jerai (IMG_20231130_162617)" },
-                { "src": "2023/IMG_20231130_162816.jpg", "caption": "Gunung Jerai (IMG_20231130_162816)" },
-                { "src": "2023/IMG_20231130_162832.jpg", "caption": "Gunung Jerai (IMG_20231130_162832)" },
-                { "src": "2023/IMG_20231130_163738.jpg", "caption": "Gunung Jerai (IMG_20231130_163738)" },
-                { "src": "2023/IMG_20231130_170308.jpg", "caption": "Gunung Jerai (IMG_20231130_170308)" },
-                { "src": "2023/IMG_20231130_170808.jpg", "caption": "Gunung Jerai (IMG_20231130_170808)" },
-                { "src": "2023/IMG_20231130_171331.jpg", "caption": "Gunung Jerai (IMG_20231130_171331)" },
-                { "src": "2023/IMG_20231130_171342.jpg", "caption": "Gunung Jerai (IMG_20231130_171342)" }
-              ]
+                "IMG_20231130_130412", "IMG_20231130_131322", "IMG_20231130_131458",
+                "IMG_20231130_161029", "IMG_20231130_161046", "IMG_20231130_161536",
+                "IMG_20231130_162335", "IMG_20231130_162349", "IMG_20231130_162520",
+                "IMG_20231130_162532", "IMG_20231130_162617", "IMG_20231130_162816",
+                "IMG_20231130_162832", "IMG_20231130_163738", "IMG_20231130_170308",
+                "IMG_20231130_170808", "IMG_20231130_171331", "IMG_20231130_171342",
+                "IMG_20231130_201159", "IMG_20231130_201413", "IMG_20231201_120013",
+                "IMG_20231201_120036", "IMG_20231201_122918", "IMG_20231201_123135",
+                "IMG_20231201_123146", "IMG_20231201_123157", "IMG_20231201_123352",
+                "IMG_20231201_123406", "IMG_20231201_123423", "IMG_20231201_123748",
+                "IMG_20231201_160631", "IMG_20231201_160837", "IMG_20231201_162148",
+                "IMG_20231201_162233", "IMG_20231201_162443", "IMG_20231201_162505",
+                "IMG_20231201_162951", "IMG_20231201_200159", "IMG_20231202_101813",
+                "IMG_20231202_110320"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-12",
-              "title": "Road Trip Leg 4: Butterworth, Taiping, Sitiawan & Teluk Intan",
-              "description": "Stopped by a temple in Butterworth, rested in Parit Buntar, visited Taiping Lake and Tua Pek Kong Temple in Sitiawan, saw Teluk Intan's leaning tower, and wrapped up the trip at Hock Soon Temple.",
+              "title": "Natural Options & Weekend Outings",
+              "description": "More breathing room on weekends after starting at Natural Options.",
               "photos": [
-                { "src": "2023/IMG_20231130_201159.jpg", "caption": "Butterworth (IMG_20231130_201159)" },
-                { "src": "2023/IMG_20231130_201413.jpg", "caption": "Butterworth (IMG_20231130_201413)" },
-                { "src": "2023/IMG_20231201_120013.jpg", "caption": "Taiping Lake (IMG_20231201_120013)" },
-                { "src": "2023/IMG_20231201_120036.jpg", "caption": "Taiping Lake (IMG_20231201_120036)" },
-                { "src": "2023/IMG_20231201_122918.jpg", "caption": "Taiping Lake (IMG_20231201_122918)" },
-                { "src": "2023/IMG_20231201_123135.jpg", "caption": "Taiping Lake (IMG_20231201_123135)" },
-                { "src": "2023/IMG_20231201_123146.jpg", "caption": "Taiping Lake (IMG_20231201_123146)" },
-                { "src": "2023/IMG_20231201_123157.jpg", "caption": "Taiping Lake (IMG_20231201_123157)" },
-                { "src": "2023/IMG_20231201_123352.jpg", "caption": "Taiping Lake (IMG_20231201_123352)" },
-                { "src": "2023/IMG_20231201_123406.jpg", "caption": "Taiping Lake (IMG_20231201_123406)" },
-                { "src": "2023/IMG_20231201_123423.jpg", "caption": "Taiping Lake (IMG_20231201_123423)" },
-                { "src": "2023/IMG_20231201_123748.jpg", "caption": "Taiping Lake (IMG_20231201_123748)" },
-                { "src": "2023/IMG_20231201_160631.jpg", "caption": "Tua Pek Kong Temple (IMG_20231201_160631)" },
-                { "src": "2023/IMG_20231201_160837.jpg", "caption": "Tua Pek Kong Temple (IMG_20231201_160837)" },
-                { "src": "2023/IMG_20231201_162148.jpg", "caption": "Tua Pek Kong Temple (IMG_20231201_162148)" },
-                { "src": "2023/IMG_20231201_162233.jpg", "caption": "Tua Pek Kong Temple (IMG_20231201_162233)" },
-                { "src": "2023/IMG_20231201_162443.jpg", "caption": "Tua Pek Kong Temple (IMG_20231201_162443)" },
-                { "src": "2023/IMG_20231201_162505.jpg", "caption": "Tua Pek Kong Temple (IMG_20231201_162505)" },
-                { "src": "2023/IMG_20231201_162951.jpg", "caption": "Tua Pek Kong Temple (IMG_20231201_162951)" },
-                { "src": "2023/IMG_20231201_200159.jpg", "caption": "Teluk Intan (IMG_20231201_200159)" },
-                { "src": "2023/IMG_20231202_101813.jpg", "caption": "Hock Soon Temple (IMG_20231202_101813)" },
-                { "src": "2023/IMG_20231202_110320.jpg", "caption": "Hock Soon Temple (IMG_20231202_110320)" }
-              ]
+                "IMG_20231210_110923", "IMG_20231210_111018", "IMG_20231211_094805",
+                "IMG_20231216_102253", "IMG_20231216_102320", "IMG_20231216_104647",
+                "IMG_20231217_112703"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             },
             {
               "id": "2023-ev-13",
-              "title": "Natural Options, Christmas & 1 Utama Secret Garden",
-              "description": "Starting at Natural Options gave us lighter hours and freer weekends. We celebrated Christmas at Desa ParkCity and closed out 2023 at 1 Utama's Secret Garden—a remarkable year of changes for the better.",
+              "title": "Christmas at Desa ParkCity & 1 Utama Secret Garden",
+              "description": "Closing out 2023 with Christmas lights at Desa ParkCity and Secret Garden on 30 December.",
               "photos": [
-                { "src": "2023/IMG_20231210_110923.jpg", "caption": "IMG_20231210_110923" },
-                { "src": "2023/IMG_20231210_111018.jpg", "caption": "IMG_20231210_111018" },
-                { "src": "2023/IMG_20231211_094805.jpg", "caption": "IMG_20231211_094805" },
-                { "src": "2023/IMG_20231216_102253.jpg", "caption": "IMG_20231216_102253" },
-                { "src": "2023/IMG_20231216_102320.jpg", "caption": "IMG_20231216_102320" },
-                { "src": "2023/IMG_20231216_104647.jpg", "caption": "IMG_20231216_104647" },
-                { "src": "2023/IMG_20231217_112703.jpg", "caption": "IMG_20231217_112703" },
-                { "src": "2023/IMG_20231224_214336.jpg", "caption": "Desa ParkCity (IMG_20231224_214336)" },
-                { "src": "2023/IMG_20231224_214927.jpg", "caption": "Desa ParkCity (IMG_20231224_214927)" },
-                { "src": "2023/IMG_20231224_215251.jpg", "caption": "Desa ParkCity (IMG_20231224_215251)" },
-                { "src": "2023/IMG_20231230_143837.jpg", "caption": "1 Utama Secret Garden (IMG_20231230_143837)" }
-              ]
+                "IMG_20231224_214336", "IMG_20231224_214927", "IMG_20231224_215251",
+                "IMG_20231230_143837"
+              ].map(name => ({ src: `2023/${name}.jpg`, caption: name }))
             }
           ]
         },
@@ -1563,239 +1433,243 @@
           "events": [
             {
               "id": "2024-ev-1",
-              "title": "Kickstarting 2024: Shah Alam Kayaking & Kebabs",
-              "description": "2024 brought a new year, new beginning, new job, and new life ahead. We kicked it off by trying a new kayaking spot in Shah Alam and grabbing kebabs afterward.",
+              "title": "Kayaking in Shah Alam & Kebabs",
+              "description": "Kicked off 2024 at a new kayaking spot in Shah Alam followed by kebabs.",
               "photos": [
-                { "src": "2024/IMG_20240106_094725.jpg", "caption": "IMG_20240106_094725" },
-                { "src": "2024/IMG_20240106_094744.jpg", "caption": "IMG_20240106_094744" },
-                { "src": "2024/IMG_20240106_094906.jpg", "caption": "IMG_20240106_094906" },
-                { "src": "2024/IMG_20240106_095022.jpg", "caption": "IMG_20240106_095022" },
-                { "src": "2024/IMG_20240106_095146.jpg", "caption": "IMG_20240106_095146" },
-                { "src": "2024/IMG_20240106_104430.jpg", "caption": "IMG_20240106_104430" },
-                { "src": "2024/IMG_20240106_115203.jpg", "caption": "IMG_20240106_115203" },
-                { "src": "2024/IMG_20240106_115211.jpg", "caption": "IMG_20240106_115211" }
-              ]
+                "IMG_20240106_094725", "IMG_20240106_094744", "IMG_20240106_094906",
+                "IMG_20240106_095022", "IMG_20240106_095146", "IMG_20240106_104430",
+                "IMG_20240106_115203", "IMG_20240106_115211"
+              ].map(name => ({ src: `2024/${name}.jpg`, caption: name }))
             },
             {
               "id": "2024-ev-2",
-              "title": "January 2024: Sungai Petani & Shi Dian Cheng Huang Temple",
-              "description": "Since we didn't manage to meet my sister during our Kedah trip last year, we moved it to 2024 when I had to visit Sungai Petani to meet a colleague, also visiting Shi Dian Cheng Huang Temple.",
+              "title": "Sungai Petani & Batu Ferringhi Getaway",
+              "description": "Visited Shi Dian Cheng Huang Temple in Sungai Petani, then continued to Batu Ferringhi, Tropical Spice Garden, and Dark Mansion in George Town.",
               "photos": [
-                { "src": "2024/IMG_20240111_185933.jpg", "caption": "IMG_20240111_185933" },
-                { "src": "2024/IMG_20240113_103043.jpg", "caption": "IMG_20240113_103043" },
-                { "src": "2024/IMG_20240113_103302.jpg", "caption": "IMG_20240113_103302" },
-                { "src": "2024/IMG_20240113_103313.jpg", "caption": "IMG_20240113_103313" },
-                { "src": "2024/IMG_20240113_104054.jpg", "caption": "IMG_20240113_104054" },
-                { "src": "2024/IMG_20240113_104712.jpg", "caption": "IMG_20240113_104712" },
-                { "src": "2024/IMG_20240113_104901.jpg", "caption": "IMG_20240113_104901" },
-                { "src": "2024/IMG_20240113_105835.jpg", "caption": "IMG_20240113_105835" },
-                { "src": "2024/IMG_20240113_105850.jpg", "caption": "IMG_20240113_105850" },
-                { "src": "2024/IMG_20240113_110307.jpg", "caption": "IMG_20240113_110307" },
-                { "src": "2024/IMG_20240113_110337.jpg", "caption": "IMG_20240113_110337" },
-                { "src": "2024/IMG_20240113_110347.jpg", "caption": "IMG_20240113_110347" }
-              ]
+                "IMG_20240111_185933", "IMG_20240113_103043", "IMG_20240113_103302",
+                "IMG_20240113_103313", "IMG_20240113_104054", "IMG_20240113_104712",
+                "IMG_20240113_104901", "IMG_20240113_105835", "IMG_20240113_105850",
+                "IMG_20240113_110307", "IMG_20240113_110337", "IMG_20240113_110347",
+                "IMG_20240113_160952", "IMG_20240113_163139", "IMG_20240113_163154",
+                "IMG_20240113_164308", "IMG_20240113_164316", "IMG_20240113_164332",
+                "IMG_20240113_172233", "IMG_20240113_172312", "IMG_20240113_173207",
+                "IMG_20240113_173211", "IMG_20240113_184545", "IMG_20240113_184808",
+                "IMG_20240113_184847", "IMG_20240113_185059", "IMG_20240114_120732",
+                "IMG_20240114_121533", "IMG_20240114_121541", "IMG_20240114_121751",
+                "IMG_20240114_122212", "IMG_20240114_122743", "IMG_20240114_123134",
+                "IMG_20240114_123403", "IMG_20240114_123959", "IMG_20240114_124942",
+                "IMG_20240114_124949", "IMG_20240114_125508", "IMG_20240114_125521",
+                "IMG_20240114_125618", "IMG_20240114_130402", "IMG_20240114_130409"
+              ].map(name => ({ src: `2024/${name}.jpg`, caption: name }))
             },
             {
               "id": "2024-ev-3",
-              "title": "Batu Ferringhi, Penang & George Town",
-              "description": "After Sungai Petani, we took a short getaway to Batu Ferringhi in Penang—visiting Tropical Spice Garden, the beach, and Dark Mansion in George Town, ending with an ice-cream treat.",
+              "title": "Putrajaya Walk, SG Night & CNY BBQ",
+              "description": "Weekend walk at Taman Botani Putrajaya, SG Appreciation Night, BBQ in my hometown with you as chef, and CNY in Kuantan.",
               "photos": [
-                { "src": "2024/IMG_20240113_160952.jpg", "caption": "IMG_20240113_160952" },
-                { "src": "2024/IMG_20240113_163139.jpg", "caption": "IMG_20240113_163139" },
-                { "src": "2024/IMG_20240113_163154.jpg", "caption": "IMG_20240113_163154" },
-                { "src": "2024/IMG_20240113_164308.jpg", "caption": "IMG_20240113_164308" },
-                { "src": "2024/IMG_20240113_164316.jpg", "caption": "IMG_20240113_164316" },
-                { "src": "2024/IMG_20240113_164332.jpg", "caption": "IMG_20240113_164332" },
-                { "src": "2024/IMG_20240113_172233.jpg", "caption": "IMG_20240113_172233" },
-                { "src": "2024/IMG_20240113_172312.jpg", "caption": "IMG_20240113_172312" },
-                { "src": "2024/IMG_20240113_173207.jpg", "caption": "IMG_20240113_173207" },
-                { "src": "2024/IMG_20240113_173211.jpg", "caption": "IMG_20240113_173211" },
-                { "src": "2024/IMG_20240113_184545.jpg", "caption": "IMG_20240113_184545" },
-                { "src": "2024/IMG_20240113_184808.jpg", "caption": "IMG_20240113_184808" },
-                { "src": "2024/IMG_20240113_184847.jpg", "caption": "IMG_20240113_184847" },
-                { "src": "2024/IMG_20240113_185059.jpg", "caption": "IMG_20240113_185059" },
-                { "src": "2024/IMG_20240114_120732.jpg", "caption": "IMG_20240114_120732" },
-                { "src": "2024/IMG_20240114_121533.jpg", "caption": "IMG_20240114_121533" },
-                { "src": "2024/IMG_20240114_121541.jpg", "caption": "IMG_20240114_121541" },
-                { "src": "2024/IMG_20240114_121751.jpg", "caption": "IMG_20240114_121751" },
-                { "src": "2024/IMG_20240114_122212.jpg", "caption": "IMG_20240114_122212" },
-                { "src": "2024/IMG_20240114_122743.jpg", "caption": "IMG_20240114_122743" },
-                { "src": "2024/IMG_20240114_123134.jpg", "caption": "IMG_20240114_123134" },
-                { "src": "2024/IMG_20240114_123403.jpg", "caption": "IMG_20240114_123403" },
-                { "src": "2024/IMG_20240114_123959.jpg", "caption": "IMG_20240114_123959" },
-                { "src": "2024/IMG_20240114_124942.jpg", "caption": "IMG_20240114_124942" },
-                { "src": "2024/IMG_20240114_124949.jpg", "caption": "IMG_20240114_124949" },
-                { "src": "2024/IMG_20240114_125508.jpg", "caption": "IMG_20240114_125508" },
-                { "src": "2024/IMG_20240114_125521.jpg", "caption": "IMG_20240114_125521" },
-                { "src": "2024/IMG_20240114_125618.jpg", "caption": "IMG_20240114_125618" },
-                { "src": "2024/IMG_20240114_130402.jpg", "caption": "IMG_20240114_130402" },
-                { "src": "2024/IMG_20240114_130409.jpg", "caption": "IMG_20240114_130409" }
-              ]
+                "IMG_20240128_094608", "IMG_20240128_094637",
+                "IMG-20240205-WA0036", "IMG-20240205-WA0034",
+                "IMG_20240209_214933", "IMG_20240209_214948",
+                "IMG-20240213-WA0030", "IMG-20240213-WA0021",
+                "IMG-20240213-WA0023", "IMG-20240213-WA0028"
+              ].map(name => ({ src: `2024/${name}.jpg`, caption: name }))
             },
             {
               "id": "2024-ev-4",
-              "title": "Putrajaya Walk, SG Appreciation Night & CNY BBQ",
-              "description": "Weekend walk at Taman Botani Putrajaya, SG Appreciation Night before CNY, BBQ in my hometown with you as chef, and CNY celebrations in Kuantan.",
+              "title": "Anniversary Surprise: Welcoming Meow Meow",
+              "description": "A lost kitten wandered into our compound around our anniversary, behaved while we were away in Kuantan, and became our family—named \"Meow Meow\".",
               "photos": [
-                { "src": "2024/IMG_20240128_094608.jpg", "caption": "Taman Botani Putrajaya (IMG_20240128_094608)" },
-                { "src": "2024/IMG_20240128_094637.jpg", "caption": "Taman Botani Putrajaya (IMG_20240128_094637)" },
-                { "src": "2024/IMG-20240205-WA0036.jpg", "caption": "SG Appreciation Night (IMG-20240205-WA0036)" },
-                { "src": "2024/IMG-20240205-WA0034.jpg", "caption": "SG Appreciation Night (IMG-20240205-WA0034)" },
-                { "src": "2024/IMG_20240209_214933.jpg", "caption": "CNY BBQ (IMG_20240209_214933)" },
-                { "src": "2024/IMG_20240209_214948.jpg", "caption": "CNY BBQ (IMG_20240209_214948)" },
-                { "src": "2024/IMG-20240213-WA0030.jpg", "caption": "Kuantan CNY (IMG-20240213-WA0030)" },
-                { "src": "2024/IMG-20240213-WA0021.jpg", "caption": "Kuantan CNY (IMG-20240213-WA0021)" },
-                { "src": "2024/IMG-20240213-WA0023.jpg", "caption": "Kuantan CNY (IMG-20240213-WA0023)" },
-                { "src": "2024/IMG-20240213-WA0028.jpg", "caption": "Kuantan CNY (IMG-20240213-WA0028)" }
-              ]
+                "IMG_20240611_190018", "IMG_20240611_190050", "IMG_20240612_195746",
+                "IMG_20240612_200730", "IMG_20240612_200732", "IMG_20240612_201103",
+                "IMG_20240612_211122", "IMG_20240613_203225", "IMG_20240613_204030"
+              ].map(name => ({ src: `2024/${name}.jpg`, caption: name }))
             },
             {
               "id": "2024-ev-5",
-              "title": "Anniversary Surprise: Adopting Meow Meow",
-              "description": "Our anniversary brought a lost kitten into our compound. After feeding her leftover cat food and leaving food and a sandbox while we celebrated Parents' Day in Kuantan, she behaved without scratching a thing—so we kept her and named her \"Meow Meow\".",
+              "title": "Natural Batik Village & Life with Meow Meow",
+              "description": "Weekend at Natural Batik Village with Vwen's family, and everyday joy coming home to Meow Meow.",
               "photos": [
-                { "src": "2024/IMG_20240611_190018.jpg", "caption": "Meow Meow (IMG_20240611_190018)" },
-                { "src": "2024/IMG_20240611_190050.jpg", "caption": "Meow Meow (IMG_20240611_190050)" },
-                { "src": "2024/IMG_20240612_195746.jpg", "caption": "Meow Meow (IMG_20240612_195746)" },
-                { "src": "2024/IMG_20240612_200730.jpg", "caption": "Meow Meow (IMG_20240612_200730)" },
-                { "src": "2024/IMG_20240612_200732.jpg", "caption": "Meow Meow (IMG_20240612_200732)" },
-                { "src": "2024/IMG_20240612_201103.jpg", "caption": "Meow Meow (IMG_20240612_201103)" },
-                { "src": "2024/IMG_20240612_211122.jpg", "caption": "Meow Meow (IMG_20240612_211122)" },
-                { "src": "2024/IMG_20240613_203225.jpg", "caption": "Meow Meow (IMG_20240613_203225)" },
-                { "src": "2024/IMG_20240613_204030.jpg", "caption": "Meow Meow (IMG_20240613_204030)" }
-              ]
+                "IMG-20240616-WA0008", "IMG-20240616-WA0006", "IMG-20240616-WA0019",
+                "IMG-20240616-WA0032", "IMG_20240703_224607", "IMG_20240728_095015",
+                "IMG_20240728_095034", "IMG_20240728_095327", "IMG_20240914_114343",
+                "IMG_20241031_201000", "IMG_20241101_201339", "IMG_20250104_113513",
+                "IMG-20240925-WA0003"
+              ].map(name => ({ src: `2024/${name}.jpg`, caption: name }))
             },
             {
               "id": "2024-ev-6",
-              "title": "Natural Batik Village & Meow Meow's Joy",
-              "description": "Spent the weekend with Vwen's family at Natural Batik Village, and came home to Meow Meow still waiting for us. Her warmth and greetings every day became a blessing in disguise.",
+              "title": "Choon Wen's Wedding in Kelantan",
+              "description": "Brought Meow Meow along to Kelantan for Choon Wen's wedding—she was only comfortable on your lap.",
               "photos": [
-                { "src": "2024/IMG-20240616-WA0008.jpg", "caption": "IMG-20240616-WA0008" },
-                { "src": "2024/IMG-20240616-WA0006.jpg", "caption": "IMG-20240616-WA0006" },
-                { "src": "2024/IMG-20240616-WA0019.jpg", "caption": "IMG-20240616-WA0019" },
-                { "src": "2024/IMG-20240616-WA0032.jpg", "caption": "IMG-20240616-WA0032" },
-                { "src": "2024/IMG_20240703_224607.jpg", "caption": "Meow Meow (IMG_20240703_224607)" },
-                { "src": "2024/IMG_20240728_095015.jpg", "caption": "Meow Meow (IMG_20240728_095015)" },
-                { "src": "2024/IMG_20240728_095034.jpg", "caption": "Meow Meow (IMG_20240728_095034)" },
-                { "src": "2024/IMG_20240728_095327.jpg", "caption": "Meow Meow (IMG_20240728_095327)" },
-                { "src": "2024/IMG_20240914_114343.jpg", "caption": "Meow Meow (IMG_20240914_114343)" },
-                { "src": "2024/IMG_20241031_201000.jpg", "caption": "Meow Meow (IMG_20241031_201000)" },
-                { "src": "2024/IMG_20241101_201339.jpg", "caption": "Meow Meow (IMG_20241101_201339)" },
-                { "src": "2024/IMG_20250104_113513.jpg", "caption": "Meow Meow (IMG_20250104_113513)" },
-                { "src": "2024/IMG-20240925-WA0003.jpg", "caption": "Meow Meow (IMG-20240925-WA0003)" }
+                "IMG-20240921-WA0001", "IMG-20240921-WA0000", "IMG-20240921-WA0005"
+              ].map(name => ({ src: `2024/${name}.jpg`, caption: name }))
+            },
+            {
+              "id": "2024-ev-7",
+              "title": "Free Tree Society Composting Workshop",
+              "description": "Joined Free Tree Society to learn composting for your plants and household waste.",
+              "photos": [
+                { "src": "2024/IMG_20241221_110356.jpg", "caption": "IMG_20241221_110356" },
+                { "src": "2024/IMG_20241221_114433.jpg", "caption": "IMG_20241221_114433" }
               ]
-      },
-      {
-        "id": "2024-ev-7",
-        "title": "September 2024: Choon Wen's Wedding & Road Trip with Meow Meow",
-        "description": "Returned to Kelantan in September for Choon Wen's wedding and brought Meow Meow along—she was uneasy the whole ride except on your lap.",
-        "photos": [
-          { "src": "2024/IMG-20240921-WA0001.jpg", "caption": "IMG-20240921-WA0001" },
-          { "src": "2024/IMG-20240921-WA0000.jpg", "caption": "IMG-20240921-WA0000" },
-          { "src": "2024/IMG-20240921-WA0005.jpg", "caption": "IMG-20240921-WA0005" }
-        ]
-      },
-      {
-        "id": "2024-ev-8",
-        "title": "Free Tree Society Composting & Christmas Lunch",
-        "description": "Closed out 2024 at the Free Tree Society learning about composting for your plants and household waste, followed by Christmas lunch with my relatives.",
-        "photos": [
-          { "src": "2024/IMG_20241221_110356.jpg", "caption": "Free Tree Society (IMG_20241221_110356)" },
-          { "src": "2024/IMG_20241221_114433.jpg", "caption": "Free Tree Society (IMG_20241221_114433)" },
-          { "src": "2024/IMG-20241225-WA0012.jpg", "caption": "Christmas lunch (IMG-20241225-WA0012)" },
-          { "src": "2024/IMG-20241226-WA0009.jpg", "caption": "Christmas lunch (IMG-20241226-WA0009)" }
-        ]
-      }
-    ]
-  },
-  "2025": {
-    "title": "2025 — Beijing, Volunteering & Mo Mo",
-    "events": [
-      {
-        "id": "2025-ev-1",
-        "title": "January 2025: Brother's 大礼, Wedding & CNY Rush",
-        "description": "Your brother's 大礼 and wedding fell one week before Chinese New Year, making January hectic with travel every weekend—Seremban for 大礼, Kuantan for the wedding ceremony, rushing to Kelantan for CNY, and back to KL to celebrate CNY at your brother's house.",
-        "photos": [
-          { "src": "2025/IMG-20250118-WA0017.jpg", "caption": "Seremban 大礼 (IMG-20250118-WA0017)" },
-          { "src": "2025/IMG-20250125-WA0048.jpg", "caption": "Kuantan wedding (IMG-20250125-WA0048)" },
-          { "src": "2025/IMG-20250129-WA0025.jpg", "caption": "Kelantan CNY (IMG-20250129-WA0025)" },
-          { "src": "2025/IMG-20250129-WA0050.jpg", "caption": "Kelantan CNY (IMG-20250129-WA0050)" },
-          { "src": "2025/IMG-20250129-WA0062.jpg", "caption": "Kelantan CNY (IMG-20250129-WA0062)" },
-          { "src": "2025/IMG-20250130-WA0019.jpg", "caption": "Kelantan CNY (IMG-20250130-WA0019)" },
-          { "src": "2025/IMG-20250202-WA0014.jpg", "caption": "KL CNY (IMG-20250202-WA0014)" },
-          { "src": "2025/IMG-20250202-WA0008.jpg", "caption": "KL CNY (IMG-20250202-WA0008)" }
-        ]
-      },
-      {
-        "id": "2025-ev-2",
-        "title": "April 2025: Family Trip to Beijing",
-        "description": "In April we took a family trip to Beijing. Most of the pictures were with you, so I only have WhatsApp group photos and AI-generated fails. LOL!",
-        "photos": [
-          { "src": "2025/IMG-20250410-WA0009.jpg", "caption": "Beijing (IMG-20250410-WA0009)" },
-          { "src": "2025/IMG-20250410-WA0012.jpg", "caption": "Beijing (IMG-20250410-WA0012)" },
-          { "src": "2025/IMG-20250410-WA0011.jpg", "caption": "Beijing (IMG-20250410-WA0011)" },
-          { "src": "2025/IMG-20250411-WA0006.jpg", "caption": "Beijing (IMG-20250411-WA0006)" },
-          { "src": "2025/IMG-20250411-WA0008.jpg", "caption": "Beijing (IMG-20250411-WA0008)" },
-          { "src": "2025/IMG-20250410-WA0005.jpg", "caption": "Beijing (IMG-20250410-WA0005)" }
-        ]
-      },
-      {
-        "id": "2025-ev-3",
-        "title": "May 2025: Tzu Chi Volunteering in Puchong",
-        "description": "Participated as volunteers in a Tzu Chi event in Puchong.",
-        "photos": [
-          { "src": "2025/IMG-20250513-WA0021.jpg", "caption": "Tzu Chi (IMG-20250513-WA0021)" },
-          { "src": "2025/IMG-20250513-WA0061.jpg", "caption": "Tzu Chi (IMG-20250513-WA0061)" }
-        ]
-      },
-      {
-        "id": "2025-ev-4",
-        "title": "October 2025: Kelantan Temple Break",
-        "description": "Took a short break back to Kelantan in October for temple activities.",
-        "photos": [
-          { "src": "2025/IMG-20251009-WA0019.jpg", "caption": "Kelantan temple (IMG-20251009-WA0019)" },
-          { "src": "2025/IMG-20251009-WA0027.jpg", "caption": "Kelantan temple (IMG-20251009-WA0027)" }
-        ]
-      },
-      {
-        "id": "2025-ev-5",
-        "title": "Welcoming Mo Mo & Besties with Meow Meow",
-        "description": "Closer to our anniversary, another lost kitten showed up at our gate. After neighbour Stephen mentioned leaving her at a food court, we decided to keep her and name her Mo Mo. Meow Meow eventually became her bestie and partner in crime—and you even DIY'd an outdoor house for them.",
-        "photos": [
-          { "src": "2025/IMG_20250524_190450.jpg", "caption": "Mo Mo (IMG_20250524_190450)" },
-          { "src": "2025/IMG_20250524_190745.jpg", "caption": "Mo Mo (IMG_20250524_190745)" },
-          { "src": "2025/IMG_20250630_205957.jpg", "caption": "Mo Mo & Meow Meow (IMG_20250630_205957)" },
-          { "src": "2025/IMG_20250630_205959.jpg", "caption": "Mo Mo & Meow Meow (IMG_20250630_205959)" },
-          { "src": "2025/IMG_20250706_133354.jpg", "caption": "IMG_20250706_133354" },
-          { "src": "2025/IMG_20250715_185053.jpg", "caption": "IMG_20250715_185053" },
-          { "src": "2025/IMG_20250727_175741.jpg", "caption": "IMG_20250727_175741" },
-          { "src": "2025/IMG_20250727_180720.jpg", "caption": "IMG_20250727_180720" },
-          { "src": "2025/IMG_20250803_234719.jpg", "caption": "IMG_20250803_234719" },
-          { "src": "2025/IMG_20250815_194800.jpg", "caption": "IMG_20250815_194800" },
-          { "src": "2025/IMG_20250818_173927.jpg", "caption": "IMG_20250818_173927" },
-          { "src": "2025/IMG_20251114_213347.jpg", "caption": "IMG_20251114_213347" },
-          { "src": "2025/IMG_20251214_195013.jpg", "caption": "IMG_20251214_195013" },
-          { "src": "2025/IMG_20251221_200242.jpg", "caption": "IMG_20251221_200242" }
-        ]
-      },
-      {
-        "id": "2025-ev-6",
-        "title": "Desaru Getaway & Early Christmas in Kuantan",
-        "description": "Our personal trip to Desaru, Johor—visiting Desaru Alpaca Farm and enjoying free durian from the hotel—followed a week later by early Christmas in Kuantan.",
-        "photos": [
-          { "src": "2025/IMG-20251212-WA0010.jpg", "caption": "Desaru (IMG-20251212-WA0010)" },
-          { "src": "2025/IMG-20251212-WA0012.jpg", "caption": "Desaru (IMG-20251212-WA0012)" },
-          { "src": "2025/IMG-20251212-WA0015.jpg", "caption": "Desaru (IMG-20251212-WA0015)" },
-          { "src": "2025/IMG-20251221-WA0020.jpg", "caption": "Kuantan early Christmas (IMG-20251221-WA0020)" }
-        ]
-      }
-    ]
-  }
-};
+            },
+            {
+              "id": "2024-ev-8",
+              "title": "Christmas Lunch with Relatives",
+              "description": "Wrapped up 2024 with Christmas lunch alongside relatives.",
+              "photos": [
+                { "src": "2024/IMG-20241225-WA0012.jpg", "caption": "IMG-20241225-WA0012" },
+                { "src": "2024/IMG-20241226-WA0009.jpg", "caption": "IMG-20241226-WA0009" }
+              ]
+            }
+          ]
+        },
+        "2025": {
+          "title": "2025 — Weddings, Beijing & Mo Mo",
+          "events": [
+            {
+              "id": "2025-ev-1",
+              "title": "Brother's Guo Da Li, Wedding & CNY Rush",
+              "description": "Hectic January traveling to Seremban for 大礼, Kuantan for the wedding, Kelantan for CNY, and back to KL for CNY at your brother's house.",
+              "photos": [
+                "IMG-20250118-WA0017", "IMG-20250125-WA0048", "IMG-20250129-WA0025",
+                "IMG-20250129-WA0050", "IMG-20250129-WA0062", "IMG-20250130-WA0019",
+                "IMG-20250202-WA0014", "IMG-20250202-WA0008"
+              ].map(name => ({ src: `2025/${name}.jpg`, caption: name }))
+            },
+            {
+              "id": "2025-ev-2",
+              "title": "Family Trip to Beijing",
+              "description": "April family trip to Beijing—mostly group and AI-generated snapshots.",
+              "photos": [
+                "IMG-20250410-WA0009", "IMG-20250410-WA0012", "IMG-20250410-WA0011",
+                "IMG-20250411-WA0006", "IMG-20250411-WA0008", "IMG-20250410-WA0005"
+              ].map(name => ({ src: `2025/${name}.jpg`, caption: name }))
+            },
+            {
+              "id": "2025-ev-3",
+              "title": "Tzu Chi Volunteer Event in Puchong",
+              "description": "Volunteering together at the Tzu Chi event in Puchong.",
+              "photos": [
+                { "src": "2025/IMG-20250513-WA0021.jpg", "caption": "IMG-20250513-WA0021" },
+                { "src": "2025/IMG-20250513-WA0061.jpg", "caption": "IMG-20250513-WA0061" }
+              ]
+            },
+            {
+              "id": "2025-ev-4",
+              "title": "October Kelantan Temple Break",
+              "description": "Short break back to Kelantan visiting temples and activities.",
+              "photos": [
+                { "src": "2025/IMG-20251009-WA0019.jpg", "caption": "IMG-20251009-WA0019" },
+                { "src": "2025/IMG-20251009-WA0027.jpg", "caption": "IMG-20251009-WA0027" }
+              ]
+            },
+            {
+              "id": "2025-ev-5",
+              "title": "Welcoming Mo Mo as Besties with Meow Meow",
+              "description": "Another stray kitten showed up near our anniversary and became \"Mo Mo\"—eventually besties with Meow Meow in their DIY outdoor house.",
+              "photos": [
+                "IMG_20250524_190450", "IMG_20250524_190745", "IMG_20250630_205957",
+                "IMG_20250630_205959", "IMG_20250706_133354", "IMG_20250715_185053",
+                "IMG_20250727_175741", "IMG_20250727_180720", "IMG_20250803_234719",
+                "IMG_20250815_194800", "IMG_20250818_173927", "IMG_20251114_213347",
+                "IMG_20251214_195013", "IMG_20251221_200242"
+              ].map(name => ({ src: `2025/${name}.jpg`, caption: name }))
+            },
+            {
+              "id": "2025-ev-6",
+              "title": "Desaru Getaway & Early Christmas in Kuantan",
+              "description": "Desaru Alpaca Farm, free hotel durian, and early Christmas in Kuantan.",
+              "photos": [
+                { "src": "2025/IMG-20251212-WA0010.jpg", "caption": "IMG-20251212-WA0010" },
+                { "src": "2025/IMG-20251212-WA0012.jpg", "caption": "IMG-20251212-WA0012" },
+                { "src": "2025/IMG-20251212-WA0015.jpg", "caption": "IMG-20251212-WA0015" },
+                { "src": "2025/IMG-20251221-WA0020.jpg", "caption": "IMG-20251221-WA0020" }
+              ]
+            }
+          ]
+        },
+        "2026": {
+          "title": "2026 — Korea, Walks & New Memories",
+          "events": [
+            {
+              "id": "2026-ev-1",
+              "title": "Life with Two Cats",
+              "description": "Having 2 cats in the house has brought a lot of joy and love into the family. Especially seeing them doing stupid things and playing always warms our hearts.",
+              "photos": [
+                "IMG_20260220_222149", "IMG_20260220_222227",
+                "IMG_20260223_204557", "IMG_20260318_234555"
+              ].map(name => ({ src: `2026/${name}.jpg`, caption: name }))
+            },
+            {
+              "id": "2026-ev-2",
+              "title": "Family Trip to Korea",
+              "description": "This year's family trip was to Korea. It was a wonderful trip.",
+              "photos": [
+                "IMG_20260427_095442_1", "IMG_20260427_141447", "IMG_20260427_141609",
+                "IMG_20260428_100819", "IMG_20260429_121504", "IMG_20260429_153612",
+                "IMG_20260429_162445", "IMG_20260430_073439", "IMG_20260430_100041",
+                "IMG_20260430_114605", "IMG_20260501_151113", "MVIMG_20260430_100201",
+                "K1", "K2", "K3", "K4", "K5", "K6"
+              ].map(name => ({ src: `2026/${name}.jpg`, caption: `Korea (${name})` }))
+            },
+            {
+              "id": "2026-ev-3",
+              "title": "Anniversary Stray Kitten Visitor",
+              "description": "This year's anniversary brought another surprise with a new stray kitten—unfortunately 2 is the max for now, so she can only stay outside with food provided.",
+              "photos": [
+                { "src": "2026/IMG_20260803_195440.jpg", "caption": "IMG_20260803_195440" },
+                { "src": "2026/IMG_20260803_211328.jpg", "caption": "IMG_20260803_211328" }
+              ]
+            },
+            {
+              "id": "2026-ev-4",
+              "title": "Park Walks, Picnics & KL Car Free Run",
+              "description": "As you wanted us to be healthier, we started going to the park for walks, which eventually turned into picnics and the KL Car Free Run.",
+              "photos": [
+                "IMG_20260801_121502", "IMG_20260802_075201", "IMG_20260802_075945",
+                "IMG_20260802_084213", "IMG_20260823_080834", "IMG_20260823_081657",
+                "IMG_20261004_090842", "IMG_20261004_093314"
+              ].map(name => ({ src: `2026/${name}.jpg`, caption: name }))
+            },
+            {
+              "id": "2026-ev-5",
+              "title": "Baby Kiki in Taiping",
+              "description": "The addition to this year was the birth of my niece, Kiki, so we visit her every few months in Taiping.",
+              "photos": [
+                { "src": "2026/BB1.jpg", "caption": "Kiki (BB1)" },
+                { "src": "2026/BB2.jpg", "caption": "Kiki (BB2)" },
+                { "src": "2026/BB3.jpg", "caption": "Kiki (BB3)" },
+                { "src": "2026/IMG_20261114_103649.jpg", "caption": "IMG_20261114_103649" },
+                { "src": "2026/IMG_20261115_083254.jpg", "caption": "IMG_20261115_083254" }
+              ]
+            },
+            {
+              "id": "2026-ev-6",
+              "title": "Birthdays & Du Du House",
+              "description": "This year for my birthday I got a cake made by you, and for yours we went to Du Du House.",
+              "photos": [
+                { "src": "2026/IMG_20261026_152349.jpg", "caption": "IMG_20261026_152349" },
+                { "src": "2026/IMG_20261113_200455.jpg", "caption": "Du Du House (IMG_20261113_200455)" }
+              ]
+            },
+            {
+              "id": "2026-ev-7",
+              "title": "Zoo Birthday Treat & Space & Time Cube",
+              "description": "Since it was your birthday, you got a free ticket to the zoo! And we also visited Space & Time Cube. Maybe 2026 is coming to an end soon, but we still have a long journey to walk together and more memories to create.",
+              "photos": [
+                "IMG_20261129_095052", "IMG_20261129_135529", "IMG_20261206_105250",
+                "IMG_20261206_111355", "IMG_20261206_111900", "IMG_20261206_113531",
+                "IMG_20261206_120041", "IMG_20261206_122950"
+              ].map(name => ({ src: `2026/${name}.jpg`, caption: name }))
+            }
+          ]
+        }
+      };
 
       let folders = loadFolders();
       let visited = new Set(loadVisited());
-      let curatedData = {};
+      let curatedData = { ...EMBEDDED_FALLBACK };
       let sessionPhotos = new Map();
       let activeFolderName = null;
 
@@ -1869,7 +1743,7 @@
         if (!baseHref || baseHref.startsWith('blob:') || baseHref.startsWith('data:')) {
           curatedData = { ...EMBEDDED_FALLBACK };
           renderOrbs();
-          statusLine.textContent = 'Preview sandbox • using embedded fallback (memories.json loads on GitHub Pages)';
+          statusLine.textContent = 'Preview sandbox • using embedded fallback (2012–2026)';
           return;
         }
         const jsonUrl = new URL('memories.json', baseHref).href + '?v=' + Date.now();
@@ -1878,20 +1752,18 @@
           if (!res.ok) {
             curatedData = { ...EMBEDDED_FALLBACK };
             renderOrbs();
-            statusLine.textContent = `Viewer mode • memories.json HTTP ${res.status} • using fallback`;
+            statusLine.textContent = `Viewer mode • memories.json HTTP ${res.status} • using embedded fallback`;
             return;
           }
           const rawText = await res.text();
           const json = JSON.parse(rawText);
           if (json && typeof json === 'object') {
-            // Merge only valid year objects with non-empty events so a partial/broken year never wipes fallback data
             const merged = { ...EMBEDDED_FALLBACK };
-            Object.keys(json).forEach((yr) => {
-              const entry = json[yr];
-              if (entry && typeof entry === 'object' && Array.isArray(entry.events) && entry.events.length) {
-                merged[yr] = entry;
+            for (const [k, v] of Object.entries(json)) {
+              if (v && Array.isArray(v.events) && v.events.length) {
+                merged[k] = v;
               }
-            });
+            }
             curatedData = merged;
             renderOrbs();
             updateStatusLine();
@@ -1899,7 +1771,7 @@
         } catch (err) {
           curatedData = { ...EMBEDDED_FALLBACK };
           renderOrbs();
-          statusLine.textContent = `Viewer mode • memories.json error: ${err && err.message ? err.message : 'failed to parse'} • using fallback`;
+          statusLine.textContent = `Viewer mode • memories.json error: ${err && err.message ? err.message : 'failed to parse'} • using embedded fallback`;
         }
       }
 
@@ -1942,6 +1814,7 @@
           const img = document.createElement('img');
           img.src = getThumbnailForFolder(item.folder);
           img.alt = item.label;
+          img.decoding = 'async';
           let fallbackStage = 0;
           img.onerror = () => {
             if (fallbackStage === 0) {
@@ -2051,11 +1924,7 @@
               inner.className = 'keepsake-inner';
 
               const img = document.createElement('img');
-              img.loading = 'lazy';
-              img.decoding = 'async';
               const rawSrc = String(ph.src || '');
-              img.loading = 'lazy';
-              img.decoding = 'async';
               const baseNoExt = rawSrc.replace(/\.(png|jpe?g)$/i, '');
               const extMatch = rawSrc.match(/\.(png|jpe?g)$/i);
               const primaryExt = extMatch ? extMatch[0] : '.jpg';
@@ -2070,6 +1939,8 @@
               ]));
               let candidateIdx = 0;
 
+              img.loading = 'lazy';
+              img.decoding = 'async';
               img.src = candidates[candidateIdx];
               img.alt = captionText;
               img.onerror = () => {
