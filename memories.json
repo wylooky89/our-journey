@@ -1318,14 +1318,102 @@
 ]
 },
 "2026": {
-"title": "2026 — Winter Memories",
+"title": "2026 — Korea, Walks & New Memories",
 "events": [
 {
 "id": "2026-ev-1",
-"title": "Highlights",
-"description": "Add your grouped 2026 photos and notes here.",
+"title": "Life with Two Cats",
+"description": "Having 2 cats in the house has brought a lot of joy and love into the family. Especially seeing them doing stupid things and playing always warms our hearts.",
 "photos": [
-{ "src": "thumb/2026.png", "caption": "2026 keepsake" }
+{ "src": "2026/IMG_20260220_222149.jpg", "caption": "IMG_20260220_222149" },
+{ "src": "2026/IMG_20260220_222227.jpg", "caption": "IMG_20260220_222227" },
+{ "src": "2026/IMG_20260223_204557.jpg", "caption": "IMG_20260223_204557" },
+{ "src": "2026/IMG_20260318_234555.jpg", "caption": "IMG_20260318_234555" }
+]
+},
+{
+"id": "2026-ev-2",
+"title": "Family Trip to Korea",
+"description": "This year's family trip was to Korea. It was a wonderful trip.",
+"photos": [
+{ "src": "2026/IMG_20260427_095442_1.jpg", "caption": "Korea (IMG_20260427_095442_1)" },
+{ "src": "2026/IMG_20260427_141447.jpg", "caption": "Korea (IMG_20260427_141447)" },
+{ "src": "2026/IMG_20260427_141609.jpg", "caption": "Korea (IMG_20260427_141609)" },
+{ "src": "2026/IMG_20260428_100819.jpg", "caption": "Korea (IMG_20260428_100819)" },
+{ "src": "2026/IMG_20260429_121504.jpg", "caption": "Korea (IMG_20260429_121504)" },
+{ "src": "2026/IMG_20260429_153612.jpg", "caption": "Korea (IMG_20260429_153612)" },
+{ "src": "2026/IMG_20260429_162445.jpg", "caption": "Korea (IMG_20260429_162445)" },
+{ "src": "2026/IMG_20260430_073439.jpg", "caption": "Korea (IMG_20260430_073439)" },
+{ "src": "2026/IMG_20260430_100041.jpg", "caption": "Korea (IMG_20260430_100041)" },
+{ "src": "2026/IMG_20260430_114605.jpg", "caption": "Korea (IMG_20260430_114605)" },
+{ "src": "2026/IMG_20260501_151113.jpg", "caption": "Korea (IMG_20260501_151113)" },
+{ "src": "2026/MVIMG_20260430_100201.jpg", "caption": "Korea (MVIMG_20260430_100201)" },
+{ "src": "2026/K1.jpg", "caption": "Korea (K1)" },
+{ "src": "2026/K2.jpg", "caption": "Korea (K2)" },
+{ "src": "2026/K3.jpg", "caption": "Korea (K3)" },
+{ "src": "2026/K4.jpg", "caption": "Korea (K4)" },
+{ "src": "2026/K5.jpg", "caption": "Korea (K5)" },
+{ "src": "2026/K6.jpg", "caption": "Korea (K6)" }
+]
+},
+{
+"id": "2026-ev-3",
+"title": "Anniversary Stray Kitten Visitor",
+"description": "This year's anniversary brought another surprise with a new stray kitten—unfortunately 2 is the max for now, so she can only stay outside with food provided.",
+"photos": [
+{ "src": "2026/IMG_20260803_195440.jpg", "caption": "IMG_20260803_195440" },
+{ "src": "2026/IMG_20260803_211328.jpg", "caption": "IMG_20260803_211328" }
+]
+},
+{
+"id": "2026-ev-4",
+"title": "Park Walks, Picnics & KL Car Free Run",
+"description": "As you wanted us to be healthier, we started going to the park for walks, which eventually turned into picnics and the KL Car Free Run.",
+"photos": [
+{ "src": "2026/IMG_20260801_121502.jpg", "caption": "IMG_20260801_121502" },
+{ "src": "2026/IMG_20260802_075201.jpg", "caption": "IMG_20260802_075201" },
+{ "src": "2026/IMG_20260802_075945.jpg", "caption": "IMG_20260802_075945" },
+{ "src": "2026/IMG_20260802_084213.jpg", "caption": "IMG_20260802_084213" },
+{ "src": "2026/IMG_20260823_080834.jpg", "caption": "IMG_20260823_080834" },
+{ "src": "2026/IMG_20260823_081657.jpg", "caption": "IMG_20260823_081657" },
+{ "src": "2026/IMG_20261004_090842.jpg", "caption": "IMG_20261004_090842" },
+{ "src": "2026/IMG_20261004_093314.jpg", "caption": "IMG_20261004_093314" }
+]
+},
+{
+"id": "2026-ev-5",
+"title": "Baby Kiki in Taiping",
+"description": "The addition to this year was the birth of my niece, Kiki, so we visit her every few months in Taiping.",
+"photos": [
+{ "src": "2026/BB1.jpg", "caption": "Kiki (BB1)" },
+{ "src": "2026/BB2.jpg", "caption": "Kiki (BB2)" },
+{ "src": "2026/BB3.jpg", "caption": "Kiki (BB3)" },
+{ "src": "2026/IMG_20261114_103649.jpg", "caption": "IMG_20261114_103649" },
+{ "src": "2026/IMG_20261115_083254.jpg", "caption": "IMG_20261115_083254" }
+]
+},
+{
+"id": "2026-ev-6",
+"title": "Birthdays & Du Du House",
+"description": "This year for my birthday I got a cake made by you, and for yours we went to Du Du House.",
+"photos": [
+{ "src": "2026/IMG_20261026_152349.jpg", "caption": "IMG_20261026_152349" },
+{ "src": "2026/IMG_20261113_200455.jpg", "caption": "Du Du House (IMG_20261113_200455)" }
+]
+},
+{
+"id": "2026-ev-7",
+"title": "Zoo Birthday Treat & Space & Time Cube",
+"description": "Since it was your birthday, you got a free ticket to the zoo! And we also visited Space & Time Cube. Maybe 2026 is coming to an end soon, but we still have a long journey to walk together and more memories to create.",
+"photos": [
+{ "src": "2026/IMG_20261129_095052.jpg", "caption": "Zoo (IMG_20261129_095052)" },
+{ "src": "2026/IMG_20261129_135529.jpg", "caption": "Zoo (IMG_20261129_135529)" },
+{ "src": "2026/IMG_20261206_105250.jpg", "caption": "Space & Time Cube (IMG_20261206_105250)" },
+{ "src": "2026/IMG_20261206_111355.jpg", "caption": "Space & Time Cube (IMG_20261206_111355)" },
+{ "src": "2026/IMG_20261206_111900.jpg", "caption": "Space & Time Cube (IMG_20261206_111900)" },
+{ "src": "2026/IMG_20261206_113531.jpg", "caption": "Space & Time Cube (IMG_20261206_113531)" },
+{ "src": "2026/IMG_20261206_120041.jpg", "caption": "Space & Time Cube (IMG_20261206_120041)" },
+{ "src": "2026/IMG_20261206_122950.jpg", "caption": "Space & Time Cube (IMG_20261206_122950)" }
 ]
 }
 ]
