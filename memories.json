@@ -40,6 +40,7 @@
 ]
 }
 ]
+},
 "2013": {
 "title": "2013 — Skype Calls & Distance Test",
 "events": [
@@ -1428,7 +1429,9 @@
 { "src": "2026/IMG_20261206_122950.jpg", "caption": "Space & Time Cube (IMG_20261206_122950)" }
 ]
 }
-]"mystery": {
+]
+},
+"mystery": {
 "title": "Mystery — A Little Surprise For You",
 "events": [
 {
@@ -1444,6 +1447,7 @@
 { "src": "mystery/FB_IMG_1798130424073.jpg", "caption": "FB_IMG_1798130424073" },
 { "src": "mystery/FB_IMG_1798130622462.jpg", "caption": "FB_IMG_1798130622462" }
 ]
-
+}
+]
 }
 }
