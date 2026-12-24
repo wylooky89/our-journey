@@ -404,8 +404,7 @@
     .keepsake-frame[data-frame-variant="6"]::before { content: "🎇🥂"; }
     .keepsake-frame[data-frame-variant="6"]::after { content: "🎉💖"; }
 
-    .keepsake-frame[data-frame-variant="7"] {
-    /* Illustrated festive keepsake frame using your 3 watercolor frame PNGs */
+    /* Illustrated festive keepsake frame using your transparent PNG overlays */
     .keepsake-frame {
       position: relative;
       padding: 14px;
@@ -1548,20 +1547,13 @@
               overlay.className = 'keepsake-frame-overlay';
               const portraitSrc = FRAME_OVERLAYS[frameVariant];
               const landscapePng = portraitSrc.replace('.png', '-h.png');
-              const landscapeJpg = portraitSrc.replace('.png', '-h.jpg');
               let overlayStage = 0;
               let isLandscapePhoto = false;
 
               function applyOrientationFrame() {
                 isLandscapePhoto = Boolean(img.naturalWidth && img.naturalHeight && (img.naturalWidth > img.naturalHeight));
                 frame.style.aspectRatio = isLandscapePhoto ? '4 / 3' : '3 / 4';
-                if (isLandscapePhoto && overlayStage === 0) {
-                  overlay.src = landscapePng;
-                } else if (isLandscapePhoto && overlayStage === 1) {
-                  overlay.src = landscapeJpg;
-                } else {
-                  overlay.src = portraitSrc;
-                }
+                overlay.src = (isLandscapePhoto && overlayStage === 0) ? landscapePng : portraitSrc;
               }
 
               img.addEventListener('load', applyOrientationFrame, { once: true });
@@ -1572,14 +1564,6 @@
               overlay.onerror = () => {
                 overlayStage += 1;
                 if (isLandscapePhoto && overlayStage === 1) {
-                  overlay.src = landscapeJpg;
-                  return;
-                }
-                if (!isLandscapePhoto && overlayStage === 1) {
-                  overlay.src = portraitSrc;
-                  return;
-                }
-                if (isLandscapePhoto && overlayStage === 2) {
                   overlay.src = portraitSrc;
                   return;
                 }
