@@ -237,94 +237,89 @@
     }
 
     .panel {
-      max-width: 760px;
-      margin: 4vh auto 80px;
-      background: linear-gradient(145deg, #1b3b2b, #0c1a12);
-      border: 1px solid rgba(197, 165, 104, 0.55);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.75);
+      width: min(100%, 720px);
+      margin: 18px auto 48px;
+      background: linear-gradient(180deg, #13281d, #0b1811);
+      border: 1.5px solid rgba(245, 213, 139, 0.45);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
     }
 
     .modal-topbar {
-      position: sticky;
-      top: -18px;
-      z-index: 20;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      margin: -6px -6px 14px;
-      border-radius: 16px;
-      background: rgba(11, 26, 18, 0.94);
-      border: 1px solid rgba(245, 213, 139, 0.35);
+      gap: 10px;
+      position: sticky;
+      top: -18px;
+      z-index: 20;
+      padding: 12px 14px;
+      margin: -6px -6px 16px;
+      border-radius: 14px;
+      background: rgba(10, 22, 16, 0.94);
+      border: 1px solid rgba(245, 213, 139, 0.3);
       backdrop-filter: blur(8px);
     }
 
     .back {
-      background: transparent;
-      border: 1px solid #d3b878;
-      color: #f5d58b;
-      border-radius: 30px;
+      background: linear-gradient(135deg, #1e4230, #10241a);
+      color: #fff2d5;
+      border: 1px solid rgba(245, 213, 139, 0.65);
+      border-radius: 999px;
       padding: 9px 15px;
+      font: 700 12px / 1 Arial, sans-serif;
       cursor: pointer;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .back:hover,
     .back:focus-visible {
-      background: rgba(245, 213, 139, 0.14);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       outline: none;
     }
 
-    .panel h2 {
-      font-size: clamp(26px, 5vw, 34px);
-      font-weight: normal;
+    #storyTitle {
+      margin: 4px 0 4px;
+      font-size: clamp(24px, 4.5vw, 34px);
       font-style: italic;
+      font-weight: normal;
       color: #f5d58b;
-      margin: 18px 0 4px;
     }
 
     .date {
-      font: 11px / 1.4 Arial, sans-serif;
+      font: 700 11px / 1.4 Arial, sans-serif;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #cbbd9c;
+      color: #b7ab93;
       margin-bottom: 16px;
     }
 
-    /* Festive Christmas & New Year keepsake photo frame */
+    /* Illustrated festive keepsake frame with rotating SVG overlay */
     .keepsake-frame {
       position: relative;
-      margin: 14px 0 6px;
-      padding: 16px;
-      border-radius: 16px;
-      background:
-        radial-gradient(circle at 0% 0%, rgba(198, 40, 40, 0.24), transparent 34%),
-        radial-gradient(circle at 100% 0%, rgba(245, 213, 139, 0.3), transparent 34%),
-        linear-gradient(145deg, #fbf5e6, #e6d7b5);
-      border: 2px solid #d4af64;
-      box-shadow:
-        inset 0 0 0 5px #173324,
-        inset 0 0 0 7px #e5c67d,
-        0 14px 30px rgba(0, 0, 0, 0.55);
+      padding: 26px 20px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fcf6e6, #efe2c4);
+      border: 3px solid #d4af64;
+      box-shadow: inset 0 0 0 5px #173324, inset 0 0 0 7px #e5c67d, 0 14px 30px rgba(0, 0, 0, 0.55);
+      overflow: visible;
     }
 
     .keepsake-frame::before,
     .keepsake-frame::after {
       position: absolute;
-      top: -10px;
-      font-size: 14px;
+      top: -12px;
+      z-index: 6;
+      font-size: 13px;
       line-height: 1;
-      background: #102419;
-      border: 1px solid rgba(245, 213, 139, 0.75);
+      padding: 4px 9px;
       border-radius: 999px;
-      padding: 2px 7px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      background: rgba(12, 26, 18, 0.92);
+      border: 1px solid rgba(245, 213, 139, 0.75);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
       pointer-events: none;
     }
 
@@ -338,10 +333,102 @@
       right: 12px;
     }
 
+    .keepsake-svg-border {
+      position: absolute;
+      inset: -12px;
+      width: calc(100% + 24px);
+      height: calc(100% + 24px);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* 10 rotating festive frame moods built on the illustrated keepsake base */
+    .keepsake-frame[data-frame-variant="0"] {
+      border-color: #d4af64;
+      box-shadow: inset 0 0 0 5px #173324, inset 0 0 0 7px #e5c67d, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="0"]::before { content: "🎅🎄"; }
+    .keepsake-frame[data-frame-variant="0"]::after { content: "🍪✨"; }
+
+    .keepsake-frame[data-frame-variant="1"] {
+      background: linear-gradient(145deg, #fff5f5, #f6d5d8);
+      border-color: #dc2626;
+      box-shadow: inset 0 0 0 5px #7f1d1d, inset 0 0 0 7px #fca5a5, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="1"]::before { content: "🍬🎀"; }
+    .keepsake-frame[data-frame-variant="1"]::after { content: "❄️❤️"; }
+
+    .keepsake-frame[data-frame-variant="2"] {
+      background: linear-gradient(145deg, #fffbeb, #fde68a);
+      border-color: #eab308;
+      box-shadow: inset 0 0 0 5px #422006, inset 0 0 0 7px #fef08a, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="2"]::before { content: "🔔✨"; }
+    .keepsake-frame[data-frame-variant="2"]::after { content: "🥂2027"; }
+
+    .keepsake-frame[data-frame-variant="3"] {
+      background: linear-gradient(145deg, #ecfdf5, #bbf7d0);
+      border-color: #16a34a;
+      box-shadow: inset 0 0 0 5px #052e16, inset 0 0 0 7px #86efac, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="3"]::before { content: "🌿🎁"; }
+    .keepsake-frame[data-frame-variant="3"]::after { content: "🌲🌟"; }
+
+    .keepsake-frame[data-frame-variant="4"] {
+      background: linear-gradient(145deg, #fef2f2, #fde8e8);
+      border-color: #b91c1c;
+      box-shadow: inset 0 0 0 5px #14532d, inset 0 0 0 7px #f5d58b, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="4"]::before { content: "🧦🎄"; }
+    .keepsake-frame[data-frame-variant="4"]::after { content: "🎆💕"; }
+
+    .keepsake-frame[data-frame-variant="5"] {
+      background: linear-gradient(145deg, #eff6ff, #dbeafe);
+      border-color: #60a5fa;
+      box-shadow: inset 0 0 0 5px #1e3a8a, inset 0 0 0 7px #fde68a, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="5"]::before { content: "❄️⛄"; }
+    .keepsake-frame[data-frame-variant="5"]::after { content: "✨💙"; }
+
+    .keepsake-frame[data-frame-variant="6"] {
+      background: linear-gradient(145deg, #fdf4ff, #fae8ff);
+      border-color: #d946ef;
+      box-shadow: inset 0 0 0 5px #4a044e, inset 0 0 0 7px #f5d58b, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="6"]::before { content: "🎇🥂"; }
+    .keepsake-frame[data-frame-variant="6"]::after { content: "🎉💖"; }
+
+    .keepsake-frame[data-frame-variant="7"] {
+      background: linear-gradient(145deg, #fff7ed, #fed7aa);
+      border-color: #ea580c;
+      box-shadow: inset 0 0 0 5px #431407, inset 0 0 0 7px #fde047, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="7"]::before { content: "🕯️🌲"; }
+    .keepsake-frame[data-frame-variant="7"]::after { content: "🧡✨"; }
+
+    .keepsake-frame[data-frame-variant="8"] {
+      background: linear-gradient(145deg, #f0fdfa, #ccfbf1);
+      border-color: #0d9488;
+      box-shadow: inset 0 0 0 5px #042f2e, inset 0 0 0 7px #f5d58b, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="8"]::before { content: "🕊️🎄"; }
+    .keepsake-frame[data-frame-variant="8"]::after { content: "🌟🥂"; }
+
+    .keepsake-frame[data-frame-variant="9"] {
+      background: linear-gradient(145deg, #fefce8, #fef08a);
+      border-color: #ca8a04;
+      box-shadow: inset 0 0 0 5px #7f1d1d, inset 0 0 0 7px #fef9c3, 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+    .keepsake-frame[data-frame-variant="9"]::before { content: "👑🎅"; }
+    .keepsake-frame[data-frame-variant="9"]::after { content: "🧨🎊"; }
+
     .keepsake-inner {
+      position: relative;
+      z-index: 2;
       background: #0b140f;
-      padding: 10px;
-      border: 1px solid rgba(25, 25, 25, 0.25);
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(180, 140, 75, 0.45);
       display: grid;
       place-items: center;
     }
@@ -351,6 +438,7 @@
       max-height: 460px;
       object-fit: contain;
       display: block;
+      border-radius: 4px;
     }
 
     .photo-caption-bar {
@@ -977,6 +1065,110 @@
         }];
       }
 
+      function createIllustratedChristmasFrameSvg() {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'keepsake-svg-border');
+        svg.setAttribute('viewBox', '0 0 600 720');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="goldBell" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3b0"/>
+              <stop offset="55%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#7c5616"/>
+            </linearGradient>
+            <linearGradient id="ribbonRed" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ef4444"/>
+              <stop offset="60%" stop-color="#b91c1c"/>
+              <stop offset="100%" stop-color="#7f1d1d"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Pine garland perimeter -->
+          <rect x="26" y="28" width="548" height="662" rx="14" fill="none" stroke="#2f6b47" stroke-width="18" stroke-dasharray="22 8" stroke-linecap="round"/>
+          <rect x="26" y="28" width="548" height="662" rx="14" fill="none" stroke="#1b432b" stroke-width="8" stroke-dasharray="10 14" stroke-linecap="round"/>
+
+          <!-- Red berries & pinecones along garland -->
+          <g fill="#dc2626">
+            <circle cx="80" cy="28" r="5"/><circle cx="155" cy="24" r="4.5"/><circle cx="445" cy="24" r="4.5"/><circle cx="520" cy="28" r="5"/>
+            <circle cx="26" cy="140" r="5"/><circle cx="26" cy="290" r="4.5"/><circle cx="26" cy="460" r="5"/><circle cx="26" cy="610" r="4.5"/>
+            <circle cx="574" cy="140" r="5"/><circle cx="574" cy="290" r="4.5"/><circle cx="574" cy="460" r="5"/><circle cx="574" cy="610" r="4.5"/>
+          </g>
+          <g fill="#7c4a27">
+            <ellipse cx="115" cy="28" rx="9" ry="5"/><ellipse cx="485" cy="28" rx="9" ry="5"/>
+            <ellipse cx="26" cy="220" rx="5" ry="9"/><ellipse cx="574" cy="370" rx="5" ry="9"/>
+          </g>
+
+          <!-- Hanging ornaments & golden bell along top -->
+          <g stroke="#d4af37" stroke-width="2">
+            <line x1="150" y1="36" x2="150" y2="96"/>
+            <line x1="225" y1="36" x2="225" y2="108"/>
+            <line x1="300" y1="42" x2="300" y2="112"/>
+            <line x1="375" y1="36" x2="375" y2="108"/>
+            <line x1="450" y1="36" x2="450" y2="96"/>
+          </g>
+          <circle cx="150" cy="112" r="18" fill="#c62828" stroke="#f5d58b" stroke-width="2"/>
+          <circle cx="225" cy="122" r="17" fill="#2e6f40" stroke="#f5d58b" stroke-width="2"/>
+          <path d="M284 136 Q300 96 316 136 L324 148 L276 148 Z" fill="url(#goldBell)" stroke="#7c5616" stroke-width="1.5"/>
+          <circle cx="300" cy="153" r="6" fill="#5c3d0c"/>
+          <circle cx="375" cy="122" r="17" fill="#f5efe2" stroke="#c62828" stroke-width="2"/>
+          <circle cx="450" cy="112" r="18" fill="#b91c1c" stroke="#fef3c7" stroke-width="2"/>
+
+          <!-- Top center & corner bows -->
+          <g transform="translate(300, 32)">
+            <path d="M0 0 C-36 -28 -62 -10 -46 12 C-32 28 -10 12 0 0 Z" fill="url(#ribbonRed)"/>
+            <path d="M0 0 C36 -28 62 -10 46 12 C32 28 10 12 0 0 Z" fill="url(#ribbonRed)"/>
+            <path d="M-8 6 L-34 46 L-14 40 Z" fill="#991b1b"/>
+            <path d="M8 6 L34 46 L14 40 Z" fill="#991b1b"/>
+            <circle cx="0" cy="4" r="9" fill="#dc2626" stroke="#fde68a" stroke-width="2"/>
+          </g>
+          <circle cx="34" cy="34" r="14" fill="url(#ribbonRed)" stroke="#fde68a" stroke-width="1.5"/>
+          <circle cx="566" cy="34" r="14" fill="url(#ribbonRed)" stroke="#fde68a" stroke-width="1.5"/>
+
+          <!-- Bottom gifts -->
+          <g transform="translate(215, 642)">
+            <rect x="0" y="14" width="44" height="36" rx="4" fill="#1b5e3a" stroke="#f5d58b" stroke-width="1.5"/>
+            <rect x="19" y="14" width="6" height="36" fill="#dc2626"/>
+            <rect x="54" y="4" width="58" height="46" rx="4" fill="#fbf5e6" stroke="#b91c1c" stroke-width="2"/>
+            <rect x="80" y="4" width="7" height="46" fill="#dc2626"/>
+            <rect x="122" y="18" width="42" height="32" rx="4" fill="#b91c1c" stroke="#fde68a" stroke-width="1.5"/>
+          </g>
+
+          <!-- Peeking Santa (bottom-left) -->
+          <g transform="translate(18, 438)">
+            <path d="M12 190 C12 95 62 46 112 68 C142 82 152 126 138 175 L124 225 L12 225 Z" fill="#c62828"/>
+            <path d="M36 68 C62 24 128 24 152 72 L134 86 C112 52 70 52 50 82 Z" fill="#b91c1c"/>
+            <circle cx="146" cy="76" r="16" fill="#fffdf8" stroke="#d1d5db" stroke-width="1.5"/>
+            <ellipse cx="94" cy="118" rx="36" ry="32" fill="#fbd3b4"/>
+            <circle cx="82" cy="112" r="4" fill="#1f2937"/>
+            <circle cx="108" cy="112" r="4" fill="#1f2937"/>
+            <circle cx="95" cy="121" r="6" fill="#e59879"/>
+            <path d="M56 124 C56 168 134 172 134 126 C122 142 74 142 56 124 Z" fill="#fffdf8"/>
+            <rect x="34" y="64" width="96" height="22" rx="11" fill="#fffdf8"/>
+          </g>
+
+          <!-- Gingerbread friend (bottom-right) -->
+          <g transform="translate(476, 488)">
+            <circle cx="52" cy="48" r="30" fill="#9c5a2b"/>
+            <circle cx="52" cy="108" r="38" fill="#9c5a2b"/>
+            <ellipse cx="22" cy="96" rx="18" ry="11" transform="rotate(-22 22 96)" fill="#9c5a2b"/>
+            <ellipse cx="86" cy="92" rx="18" ry="11" transform="rotate(24 86 92)" fill="#9c5a2b"/>
+            <ellipse cx="34" cy="148" rx="13" ry="20" fill="#9c5a2b"/>
+            <ellipse cx="70" cy="148" rx="13" ry="20" fill="#9c5a2b"/>
+            <rect x="24" y="70" width="56" height="14" rx="7" fill="#dc2626" stroke="#fffdf8" stroke-width="2"/>
+            <circle cx="42" cy="44" r="3.5" fill="#291509"/>
+            <circle cx="62" cy="44" r="3.5" fill="#291509"/>
+            <path d="M41 56 Q52 66 63 56" fill="none" stroke="#291509" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="52" cy="96" r="5" fill="#ef4444"/>
+            <circle cx="52" cy="116" r="5" fill="#22c55e"/>
+          </g>
+        `;
+        return svg;
+      }
+
       function openFolderModal(folderName) {
         const idx = folders.findIndex(f => f.folder === folderName);
         if (idx === -1) return;
@@ -1019,6 +1211,9 @@
               const captionText = ph.caption || `${ev.title || 'Moment'} — Photo ${phIdx + 1}`;
               const frame = document.createElement('div');
               frame.className = 'keepsake-frame';
+              const frameVariant = (evIdx * 3 + phIdx) % 10;
+              frame.dataset.frameVariant = String(frameVariant);
+              frame.appendChild(createIllustratedChristmasFrameSvg(frameVariant));
 
               const inner = document.createElement('div');
               inner.className = 'keepsake-inner';
