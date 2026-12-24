@@ -470,12 +470,11 @@
   <main>
     <!-- Words Before the Tree -->
     <section id="introWords" class="tree-words" aria-label="Opening note">
-      <h3>✨🎄 Our Everlasting Story 🥂🎆</h3>
-      <p>
-        Every ornament on this tree holds a season we walked through together—the quiet Skype nights,
-        the bold leaps, the detours, and the home we built side by side.
-      </p>
-      <p>Tap any glowing year below to open our chapters, photos, and memories.</p>
+      <h3>🎄 To My Dear Wife, My Baby Gurl &amp; The Lover of My Life ✨</h3>
+      <p>Merry Christmas and Happy New Year! 🥂🎆</p>
+      <p>Dedicating this Tree of Memories just for you—every orb represents the memories kept within for every year we have spent together. 🎄❤️</p>
+      <p>Love is everlasting, and so are our memories. Thank you for being the special someone who creates these wonderful memories with me. 💕</p>
+      <p>Just click any of the orbs and they will help you recall all our memories together. ✨</p>
     </section>
 
     <!-- Realistic Tree Canvas + Hanging Snowglobe Orbs -->
@@ -491,11 +490,8 @@
 
     <!-- Words After the Tree -->
     <section id="outroWords" class="tree-words" aria-label="Closing note">
-      <h3>🥂 Here’s to Every Chapter Ahead ✨</h3>
-      <p>
-        Thank you for being my partner, my calm, and my favorite adventure through every year.
-        May our next tree be filled with even more laughter, travels, and warm mornings together. ❤️
-      </p>
+      <h3>🥂 Let’s Create More Memories Together for Years to Come ✨</h3>
+      <p>LOVE YOU ALWAYS ~ Hubby ❤️🎄</p>
     </section>
 
     <!-- Footer & Folder Sync Controls -->
@@ -622,12 +618,15 @@
       const LOCK_EDITOR = true;
 
       const DEFAULT_INTRO_PARAGRAPHS = [
-        'Every ornament on this tree holds a season we walked through together—the quiet Skype nights, the bold leaps, the detours, and the home we built side by side. 🎄✨',
-        'Tap any glowing year below to open our chapters, photos, and memories. 🥂🎆'
+        'Merry Christmas and Happy New Year! 🥂🎆',
+        'Dedicating this Tree of Memories just for you—every orb represents the memories kept within for every year we have spent together. 🎄❤️',
+        'Love is everlasting, and so are our memories. Thank you for being the special someone who creates these wonderful memories with me. 💕',
+        'Just click any of the orbs and they will help you recall all our memories together. ✨'
       ];
 
       const DEFAULT_OUTRO_PARAGRAPHS = [
-        'Thank you for being my partner, my calm, and my favorite adventure through every year. May our next tree be filled with even more laughter, travels, and warm mornings together. ❤️✨'
+        'Let’s create more memories together for years to come. 🥂✨',
+        'LOVE YOU ALWAYS ~ Hubby ❤️🎄'
       ];
 
       const DEFAULT_FOLDERS = [
@@ -645,7 +644,8 @@
         { folder: '2023', label: '2023', x: 77.5, y: 70.5, story: 'Stories stacked like ornaments.' },
         { folder: '2024', label: '2024', x: 57.5, y: 77.5, story: 'Recent chapters still glowing bright.' },
         { folder: '2025', label: '2025', x: 39.0, y: 82.0, story: 'Fresh traditions on the branches.' },
-        { folder: '2026', label: '2026', x: 78.5, y: 83.5, story: 'This year’s winter memories.' }
+        { folder: '2026', label: '2026', x: 78.5, y: 83.5, story: 'This year’s winter memories.' },
+        { folder: 'mystery', label: 'Mystery', x: 50.0, y: 89.5, story: 'A secret surprise waiting just for you.' }
       ];
 
       const EMBEDDED_FALLBACK = {
@@ -674,6 +674,17 @@
               "photos": [
                 { "src": "2012/Propose 2012.png", "caption": "Propose 2012 cards collage" }
               ]
+            }
+          ]
+        },
+        "mystery": {
+          "title": "Mystery — A Little Surprise For You",
+          "events": [
+            {
+              "id": "mystery-ev-1",
+              "title": "Unlocked Surprise",
+              "description": "Add your secret note, coupon, or surprise photo here whenever you're ready. 🎁✨",
+              "photos": []
             }
           ]
         }
@@ -747,11 +758,11 @@
         const introEl = document.getElementById('introWords');
         const outroEl = document.getElementById('outroWords');
         if (introEl) {
-          introEl.innerHTML = '<h3>✨🎄 Our Everlasting Story 🥂🎆</h3>' +
+          introEl.innerHTML = '<h3>🎄 To My Dear Wife, My Baby Gurl &amp; The Lover of My Life ✨</h3>' +
             treeWords.intro.map(t => `<p>${t}</p>`).join('');
         }
         if (outroEl) {
-          outroEl.innerHTML = '<h3>🥂 Here’s to Every Chapter Ahead ✨</h3>' +
+          outroEl.innerHTML = '<h3>🥂 Let’s Create More Memories Together for Years to Come ✨</h3>' +
             treeWords.outro.map(t => `<p>${t}</p>`).join('');
         }
       }
@@ -914,7 +925,7 @@
       function updateStatusLine() {
         const curatedYears = Object.keys(curatedData).length;
         statusLine.textContent = LOCK_EDITOR
-          ? `Viewer mode • ${folders.length} snowglobes (2012–2026)${curatedYears ? ` • ${curatedYears} curated years` : ''} • Visited ${visited.size}/${folders.length}`
+          ? `Viewer mode • ${folders.length} snowglobes (2012–2026 + Mystery)${curatedYears ? ` • ${curatedYears} curated years` : ''} • Visited ${visited.size}/${folders.length}`
           : `Editor unlocked • ${folders.length} snowglobes • Visited ${visited.size}/${folders.length}`;
       }
 
