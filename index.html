@@ -511,7 +511,13 @@
         <button id="resetBtn" type="button" class="back">Reset</button>
       </div>
 
-      <div id="statusLine" class="mt-4 text-xs text-[#a99e87]" style="font-family: Arial, sans-serif;"></div>
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+        <button id="reloadMemoriesBtn" type="button" class="back" style="padding: 6px 12px; font-size: 12px;">
+          Reload memories.json
+        </button>
+      </div>
+
+      <div id="statusLine" class="mt-3 text-xs text-[#a99e87]" style="font-family: Arial, sans-serif;"></div>
     </footer>
   </main>
 
@@ -648,6 +654,7 @@
         { folder: 'mystery', label: 'Mystery', x: 50.0, y: 89.5, story: 'A secret surprise waiting just for you.' }
       ];
 
+      // Minimal fallback; full 2012-2026 + mystery data comes from memories.json
       const EMBEDDED_FALLBACK = {
         "2012": {
           "title": "2012 — Where Our Journey Began",
@@ -657,23 +664,6 @@
               "title": "Badminton & Facebook",
               "description": "Our journey began when we both met in Sydney after Tony invited us to play badminton. Life stayed pretty normal until we exchanged Facebook contacts—and slowly, I started noticing you more. 🏸✨",
               "photos": []
-            },
-            {
-              "id": "2012-ev-2",
-              "title": "Graduation & First Photos",
-              "description": "By my graduation in 2012, I was really looking forward to seeing you again. I'll never forget your handcrafted Happy Graduation Scroll—it was so touching to receive. 🎓📜",
-              "photos": [
-                { "src": "2012/DSC02255.JPG", "caption": "First photo together (DSC02255)" },
-                { "src": "2012/DSC02258.JPG", "caption": "Graduation keepsake (DSC02258)" }
-              ]
-            },
-            {
-              "id": "2012-ev-5",
-              "title": "Propose 2012",
-              "description": "I planned a romantic welcome for when you landed in KL from Sydney, and gave you the Froggy gift in the car. 🐸❤️",
-              "photos": [
-                { "src": "2012/Propose 2012.png", "caption": "Propose 2012 cards collage" }
-              ]
             }
           ]
         },
@@ -701,7 +691,7 @@
       let folders = loadFolders();
       let visited = new Set(loadVisited());
       let treeWords = loadTreeWords();
-      let curatedData = {};
+      let curatedData = Object.assign({}, EMBEDDED_FALLBACK);
       let sessionPhotos = new Map();
       let activeFolderName = null;
       let musicStarted = false;
@@ -722,7 +712,13 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return DEFAULT_FOLDERS.map(f => ({ ...f }));
           const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_FOLDERS.map(f => ({ ...f }));
+          if (!Array.isArray(parsed) || !parsed.length) return DEFAULT_FOLDERS.map(f => ({ ...f }));
+          // Ensure Mystery orb is always present even if user has older saved folders
+          const hasMystery = parsed.some(f => String(f.folder || '').toLowerCase() === 'mystery');
+          if (!hasMystery) {
+            parsed.push({ folder: 'mystery', label: 'Mystery', x: 50.0, y: 89.5, story: 'A secret surprise waiting just for you.' });
+          }
+          return parsed;
         } catch {
           return DEFAULT_FOLDERS.map(f => ({ ...f }));
         }
@@ -815,6 +811,7 @@
           return;
         }
         const jsonUrl = new URL('memories.json', baseHref).href + '?v=' + Date.now();
+        statusLine.textContent = 'Loading memories.json...';
         fetch(jsonUrl, { cache: 'no-store' })
           .then(function (res) {
             if (!res.ok) {
@@ -1176,6 +1173,11 @@
         });
         renderOrbs();
         showToast(matched ? `Linked ${matched} photos.` : 'No subfolder photos matched.');
+      });
+
+      document.getElementById('reloadMemoriesBtn').addEventListener('click', () => {
+        loadMemoriesJson();
+        showToast('Reloading memories.json...');
       });
 
       document.getElementById('closeStoryBtn').addEventListener('click', (e) => {
