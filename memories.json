@@ -1085,14 +1085,151 @@
 ]
 },
 "2024": {
-"title": "2024 — Recent Chapters",
+"title": "2024 — New Beginnings & Meow Meow",
 "events": [
 {
 "id": "2024-ev-1",
-"title": "Highlights",
-"description": "Add your grouped 2024 photos and notes here.",
+"title": "Kickstarting 2024: Shah Alam Kayaking & Kebabs",
+"description": "2024 brought a new year, new beginning, new job, and new life ahead. We kicked it off by trying a new kayaking spot in Shah Alam and grabbing kebabs afterward.",
 "photos": [
-{ "src": "thumb/2024.png", "caption": "2024 keepsake" }
+{ "src": "2024/IMG_20240106_094725.jpg", "caption": "IMG_20240106_094725" },
+{ "src": "2024/IMG_20240106_094744.jpg", "caption": "IMG_20240106_094744" },
+{ "src": "2024/IMG_20240106_094906.jpg", "caption": "IMG_20240106_094906" },
+{ "src": "2024/IMG_20240106_095022.jpg", "caption": "IMG_20240106_095022" },
+{ "src": "2024/IMG_20240106_095146.jpg", "caption": "IMG_20240106_095146" },
+{ "src": "2024/IMG_20240106_104430.jpg", "caption": "IMG_20240106_104430" },
+{ "src": "2024/IMG_20240106_115203.jpg", "caption": "IMG_20240106_115203" },
+{ "src": "2024/IMG_20240106_115211.jpg", "caption": "IMG_20240106_115211" }
+]
+},
+{
+"id": "2024-ev-2",
+"title": "January 2024: Sungai Petani & Shi Dian Cheng Huang Temple",
+"description": "Since we didn't manage to meet my sister during our Kedah trip last year, we moved it to 2024 when I had to visit Sungai Petani to meet a colleague, also visiting Shi Dian Cheng Huang Temple.",
+"photos": [
+{ "src": "2024/IMG_20240111_185933.jpg", "caption": "IMG_20240111_185933" },
+{ "src": "2024/IMG_20240113_103043.jpg", "caption": "IMG_20240113_103043" },
+{ "src": "2024/IMG_20240113_103302.jpg", "caption": "IMG_20240113_103302" },
+{ "src": "2024/IMG_20240113_103313.jpg", "caption": "IMG_20240113_103313" },
+{ "src": "2024/IMG_20240113_104054.jpg", "caption": "IMG_20240113_104054" },
+{ "src": "2024/IMG_20240113_104712.jpg", "caption": "IMG_20240113_104712" },
+{ "src": "2024/IMG_20240113_104901.jpg", "caption": "IMG_20240113_104901" },
+{ "src": "2024/IMG_20240113_105835.jpg", "caption": "IMG_20240113_105835" },
+{ "src": "2024/IMG_20240113_105850.jpg", "caption": "IMG_20240113_105850" },
+{ "src": "2024/IMG_20240113_110307.jpg", "caption": "IMG_20240113_110307" },
+{ "src": "2024/IMG_20240113_110337.jpg", "caption": "IMG_20240113_110337" },
+{ "src": "2024/IMG_20240113_110347.jpg", "caption": "IMG_20240113_110347" }
+]
+},
+{
+"id": "2024-ev-3",
+"title": "Batu Ferringhi, Penang & George Town",
+"description": "After Sungai Petani, we took a short getaway to Batu Ferringhi in Penang—visiting Tropical Spice Garden, the beach, and Dark Mansion in George Town, ending with an ice-cream treat.",
+"photos": [
+{ "src": "2024/IMG_20240113_160952.jpg", "caption": "IMG_20240113_160952" },
+{ "src": "2024/IMG_20240113_163139.jpg", "caption": "IMG_20240113_163139" },
+{ "src": "2024/IMG_20240113_163154.jpg", "caption": "IMG_20240113_163154" },
+{ "src": "2024/IMG_20240113_164308.jpg", "caption": "IMG_20240113_164308" },
+{ "src": "2024/IMG_20240113_164316.jpg", "caption": "IMG_20240113_164316" },
+{ "src": "2024/IMG_20240113_164332.jpg", "caption": "IMG_20240113_164332" },
+{ "src": "2024/IMG_20240113_172233.jpg", "caption": "IMG_20240113_172233" },
+{ "src": "2024/IMG_20240113_172312.jpg", "caption": "IMG_20240113_172312" },
+{ "src": "2024/IMG_20240113_173207.jpg", "caption": "IMG_20240113_173207" },
+{ "src": "2024/IMG_20240113_173211.jpg", "caption": "IMG_20240113_173211" },
+{ "src": "2024/IMG_20240113_184545.jpg", "caption": "IMG_20240113_184545" },
+{ "src": "2024/IMG_20240113_184808.jpg", "caption": "IMG_20240113_184808" },
+{ "src": "2024/IMG_20240113_184847.jpg", "caption": "IMG_20240113_184847" },
+{ "src": "2024/IMG_20240113_185059.jpg", "caption": "IMG_20240113_185059" },
+{ "src": "2024/IMG_20240114_120732.jpg", "caption": "IMG_20240114_120732" },
+{ "src": "2024/IMG_20240114_121533.jpg", "caption": "IMG_20240114_121533" },
+{ "src": "2024/IMG_20240114_121541.jpg", "caption": "IMG_20240114_121541" },
+{ "src": "2024/IMG_20240114_121751.jpg", "caption": "IMG_20240114_121751" },
+{ "src": "2024/IMG_20240114_122212.jpg", "caption": "IMG_20240114_122212" },
+{ "src": "2024/IMG_20240114_122743.jpg", "caption": "IMG_20240114_122743" },
+{ "src": "2024/IMG_20240114_123134.jpg", "caption": "IMG_20240114_123134" },
+{ "src": "2024/IMG_20240114_123403.jpg", "caption": "IMG_20240114_123403" },
+{ "src": "2024/IMG_20240114_123959.jpg", "caption": "IMG_20240114_123959" },
+{ "src": "2024/IMG_20240114_124942.jpg", "caption": "IMG_20240114_124942" },
+{ "src": "2024/IMG_20240114_124949.jpg", "caption": "IMG_20240114_124949" },
+{ "src": "2024/IMG_20240114_125508.jpg", "caption": "IMG_20240114_125508" },
+{ "src": "2024/IMG_20240114_125521.jpg", "caption": "IMG_20240114_125521" },
+{ "src": "2024/IMG_20240114_125618.jpg", "caption": "IMG_20240114_125618" },
+{ "src": "2024/IMG_20240114_130402.jpg", "caption": "IMG_20240114_130402" },
+{ "src": "2024/IMG_20240114_130409.jpg", "caption": "IMG_20240114_130409" }
+]
+},
+{
+"id": "2024-ev-4",
+"title": "Putrajaya Walk, SG Appreciation Night & CNY BBQ",
+"description": "Weekend walk at Taman Botani Putrajaya, SG Appreciation Night before CNY, BBQ in my hometown with you as chef, and CNY celebrations in Kuantan.",
+"photos": [
+{ "src": "2024/IMG_20240128_094608.jpg", "caption": "Taman Botani Putrajaya (IMG_20240128_094608)" },
+{ "src": "2024/IMG_20240128_094637.jpg", "caption": "Taman Botani Putrajaya (IMG_20240128_094637)" },
+{ "src": "2024/IMG-20240205-WA0036.jpg", "caption": "SG Appreciation Night (IMG-20240205-WA0036)" },
+{ "src": "2024/IMG-20240205-WA0034.jpg", "caption": "SG Appreciation Night (IMG-20240205-WA0034)" },
+{ "src": "2024/IMG_20240209_214933.jpg", "caption": "CNY BBQ (IMG_20240209_214933)" },
+{ "src": "2024/IMG_20240209_214948.jpg", "caption": "CNY BBQ (IMG_20240209_214948)" },
+{ "src": "2024/IMG-20240213-WA0030.jpg", "caption": "Kuantan CNY (IMG-20240213-WA0030)" },
+{ "src": "2024/IMG-20240213-WA0021.jpg", "caption": "Kuantan CNY (IMG-20240213-WA0021)" },
+{ "src": "2024/IMG-20240213-WA0023.jpg", "caption": "Kuantan CNY (IMG-20240213-WA0023)" },
+{ "src": "2024/IMG-20240213-WA0028.jpg", "caption": "Kuantan CNY (IMG-20240213-WA0028)" }
+]
+},
+{
+"id": "2024-ev-5",
+"title": "Anniversary Surprise: Adopting Meow Meow",
+"description": "Our anniversary brought a lost kitten into our compound. After feeding her leftover cat food and leaving food and a sandbox while we celebrated Parents' Day in Kuantan, she behaved without scratching a thing—so we kept her and named her "Meow Meow".",
+"photos": [
+{ "src": "2024/IMG_20240611_190018.jpg", "caption": "Meow Meow (IMG_20240611_190018)" },
+{ "src": "2024/IMG_20240611_190050.jpg", "caption": "Meow Meow (IMG_20240611_190050)" },
+{ "src": "2024/IMG_20240612_195746.jpg", "caption": "Meow Meow (IMG_20240612_195746)" },
+{ "src": "2024/IMG_20240612_200730.jpg", "caption": "Meow Meow (IMG_20240612_200730)" },
+{ "src": "2024/IMG_20240612_200732.jpg", "caption": "Meow Meow (IMG_20240612_200732)" },
+{ "src": "2024/IMG_20240612_201103.jpg", "caption": "Meow Meow (IMG_20240612_201103)" },
+{ "src": "2024/IMG_20240612_211122.jpg", "caption": "Meow Meow (IMG_20240612_211122)" },
+{ "src": "2024/IMG_20240613_203225.jpg", "caption": "Meow Meow (IMG_20240613_203225)" },
+{ "src": "2024/IMG_20240613_204030.jpg", "caption": "Meow Meow (IMG_20240613_204030)" }
+]
+},
+{
+"id": "2024-ev-6",
+"title": "Natural Batik Village & Meow Meow's Joy",
+"description": "Spent the weekend with Vwen's family at Natural Batik Village, and came home to Meow Meow still waiting for us. Her warmth and greetings every day became a blessing in disguise.",
+"photos": [
+{ "src": "2024/IMG-20240616-WA0008.jpg", "caption": "IMG-20240616-WA0008" },
+{ "src": "2024/IMG-20240616-WA0006.jpg", "caption": "IMG-20240616-WA0006" },
+{ "src": "2024/IMG-20240616-WA0019.jpg", "caption": "IMG-20240616-WA0019" },
+{ "src": "2024/IMG-20240616-WA0032.jpg", "caption": "IMG-20240616-WA0032" },
+{ "src": "2024/IMG_20240703_224607.jpg", "caption": "Meow Meow (IMG_20240703_224607)" },
+{ "src": "2024/IMG_20240728_095015.jpg", "caption": "Meow Meow (IMG_20240728_095015)" },
+{ "src": "2024/IMG_20240728_095034.jpg", "caption": "Meow Meow (IMG_20240728_095034)" },
+{ "src": "2024/IMG_20240728_095327.jpg", "caption": "Meow Meow (IMG_20240728_095327)" },
+{ "src": "2024/IMG_20240914_114343.jpg", "caption": "Meow Meow (IMG_20240914_114343)" },
+{ "src": "2024/IMG_20241031_201000.jpg", "caption": "Meow Meow (IMG_20241031_201000)" },
+{ "src": "2024/IMG_20241101_201339.jpg", "caption": "Meow Meow (IMG_20241101_201339)" },
+{ "src": "2024/IMG_20250104_113513.jpg", "caption": "Meow Meow (IMG_20250104_113513)" },
+{ "src": "2024/IMG-20240925-WA0003.jpg", "caption": "Meow Meow (IMG-20240925-WA0003)" }
+]
+},
+{
+"id": "2024-ev-7",
+"title": "September 2024: Choon Wen's Wedding & Road Trip with Meow Meow",
+"description": "Returned to Kelantan in September for Choon Wen's wedding and brought Meow Meow along—she was uneasy the whole ride except on your lap.",
+"photos": [
+{ "src": "2024/IMG-20240921-WA0001.jpg", "caption": "IMG-20240921-WA0001" },
+{ "src": "2024/IMG-20240921-WA0000.jpg", "caption": "IMG-20240921-WA0000" },
+{ "src": "2024/IMG-20240921-WA0005.jpg", "caption": "IMG-20240921-WA0005" }
+]
+},
+{
+"id": "2024-ev-8",
+"title": "Free Tree Society Composting & Christmas Lunch",
+"description": "Closed out 2024 at the Free Tree Society learning about composting for your plants and household waste, followed by Christmas lunch with my relatives.",
+"photos": [
+{ "src": "2024/IMG_20241221_110356.jpg", "caption": "Free Tree Society (IMG_20241221_110356)" },
+{ "src": "2024/IMG_20241221_114433.jpg", "caption": "Free Tree Society (IMG_20241221_114433)" },
+{ "src": "2024/IMG-20241225-WA0012.jpg", "caption": "Christmas lunch (IMG-20241225-WA0012)" },
+{ "src": "2024/IMG-20241226-WA0009.jpg", "caption": "Christmas lunch (IMG-20241226-WA0009)" }
 ]
 }
 ]
