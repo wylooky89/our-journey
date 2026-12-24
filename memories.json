@@ -1235,14 +1235,84 @@
 ]
 },
 "2025": {
-"title": "2025 — Fresh Traditions",
+"title": "2025 — Beijing, Volunteering & Mo Mo",
 "events": [
 {
 "id": "2025-ev-1",
-"title": "Highlights",
-"description": "Add your grouped 2025 photos and notes here.",
+"title": "January 2025: Brother's 大礼, Wedding & CNY Rush",
+"description": "Your brother's 大礼 and wedding fell one week before Chinese New Year, making January hectic with travel every weekend—Seremban for 大礼, Kuantan for the wedding ceremony, rushing to Kelantan for CNY, and back to KL to celebrate CNY at your brother's house.",
 "photos": [
-{ "src": "thumb/2025.png", "caption": "2025 keepsake" }
+{ "src": "2025/IMG-20250118-WA0017.jpg", "caption": "Seremban 大礼 (IMG-20250118-WA0017)" },
+{ "src": "2025/IMG-20250125-WA0048.jpg", "caption": "Kuantan wedding (IMG-20250125-WA0048)" },
+{ "src": "2025/IMG-20250129-WA0025.jpg", "caption": "Kelantan CNY (IMG-20250129-WA0025)" },
+{ "src": "2025/IMG-20250129-WA0050.jpg", "caption": "Kelantan CNY (IMG-20250129-WA0050)" },
+{ "src": "2025/IMG-20250129-WA0062.jpg", "caption": "Kelantan CNY (IMG-20250129-WA0062)" },
+{ "src": "2025/IMG-20250130-WA0019.jpg", "caption": "Kelantan CNY (IMG-20250130-WA0019)" },
+{ "src": "2025/IMG-20250202-WA0014.jpg", "caption": "KL CNY (IMG-20250202-WA0014)" },
+{ "src": "2025/IMG-20250202-WA0008.jpg", "caption": "KL CNY (IMG-20250202-WA0008)" }
+]
+},
+{
+"id": "2025-ev-2",
+"title": "April 2025: Family Trip to Beijing",
+"description": "In April we took a family trip to Beijing. Most of the pictures were with you, so I only have WhatsApp group photos and AI-generated fails. LOL!",
+"photos": [
+{ "src": "2025/IMG-20250410-WA0009.jpg", "caption": "Beijing (IMG-20250410-WA0009)" },
+{ "src": "2025/IMG-20250410-WA0012.jpg", "caption": "Beijing (IMG-20250410-WA0012)" },
+{ "src": "2025/IMG-20250410-WA0011.jpg", "caption": "Beijing (IMG-20250410-WA0011)" },
+{ "src": "2025/IMG-20250411-WA0006.jpg", "caption": "Beijing (IMG-20250411-WA0006)" },
+{ "src": "2025/IMG-20250411-WA0008.jpg", "caption": "Beijing (IMG-20250411-WA0008)" },
+{ "src": "2025/IMG-20250410-WA0005.jpg", "caption": "Beijing (IMG-20250410-WA0005)" }
+]
+},
+{
+"id": "2025-ev-3",
+"title": "May 2025: Tzu Chi Volunteering in Puchong",
+"description": "Participated as volunteers in a Tzu Chi event in Puchong.",
+"photos": [
+{ "src": "2025/IMG-20250513-WA0021.jpg", "caption": "Tzu Chi (IMG-20250513-WA0021)" },
+{ "src": "2025/IMG-20250513-WA0061.jpg", "caption": "Tzu Chi (IMG-20250513-WA0061)" }
+]
+},
+{
+"id": "2025-ev-4",
+"title": "October 2025: Kelantan Temple Break",
+"description": "Took a short break back to Kelantan in October for temple activities.",
+"photos": [
+{ "src": "2025/IMG-20251009-WA0019.jpg", "caption": "Kelantan temple (IMG-20251009-WA0019)" },
+{ "src": "2025/IMG-20251009-WA0027.jpg", "caption": "Kelantan temple (IMG-20251009-WA0027)" }
+]
+},
+{
+"id": "2025-ev-5",
+"title": "Welcoming Mo Mo & Besties with Meow Meow",
+"description": "Closer to our anniversary, another lost kitten showed up at our gate. After neighbour Stephen mentioned leaving her at a food court, we decided to keep her and name her Mo Mo. Meow Meow eventually became her bestie and partner in crime—and you even DIY'd an outdoor house for them.",
+"photos": [
+{ "src": "2025/IMG_20250524_190450.jpg", "caption": "Mo Mo (IMG_20250524_190450)" },
+{ "src": "2025/IMG_20250524_190745.jpg", "caption": "Mo Mo (IMG_20250524_190745)" },
+{ "src": "2025/IMG_20250630_205957.jpg", "caption": "Mo Mo & Meow Meow (IMG_20250630_205957)" },
+{ "src": "2025/IMG_20250630_205959.jpg", "caption": "Mo Mo & Meow Meow (IMG_20250630_205959)" },
+{ "src": "2025/IMG_20250706_133354.jpg", "caption": "IMG_20250706_133354" },
+{ "src": "2025/IMG_20250715_185053.jpg", "caption": "IMG_20250715_185053" },
+{ "src": "2025/IMG_20250727_175741.jpg", "caption": "IMG_20250727_175741" },
+{ "src": "2025/IMG_20250727_180720.jpg", "caption": "IMG_20250727_180720" },
+{ "src": "2025/IMG_20250803_234719.jpg", "caption": "IMG_20250803_234719" },
+{ "src": "2025/IMG_20250815_194800.jpg", "caption": "IMG_20250815_194800" },
+{ "src": "2025/IMG_20250818_173927.jpg", "caption": "IMG_20250818_173927" },
+{ "src": "2025/IMG_20251114_213347.jpg", "caption": "IMG_20251114_213347" },
+{ "src": "2025/IMG_20251214_195013.jpg", "caption": "IMG_20251214_195013" },
+{ "src": "2025/IMG_20251221_200242.jpg", "caption": "IMG_20251221_200242" }
+]
+},
+{
+"id": "2025-ev-6",
+"title": "Desaru Getaway & Early Christmas in Kuantan",
+"description": "Our personal trip to Desaru, Johor—visiting Desaru Alpaca Farm and enjoying free durian from the hotel—followed a week later by early Christmas in Kuantan.",
+"photos": [
+{ "src": "2025/IMG-20251212-WA0010.jpg", "caption": "Desaru (IMG-20251212-WA0010)" },
+{ "src": "2025/IMG-20251212-WA0012.jpg", "caption": "Desaru (IMG-20251212-WA0012)" },
+{ "src": "2025/IMG-20251212-WA0015.jpg", "caption": "Desaru (IMG-20251212-WA0015)" },
+{ "src": "2025/IMG-20251221-WA0020.jpg", "caption": "Kuantan early Christmas (IMG-20251221-WA0020)" }
 ]
 }
 ]
